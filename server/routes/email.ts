@@ -305,7 +305,7 @@ router.post('/welcome', async (req, res) => {
                 <li><strong>Stay Updated:</strong> Follow our blog for the latest in AI</li>
               </ol>
             </div>
-            <p>If you have any questions or need assistance, our support team is here to help. You can reach us at <strong>support@titliai.com</strong>.</p>
+            <p>If you have any questions or need assistance, our support team is here to help. You can reach us at <strong>info@techno-pulse.com</strong>.</p>
             <div class="footer">
               <p>Best regards,<br><strong>The titliAI Team</strong></p>
               <p>This is an automated message, please do not reply directly to this email.</p>

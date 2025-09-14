@@ -1,6 +1,8 @@
 import React from 'react';
 
 const AboutUsPage: React.FC = () => {
+  // Commented out since team section is temporarily disabled
+  /*
   const foundingMembers = [
     {
       name: "Basant Singh",
@@ -39,6 +41,7 @@ const AboutUsPage: React.FC = () => {
   const handleLinkedInClick = (url: string) => {
     window.open(url, '_blank');
   };
+  */
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
@@ -103,7 +106,7 @@ const AboutUsPage: React.FC = () => {
         </section>
 
         {/* Founding Team Section */}
-        <section className="py-12">
+        {/*<section className="py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
@@ -144,7 +147,7 @@ const AboutUsPage: React.FC = () => {
               ))}
             </div>
           </div>
-        </section>
+        </section>*/}
 
         {/* Values Section */}
         <section className="py-12 bg-white/50 backdrop-blur-sm">

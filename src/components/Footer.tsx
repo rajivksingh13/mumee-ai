@@ -26,7 +26,7 @@ const Footer: React.FC = () => (
               info@techno-pulse.com
             </a>
             <span className="text-gray-500">•</span>
-            <a href="tel:+1234567890" className="text-blue-400 hover:text-blue-300 text-sm font-medium transition-colors">
+            <a className="text-blue-400 hover:text-blue-300 text-sm font-medium transition-colors">
               +91 (733) 077-8027
             </a>
           </div>

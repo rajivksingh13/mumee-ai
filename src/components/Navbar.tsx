@@ -10,6 +10,7 @@ const offerings = [
   { to: '/workshops/beginner', label: 'Absolute Beginner', category: 'AI Workshops' },
   { to: '/workshops/foundation', label: 'Foundation Level', category: 'AI Workshops' },
   { to: '/workshops/advance', label: 'Advance Level', category: 'AI Workshops' },
+  { to: '/workshops/test-workshop', label: 'Test Workshop', category: 'AI Workshops' },
   { to: '/ai-consultant', label: 'AI Consultant', category: 'AI Consultant' },
   { to: '/ai-services', label: 'AI Services', category: 'AI Services' },
   // Hidden offerings - will be enabled later

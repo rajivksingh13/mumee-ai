@@ -23,6 +23,7 @@ import AdminPage from './components/AdminPage';
 import AIConsultancyPage from './components/AIConsultancyPage';
 import AIServicesPage from './components/AIServicesPage';
 import AboutUsPage from './components/AboutUsPage';
+import TestWorkshop from './components/TestWorkshop';
 
 // Placeholder components for each page
 const Home = () => {
@@ -209,6 +210,21 @@ const Home = () => {
       iconColor: 'text-sky-600',
       link: '/ai-consultant',
       hoverColor: 'group-hover:text-sky-600'
+    },
+    {
+      id: 13,
+      title: 'Test Workshop',
+      category: 'Workshop',
+      description: 'Test workshop for development and experimentation with AI technologies and concepts.',
+      price: 'Paid',
+      badge: 'Test',
+      badgeColor: 'bg-gray-500',
+      gradient: 'from-gray-500 to-slate-600',
+      icon: '🧪',
+      iconBg: 'bg-gray-100',
+      iconColor: 'text-gray-600',
+      link: '/workshops/test-workshop',
+      hoverColor: 'group-hover:text-gray-600'
     }
   ];
 
@@ -285,7 +301,8 @@ const Home = () => {
               </div>
       </section>
 
-      {/* Scrolling Logos Section */}
+      {/* Scrolling Logos Section - Temporarily disabled */}
+      {false && (
       <section className="py-10 bg-white border-b border-gray-100">
         <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6">
@@ -658,6 +675,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* Workshops & Offerings Section */}
       <section id="offerings" className="py-8 sm:py-16 bg-white">
@@ -899,6 +917,7 @@ const App: React.FC = () => {
         <Route path="/workshops/beginner" element={<BeginnerWorkshop />} />
         <Route path="/workshops/foundation" element={<FoundationWorkshop />} />
         <Route path="/workshops/advance" element={<AdvanceWorkshop />} />
+        <Route path="/workshops/test-workshop" element={<TestWorkshop />} />
         <Route path="/titlihub" element={<TitliHub />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/ai-consultant" element={<AIConsultancyPage />} />
