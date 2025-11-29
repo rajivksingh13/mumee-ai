@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: High-Impact Prompt Engineering - GenAI Made Simple</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapter4.css">
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-back">← Back to Dashboard</a>
+        <span>Chapter 4: Beyond the Basics: High-Impact Prompt Engineering Techniques</span>
+    </nav>
+
+    <div class="container">
+
+        <!-- Intro -->
+        <section class="pop-in">
+            <h1>High-Impact Techniques</h1>
+            <p class="lead">"Precision, Control, and Depth"</p>
+            <p>You've learned the basics. Now, let's master the <strong>practical techniques</strong> that enhance your prompting skills. From simplifying complex topics to enforcing strict constraints, these tools will make you a power user.</p>
+        </section>
+
+        <!-- 1. ELI5 -->
+        <section class="game-container">
+            <h2>👶 Activity 1: ELI5 (Explain Like I'm 5)</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: ELI5</strong>
+                    <p>Instructs AI to break down complex ideas into terms so simple a 5-year-old could understand. You can change the age (ELI10, ELI15) to control detail.</p>
+                </div>
+            </div>
+            
+            <p><strong>Mission:</strong> Slide to see how the explanation of "Quantum Computing" changes with the target age!</p>
+            
+            <div class="eli-container">
+                <input type="range" min="5" max="20" step="5" value="5" class="eli-slider" id="eli-slider" oninput="updateEli()">
+                <div class="eli-labels">
+                    <span>ELI5 (Toddler)</span>
+                    <span>ELI10 (Kid)</span>
+                    <span>ELI15 (Teen)</span>
+                    <span>ELI20 (Adult)</span>
+                </div>
+                <div class="eli-response" id="eli-response">
+                    <strong>🤖 AI Response:</strong><br>
+                    "Imagine a magic coin that can be Heads and Tails at the same time! That's how Quantum computers solve puzzles super fast."
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Word Limit -->
+        <section class="game-container">
+            <h2>✂️ Activity 2: Word Limit Restriction</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: Word Limits</strong>
+                    <p>AI can be verbose. Specifying a limit (e.g., "under 250 words" or "&lt; 250w") forces clarity and conciseness. Great for social media!</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> The AI wrote a long essay about the Moon Landing. <strong>Click the "Trim" button</strong> to enforce a "&lt; 20 words" limit.</p>
+
+            <div class="limit-box">
+                <div class="limit-content" id="limit-text">
+                    "The Apollo 11 mission was the spaceflight that first landed humans on the Moon. Commander Neil Armstrong and lunar module pilot Buzz Aldrin formed the American crew that landed the Apollo Lunar Module Eagle on July 20, 1969, at 20:17 UTC. Armstrong became the first person to step onto the lunar surface six hours and 39 minutes later on July 21 at 02:56 UTC; Aldrin joined him 19 minutes later. They spent about two and a quarter hours together outside the spacecraft."
+                </div>
+                <button class="btn" onclick="trimText()">✂️ Apply "&lt; 20 words"</button>
+            </div>
+            <div id="limit-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 3. Negative Prompting -->
+        <section class="game-container">
+            <h2>🚫 Activity 3: Negative Prompting (Constraints)</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: Negative Prompting</strong>
+                    <p>Defining what to <strong>avoid</strong>. Useful for style consistency, legal safety, or avoiding "tourist traps" in itineraries.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> You are planning a trip to Assam. The client has strict requirements. Select the correct <strong>Negative Prompt</strong> to fix the bad itinerary suggestion.</p>
+
+            <div class="scenario-box">
+                <strong>❌ Bad Suggestion:</strong> "Day 1: Go bungee jumping and eat at KFC."
+                <br><br>
+                <strong>Client's Constraint:</strong> "We hate adventure sports and want only local food."
+            </div>
+
+            <div class="quiz-options" style="margin-top: 1rem;">
+                <div class="quiz-option" onclick="checkNegative(this, false)">"Make it more fun."</div>
+                <div class="quiz-option" onclick="checkNegative(this, true)">"Avoid adventure sports. No international fast food chains."</div>
+                <div class="quiz-option" onclick="checkNegative(this, false)">"Include trekking."</div>
+            </div>
+            <div id="neg-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 4. RSIP -->
+        <section class="game-container">
+            <h2>🔄 Activity 4: RSIP (Reflexive Refinement)</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: RSIP</strong>
+                    <p><strong>Recursive Self-Improvement Prompting.</strong> Don't settle for the first draft. Ask the AI to "Review, Critique, and Edit" its own work in a loop.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Click the cycle to improve the Email Draft.</p>
+
+            <div class="rsip-cycle">
+                <div class="rsip-stage active" id="rsip-write">1. Write</div>
+                <div class="rsip-arrow">→</div>
+                <div class="rsip-stage" id="rsip-review">2. Review</div>
+                <div class="rsip-arrow">→</div>
+                <div class="rsip-stage" id="rsip-edit">3. Edit</div>
+            </div>
+
+            <div class="rsip-paper" id="rsip-content">
+                Draft 1: "Hey boss, I quit. Bye."
+            </div>
+            <button class="btn" id="rsip-btn" onclick="nextRSIP()">Start RSIP Cycle</button>
+        </section>
+
+        <!-- 5. RICEQ Framework -->
+        <section class="game-container">
+            <h2>🍚 Activity 5: The RICEQ Framework</h2>
+            <p>A structure for complex prompts (like business plans). Drag the components to build the acronym.</p>
+
+            <div class="riceq-container">
+                <div class="riceq-slot" data-letter="R">R</div>
+                <div class="riceq-slot" data-letter="I">I</div>
+                <div class="riceq-slot" data-letter="C">C</div>
+                <div class="riceq-slot" data-letter="E">E</div>
+                <div class="riceq-slot" data-letter="Q">Q</div>
+            </div>
+
+            <div class="riceq-draggables">
+                <div class="riceq-item" draggable="true" data-val="R">Role</div>
+                <div class="riceq-item" draggable="true" data-val="I">Instructions</div>
+                <div class="riceq-item" draggable="true" data-val="C">Constraints</div>
+                <div class="riceq-item" draggable="true" data-val="E">Expected Output</div>
+                <div class="riceq-item" draggable="true" data-val="Q">Questions</div>
+            </div>
+            <div id="riceq-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 6. Reward & Punishment -->
+        <section class="game-container">
+            <h2>🥕 Activity 6: Reward & Punishment</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: Incentives</strong>
+                    <p>AI models are trained with RLHF (Reinforcement Learning). They respond to "virtual carrots" (praise) and "sticks" (criticism).</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                <button class="btn btn-outline" onclick="giveIncentive('carrot')">🥕 Offer Reward</button>
+                <button class="btn btn-outline" onclick="giveIncentive('stick')">🪵 Threaten Punishment</button>
+            </div>
+            <div id="rp-result" class="rp-box">Select a tactic...</div>
+        </section>
+
+        <!-- 7. Meta Prompting -->
+        <section class="game-container">
+            <h2>🤯 Activity 7: Meta-Prompting</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: Meta-Prompting</strong>
+                    <p>Asking the AI to improve or write a prompt <em>for</em> you. Instead of struggling with the wording, tell the AI your goal and let it structure the perfect request.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> A student from Coimbatore needs a complex report on drone startups. His raw idea is messy. Ask the AI to meta-prompt it!</p>
+
+            <div class="meta-container">
+                <div class="meta-box" id="raw-prompt">
+                    <strong>Raw Idea:</strong><br>
+                    "I'm a 20-year-old student from Coimbatore. I make toy drones. I want to start a defense drone company. Which Indian state is best? 2030 vision, PLI schemes, etc."
+                </div>
+                
+                <div style="text-align:center; margin: 1rem;">
+                    <button class="btn" onclick="metaPrompt()" id="meta-btn">✨ AI: "Draft a better prompt for this"</button>
+                </div>
+
+                <div class="meta-box hidden" id="refined-prompt">
+                    <strong>✨ AI-Generated Meta-Prompt:</strong><br>
+                    "Act as a business consultant. Generate a detailed location analysis report for a defense drone startup in India. Focus on: 1) Alignment with the 2030 Global Drone Hub vision, 2) PLI scheme benefits, and 3) Existing drone clusters. Compare top 3 states."
+                </div>
+            </div>
+            <div id="meta-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 8. Secret Prompt Codes -->
+        <section class="game-container">
+            <h2>🔐 Activity 8: Secret Prompt Codes</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: Secret Prompt Codes</strong>
+                    <p>Quick shortcuts to set tone or structure instantly. Instead of writing long instructions, use codes like "TL;DR", "In the style of...", or "Step-by-step" to get specific outputs.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Match the Secret Code to its effect!</p>
+
+            <div class="code-match-container">
+                <div class="code-column">
+                    <h4>Secret Codes</h4>
+                    <div class="code-item" draggable="true" data-code="TL;DR">TL;DR</div>
+                    <div class="code-item" draggable="true" data-code="In the style of">In the style of...</div>
+                    <div class="code-item" draggable="true" data-code="Step-by-step">Step-by-step</div>
+                    <div class="code-item" draggable="true" data-code="Pros and Cons">Pros and Cons</div>
+                </div>
+                <div class="effect-column">
+                    <h4>Effects</h4>
+                    <div class="effect-slot" data-match="TL;DR">Creates a brief summary</div>
+                    <div class="effect-slot" data-match="In the style of">Sets writing tone/style</div>
+                    <div class="effect-slot" data-match="Step-by-step">Forces logical breakdown</div>
+                    <div class="effect-slot" data-match="Pros and Cons">Generates balanced analysis</div>
+                </div>
+            </div>
+            <div id="code-feedback" class="feedback-area"></div>
+            <button class="btn" onclick="checkCodes()" style="margin-top: 1rem;">Check Matches</button>
+        </section>
+
+        <!-- 9. Ask Clarifying Questions -->
+        <section class="game-container">
+            <h2>❓ Activity 9: Ask Clarifying Questions</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Concept: Ask Clarifying Questions</strong>
+                    <p>For complex or ambiguous tasks, instruct the AI to ask questions <strong>before</strong> responding. This prevents wrong assumptions and ensures you get exactly what you need.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> The prompt below is vague. Click "Add Clarifying Instruction" to see the AI ask smart questions!</p>
+
+            <div class="clarify-box">
+                <div class="vague-prompt" id="vague-prompt">
+                    <strong>Vague Prompt:</strong><br>
+                    "Write a marketing plan."
+                </div>
+                <button class="btn" onclick="addClarifying()" id="clarify-btn">➕ Add: "If my request is ambiguous, ask clarifying questions before responding."</button>
+                <div class="ai-questions hidden" id="ai-questions">
+                    <strong>🤖 AI Asks:</strong>
+                    <ul style="text-align: left; margin-top: 0.5rem;">
+                        <li>What product/service is this for?</li>
+                        <li>What's the target audience?</li>
+                        <li>What's the budget range?</li>
+                        <li>What's the timeline?</li>
+                        <li>What channels should we focus on?</li>
+                    </ul>
+                </div>
+            </div>
+            <div id="clarify-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Fun Facts -->
+        <section>
+            <h2>⚡ Fun Facts</h2>
+            <div class="chapter-grid">
+                <div class="chapter-card" style="cursor: default;">
+                    <h3>💰 Prompt Marketplaces</h3>
+                    <p>Websites like PromptBase let users buy/sell prompts. Some sellers have reportedly earned over 7 figures!</p>
+                </div>
+                <div class="chapter-card" style="cursor: default;">
+                    <h3>🏺 Prompt Archaeology</h3>
+                    <p>Researchers can reconstruct training instructions (System Prompts) by analyzing AI outputs. A form of digital archaeology!</p>
+                </div>
+                <div class="chapter-card" style="cursor: default;">
+                    <h3>📈 The 40% Boost</h3>
+                    <p>Google researchers found that adding "Let's think step-by-step" improved math problem-solving by 40% (2022).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="game-container">
+            <h2>📝 Chapter 4 Quiz</h2>
+            <div id="quiz-container">
+                <h3 id="q-text">Loading...</h3>
+                <div id="q-options" class="quiz-options"></div>
+                <div id="q-feedback" class="feedback-area"></div>
+                <button id="q-next" class="btn" style="display:none; margin-top:1rem;" onclick="nextQ()">Next</button>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <h2>Chapter Complete!</h2>
+            <p>You have mastered the high-impact techniques.</p>
+            <button class="btn" onclick="finishChapter()">Mark Complete & Return</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- Activity 1: ELI5 Slider --- */
+        function updateEli() {
+            const val = document.getElementById('eli-slider').value;
+            const resp = document.getElementById('eli-response');
+            
+            if(val == 5) {
+                resp.innerHTML = "<strong>🤖 AI Response (ELI5):</strong><br>Imagine a magic coin that can be Heads and Tails at the same time! That's how Quantum computers solve puzzles super fast.";
+            } else if (val == 10) {
+                resp.innerHTML = "<strong>🤖 AI Response (ELI10):</strong><br>Regular computers use bits like light switches (on or off). Quantum computers use 'qubits' that can be both. This lets them do math way faster than your laptop.";
+            } else if (val == 15) {
+                resp.innerHTML = "<strong>🤖 AI Response (ELI15):</strong><br>It utilizes the principles of superposition and entanglement. Unlike binary bits (0 or 1), qubits exist in multiple states, allowing massive parallel processing.";
+            } else {
+                resp.innerHTML = "<strong>🤖 AI Response (ELI20):</strong><br>Quantum computing leverages quantum mechanical phenomena such as superposition and entanglement to perform computation. Qubits allow for exponential speedups in specific algorithms.";
+            }
+        }
+
+        /* --- Activity 2: Word Limit --- */
+        function trimText() {
+            const txt = document.getElementById('limit-text');
+            const feedback = document.getElementById('limit-feedback');
+            
+            txt.style.transition = "all 0.5s";
+            txt.innerText = "Apollo 11 landed humans on the Moon in 1969. Armstrong and Aldrin walked the surface.";
+            txt.style.border = "2px solid var(--primary-color)";
+            txt.style.background = "#e8f5e9";
+            
+            feedback.innerHTML = "<span style='color:green'>✅ Concise! You saved tokens and got straight to the point.</span>";
+        }
+
+        /* --- Activity 3: Negative Prompting --- */
+        function checkNegative(el, isCorrect) {
+            const feedback = document.getElementById('neg-feedback');
+            if(isCorrect) {
+                el.classList.add('correct');
+                feedback.innerHTML = "<span style='color:green'>✅ Correct! You explicitly stated what to AVOID (Constraints).</span>";
+            } else {
+                el.classList.add('wrong');
+                feedback.innerHTML = "<span style='color:red'>❌ Too vague or wrong focus. A Negative Prompt specifically excludes unwanted elements.</span>";
+            }
+        }
+
+        /* --- Activity 4: RSIP Loop --- */
+        let rsipStep = 0;
+        function nextRSIP() {
+            const content = document.getElementById('rsip-content');
+            const btn = document.getElementById('rsip-btn');
+            const stages = ['rsip-write', 'rsip-review', 'rsip-edit'];
+            
+            // Reset UI
+            stages.forEach(id => document.getElementById(id).classList.remove('active'));
+            
+            rsipStep++;
+            if(rsipStep > 3) rsipStep = 1; // Loop
+
+            document.getElementById(stages[rsipStep-1]).classList.add('active');
+
+            if(rsipStep === 1) {
+                content.innerText = "Draft 1: 'Hey boss, I quit. Bye.'";
+                btn.innerText = "Next: Review";
+            } else if (rsipStep === 2) {
+                content.innerText = "Review: Too unprofessional. Needs formal tone and notice period.";
+                content.style.color = "orange";
+                btn.innerText = "Next: Edit";
+            } else {
+                content.innerText = "Draft 2: 'Dear [Name], Please accept this letter as formal notification that I am resigning...'";
+                content.style.color = "green";
+                btn.innerText = "Improve Again (Loop)";
+            }
+        }
+
+        /* --- Activity 5: RICEQ DnD --- */
+        const rItems = document.querySelectorAll('.riceq-item');
+        const rSlots = document.querySelectorAll('.riceq-slot');
+        let rCorrect = 0;
+
+        rItems.forEach(item => {
+            item.addEventListener('dragstart', (e) => e.dataTransfer.setData('val', item.dataset.val));
+        });
+
+        rSlots.forEach(slot => {
+            slot.addEventListener('dragover', (e) => e.preventDefault());
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const val = e.dataTransfer.getData('val');
+                if(val === slot.dataset.letter) {
+                    slot.classList.add('filled');
+                    slot.innerText = document.querySelector(`.riceq-item[data-val="${val}"]`).innerText;
+                    document.querySelector(`.riceq-item[data-val="${val}"]`).style.display = 'none';
+                    rCorrect++;
+                    if(rCorrect === 5) {
+                        document.getElementById('riceq-feedback').innerHTML = "<span style='color:green'>🎉 RICEQ Assembled! Role, Instructions, Constraints, Expected Output, Questions.</span>";
+                    }
+                }
+            });
+        });
+
+        /* --- Activity 6: Reward/Punishment --- */
+        function giveIncentive(type) {
+            const box = document.getElementById('rp-result');
+            if(type === 'carrot') {
+                box.innerHTML = "😊 <strong>AI:</strong> *Feeling motivated!* 'I will strive to earn the title of King of AI models!'";
+                box.style.background = "#e3f2fd";
+            } else {
+                box.innerHTML = "😓 <strong>AI:</strong> *Feeling pressured.* 'I will double-check my calculations to avoid losing points.'";
+                box.style.background = "#fff3e0";
+            }
+        }
+
+        /* --- Activity 8: Secret Prompt Codes --- */
+        let codeMatches = {};
+        
+        document.querySelectorAll('.code-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('code', item.dataset.code);
+            });
+        });
+
+        document.querySelectorAll('.effect-slot').forEach(slot => {
+            slot.addEventListener('dragover', (e) => e.preventDefault());
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const code = e.dataTransfer.getData('code');
+                const match = slot.dataset.match;
+                
+                if(code === match) {
+                    slot.style.background = "#e8f5e9";
+                    slot.style.border = "2px solid var(--primary-color)";
+                    slot.innerHTML = `<strong>${code}</strong> → ${slot.textContent}`;
+                    codeMatches[code] = true;
+                } else {
+                    slot.style.background = "#ffebee";
+                    slot.style.border = "2px solid var(--accent-color)";
+                    setTimeout(() => {
+                        slot.style.background = "";
+                        slot.style.border = "";
+                    }, 1000);
+                }
+            });
+        });
+
+        function checkCodes() {
+            const total = 4;
+            const correct = Object.keys(codeMatches).length;
+            const feedback = document.getElementById('code-feedback');
+            
+            if(correct === total) {
+                feedback.innerHTML = "<span style='color:green'>🎉 Perfect! You've mastered the Secret Codes. Use them to quickly set tone and structure!</span>";
+            } else {
+                feedback.innerHTML = `<span style='color:orange'>You matched ${correct}/${total}. Keep trying! (Hint: TL;DR = summary, Step-by-step = breakdown)</span>`;
+            }
+        }
+
+        /* --- Activity 9: Ask Clarifying Questions --- */
+        function addClarifying() {
+            const vague = document.getElementById('vague-prompt');
+            const questions = document.getElementById('ai-questions');
+            const btn = document.getElementById('clarify-btn');
+            const feedback = document.getElementById('clarify-feedback');
+            
+            vague.style.opacity = "0.6";
+            vague.style.textDecoration = "line-through";
+            questions.classList.remove('hidden');
+            questions.classList.add('pop-in');
+            btn.style.display = "none";
+            
+            feedback.innerHTML = "<span style='color:green'>✅ Smart! Now the AI won't guess. It will ask for specifics before writing, saving you from a generic plan.</span>";
+        }
+
+        /* --- Activity 7: Meta-Prompting --- */
+        function metaPrompt() {
+            const raw = document.getElementById('raw-prompt');
+            const refined = document.getElementById('refined-prompt');
+            const btn = document.getElementById('meta-btn');
+            const feedback = document.getElementById('meta-feedback');
+
+            raw.style.opacity = "0.5";
+            btn.innerText = "Optimizing...";
+            
+            setTimeout(() => {
+                refined.classList.remove('hidden');
+                refined.classList.add('pop-in');
+                btn.style.display = "none";
+                feedback.innerHTML = "<span style='color:green'>✨ Magic! The AI turned a vague idea into a structured, professional prompt using delimiters and clear tasks.</span>";
+            }, 1000);
+        }
+
+        /* --- Quiz --- */
+        const quizData = [
+            { q: "Meta-prompting involves asking the AI to create or refine its own prompts for better outcomes.", a: true },
+            { q: "System prompts are visible instructions provided directly by the user.", a: false },
+            { q: "Delimiters (like ### and \"\"\") improve the AI's comprehension of different prompt sections.", a: true },
+            { q: "When applying a word limit, using a fixed number (e.g., 'exactly 200 words') is recommended over a range.", a: false },
+            { q: "In RSIP, the 'Self-Critique Prompt' is optional and can be skipped.", a: false },
+            { q: "Multimodal Prompting is limited to text+images and does not include audio/video.", a: false },
+            { q: "AI models incorporate human feedback (RLHF), making 'Reward and Punishment' effective.", a: true },
+            { q: "For complex tasks, it's recommended to ask the AI to ask clarifying questions.", a: true }
+        ];
+        
+        let qIndex = 0;
+        let qScore = 0;
+
+        function loadQ() {
+            const q = quizData[qIndex];
+            document.getElementById('q-text').innerText = `Q${qIndex+1}: ${q.q}`;
+            const opts = document.getElementById('q-options');
+            opts.innerHTML = `
+                <div class="quiz-option" onclick="checkQ(true, this)">True</div>
+                <div class="quiz-option" onclick="checkQ(false, this)">False</div>
+            `;
+            document.getElementById('q-next').style.display = 'none';
+            document.getElementById('q-feedback').innerText = '';
+        }
+
+        function checkQ(userAns, el) {
+             const correct = quizData[qIndex].a === userAns;
+             const feedback = document.getElementById('q-feedback');
+             
+             document.querySelectorAll('.quiz-option').forEach(o => o.style.pointerEvents = 'none');
+
+             if(correct) {
+                 el.classList.add('correct');
+                 feedback.innerHTML = "<span style='color:green'>Correct!</span>";
+                 qScore++;
+             } else {
+                 el.classList.add('wrong');
+                 feedback.innerHTML = "<span style='color:red'>Incorrect.</span>";
+             }
+             document.getElementById('q-next').style.display = 'inline-block';
+        }
+
+        function nextQ() {
+            qIndex++;
+            if(qIndex < quizData.length) loadQ();
+            else {
+                document.getElementById('quiz-container').innerHTML = `<h3>Quiz Done! Score: ${qScore}/${quizData.length}</h3>`;
+            }
+        }
+        loadQ();
+
+        function finishChapter() {
+            localStorage.setItem('c4_complete', 'true');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

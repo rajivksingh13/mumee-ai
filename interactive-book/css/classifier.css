@@ -1,0 +1,137 @@
+/* --- Chapter 2: Classifier Game (Cat vs Lion) --- */
+.classifier-game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.medha-confusion {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.medha-avatar {
+    width: 120px;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 3px solid white;
+    z-index: 2;
+}
+
+.confusion-mark {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    animation: bounce 1s infinite;
+    z-index: 3;
+    text-shadow: 2px 2px 0px white;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.comparison-container {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.animal-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+    width: 180px;
+}
+
+.animal-card.target {
+    border-color: var(--primary-color);
+    background: #f0fdf4;
+}
+
+.animal-emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 500px;
+}
+
+.feature-btn {
+    background: white;
+    border: 1px solid #cbd5e1;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.feature-btn:hover {
+    background: #f1f5f9;
+    transform: translateX(2px);
+}
+
+.feature-btn.correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.feature-btn.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.feature-check {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-btn.correct .feature-check {
+    border-color: #22c55e;
+    background: #22c55e;
+    color: white;
+}
+.feature-btn.correct .feature-check::after { content: '✓'; font-size: 0.8rem; }
+
+.feature-btn.wrong .feature-check {
+    border-color: #ef4444;
+    background: #ef4444;
+    color: white;
+}
+.feature-btn.wrong .feature-check::after { content: '✕'; font-size: 0.8rem; }
+

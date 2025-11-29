@@ -477,15 +477,33 @@ export class FirestoreService implements IDatabaseService {
         exchangeRate: paymentData?.exchangeRate || 1,
         status: paymentData?.status || 'completed',
         paymentMethod: paymentData?.paymentMethod || 'razorpay',
-        userLocation: paymentData?.userLocation,
         razorpay: paymentData?.razorpay,
-        paidAt: paymentData?.status === 'completed' ? now : undefined
       };
       
-      batch.set(paymentRef, {
+      // Only add userLocation if it exists and is not undefined
+      if (paymentData?.userLocation) {
+        (payment as any).userLocation = paymentData.userLocation;
+      }
+      
+      // Only add paidAt if it has a value
+      if (paymentData?.status === 'completed') {
+        (payment as any).paidAt = now;
+      }
+      
+      // Build the document data, excluding undefined values
+      const paymentDocData: any = {
         ...payment,
         createdAt: now
+      };
+      
+      // Remove undefined values (Firestore doesn't allow undefined)
+      Object.keys(paymentDocData).forEach(key => {
+        if (paymentDocData[key] === undefined) {
+          delete paymentDocData[key];
+        }
       });
+      
+      batch.set(paymentRef, paymentDocData);
       
       paymentId = paymentRef.id;
       console.log('💳 Created payment record:', paymentId);
@@ -524,8 +542,8 @@ export class FirestoreService implements IDatabaseService {
       paymentObject.orderId = paymentData.razorpay.orderId;
     }
     
-    // Only add userLocation if it exists
-    if (paymentData?.userLocation) {
+    // Only add userLocation if it exists and is not undefined
+    if (paymentData?.userLocation && Object.keys(paymentData.userLocation).length > 0) {
       paymentObject.userLocation = paymentData.userLocation;
     }
     

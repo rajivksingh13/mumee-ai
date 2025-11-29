@@ -367,6 +367,19 @@ class DatabaseService {
     return null;
   }
 
+  async createWorkshop(workshopData: Omit<Workshop, 'createdAt' | 'updatedAt'>): Promise<string> {
+    const workshopRef = doc(firestore, 'workshops', workshopData.id);
+    const now = Timestamp.now();
+    
+    await setDoc(workshopRef, {
+      ...workshopData,
+      createdAt: now,
+      updatedAt: now
+    });
+    
+    return workshopData.id;
+  }
+
   // Enrollments
   async createEnrollment(enrollmentData: Omit<Enrollment, 'id' | 'enrolledAt'>): Promise<string> {
     const enrollmentsRef = collection(firestore, 'enrollments');
@@ -616,13 +629,27 @@ class DatabaseService {
         paymentMethod: paymentData?.paymentMethod || 'razorpay',
         razorpay: paymentData?.razorpay,
         paidAt: paymentData?.status === 'completed' ? now : undefined,
-        userLocation: paymentData?.userLocation
       };
       
-      batch.set(paymentRef, {
+      // Only add userLocation if it exists and is not undefined
+      if (paymentData?.userLocation) {
+        (payment as any).userLocation = paymentData.userLocation;
+      }
+      
+      // Build the document data, excluding undefined values
+      const paymentDocData: any = {
         ...payment,
         createdAt: now
+      };
+      
+      // Remove undefined values
+      Object.keys(paymentDocData).forEach(key => {
+        if (paymentDocData[key] === undefined) {
+          delete paymentDocData[key];
+        }
       });
+      
+      batch.set(paymentRef, paymentDocData);
       
       paymentId = paymentRef.id;
       console.log('💳 Created payment record:', paymentId);
@@ -659,8 +686,8 @@ class DatabaseService {
       paymentObject.orderId = paymentData.razorpay.orderId;
     }
     
-    // Only add userLocation if it exists
-    if (paymentData?.userLocation) {
+    // Only add userLocation if it exists and is not undefined
+    if (paymentData?.userLocation && Object.keys(paymentData.userLocation).length > 0) {
       paymentObject.userLocation = paymentData.userLocation;
     }
     

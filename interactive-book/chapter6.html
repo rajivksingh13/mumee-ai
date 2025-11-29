@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6: GenAI Terms Made Simple - GenAI Made Simple</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapter6.css">
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-back">← Back to Dashboard</a>
+        <span>Chapter 6: GenAI Terms Made Simple: Jargon Buster</span>
+    </nav>
+
+    <div class="container">
+
+        <!-- Intro -->
+        <section class="pop-in">
+            <h1>Jargon Buster</h1>
+            <p class="lead">"Everyone will need to be AI-literate, just as they are literate in reading and writing."</p>
+            <p>Now that you understand GenAI's core concepts, let's decode the technical terms you'll encounter in daily AI discussions. This chapter breaks down jargon into <strong>Section A: Foundational</strong> and <strong>Section B: Advanced</strong>.</p>
+        </section>
+
+        <!-- Section A Header -->
+        <section class="section-header">
+            <h2>📚 Section A: Foundational Terminologies</h2>
+        </section>
+
+        <!-- 1. LLMs -->
+        <section class="game-container">
+            <h2>🤖 Activity 1: Large Language Models (LLMs)</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>What is an LLM?</strong>
+                    <p>Advanced AI systems trained on massive text data. The "Large" means trillions of words and parameters. They predict the next word, but at scale, this enables writing, coding, translation, and problem-solving.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Match the LLM to its type (Proprietary or Open Source)!</p>
+
+            <div class="llm-match-game">
+                <div class="llm-column">
+                    <h4>LLM Models</h4>
+                    <div class="llm-item" draggable="true" data-llm="GPT-5" data-type="proprietary">GPT-5 (ChatGPT)</div>
+                    <div class="llm-item" draggable="true" data-llm="Gemini" data-type="proprietary">Gemini (Google)</div>
+                    <div class="llm-item" draggable="true" data-llm="Grok" data-type="proprietary">Grok (xAI)</div>
+                    <div class="llm-item" draggable="true" data-llm="Claude" data-type="proprietary">Claude (Anthropic)</div>
+                    <div class="llm-item" draggable="true" data-llm="LLaMA" data-type="opensource">LLaMA (Meta)</div>
+                    <div class="llm-item" draggable="true" data-llm="Gemma" data-type="opensource">Gemma (Google)</div>
+                    <div class="llm-item" draggable="true" data-llm="Mixtral" data-type="opensource">Mixtral 8x7B</div>
+                </div>
+                <div class="type-columns">
+                    <div class="type-box">
+                        <h4>🔒 Proprietary</h4>
+                        <div class="drop-zone" data-type="proprietary"></div>
+                    </div>
+                    <div class="type-box">
+                        <h4>🔓 Open Source</h4>
+                        <div class="drop-zone" data-type="opensource"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="llm-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 2. Training Data -->
+        <section class="game-container">
+            <h2>📖 Activity 2: Training Data</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>What is Training Data?</strong>
+                    <p>The raw experience the model absorbs before it can reason or generate. It's the information fed during learning - text, images, audio. Millions or billions of samples help the model spot patterns. <strong>Data quality trumps quantity!</strong></p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Drag data sources into the "Training Data" box to build a model!</p>
+
+            <div class="training-data-game">
+                <div class="data-sources">
+                    <div class="data-item" draggable="true" data-quality="high">📚 Books</div>
+                    <div class="data-item" draggable="true" data-quality="high">🌐 Wikipedia</div>
+                    <div class="data-item" draggable="true" data-quality="high">💻 Code Repositories</div>
+                    <div class="data-item" draggable="true" data-quality="low">📧 Spam Emails</div>
+                    <div class="data-item" draggable="true" data-quality="low">💬 Fake News</div>
+                </div>
+                <div class="training-box" id="training-box">
+                    <strong>Training Data Collection</strong>
+                    <div id="collected-data"></div>
+                </div>
+            </div>
+            <div id="training-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 3. Transfer Learning -->
+        <section class="game-container">
+            <h2>🔄 Activity 3: Transfer Learning</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>What is Transfer Learning?</strong>
+                    <p>Taking a model that already knows a lot and adapting it to a new task. Like a tennis player learning badminton - they reuse hand-eye coordination and adapt to the new sport. <strong>Faster, cheaper, needs less data!</strong></p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> A model trained on English can learn Spanish faster. Drag the skills that "transfer"!</p>
+
+            <div class="transfer-game">
+                <div class="source-skills">
+                    <h4>Original Skills (English)</h4>
+                    <div class="skill-item" draggable="true" data-transfer="yes">Grammar Rules</div>
+                    <div class="skill-item" draggable="true" data-transfer="yes">Sentence Structure</div>
+                    <div class="skill-item" draggable="true" data-transfer="yes">Vocabulary Patterns</div>
+                    <div class="skill-item" draggable="true" data-transfer="no">English Words</div>
+                </div>
+                <div class="target-box">
+                    <h4>New Task (Spanish)</h4>
+                    <div class="transfer-zone" id="transfer-zone">Drop transferable skills here</div>
+                </div>
+            </div>
+            <div id="transfer-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 4. Inference -->
+        <section class="game-container">
+            <h2>⚡ Activity 4: Inference</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>What is Inference?</strong>
+                    <p>The phase where the trained model is put to use - answering questions, generating text, creating images. It's the "thinking and responding" phase. <strong>Fast, real-time, no re-training needed!</strong></p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Click through the inference steps to see how ChatGPT processes your prompt!</p>
+
+            <div class="inference-steps">
+                <div class="step-card" onclick="showStep(1)">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Tokenization</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card" onclick="showStep(2)">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Encoding</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card" onclick="showStep(3)">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Context Processing</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card" onclick="showStep(4)">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Prediction</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card" onclick="showStep(5)">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Decoding</div>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card" onclick="showStep(6)">
+                    <div class="step-number">6</div>
+                    <div class="step-text">Response</div>
+                </div>
+            </div>
+            <div class="step-explanation" id="step-explanation">
+                Click a step to see what happens!
+            </div>
+        </section>
+
+        <!-- 5. Non-Deterministic -->
+        <section class="game-container">
+            <h2>🎲 Activity 5: Non-Deterministic Nature</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Why Different Answers?</strong>
+                    <p>Unlike calculators, GenAI is <strong>non-deterministic</strong>. Same question = different answers! The model considers multiple possibilities, promoting creativity and adaptability. <strong>This is a feature, not a bug!</strong></p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Ask the same question 3 times and see different responses!</p>
+
+            <div class="non-det-demo">
+                <div class="prompt-box">
+                    <strong>Your Prompt:</strong> "Write a haiku about the moon"
+                </div>
+                <button class="btn" onclick="generateNonDet()">🎲 Generate Response</button>
+                <div class="responses-box" id="responses-box"></div>
+            </div>
+        </section>
+
+        <!-- 6. Diffusion Model -->
+        <section class="game-container">
+            <h2>🎨 Activity 6: Diffusion Model</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>How AI Creates Images</strong>
+                    <p>Unlike humans who build from dots and lines, AI works in reverse. Diffusion models start with <strong>pure noise</strong> and gradually remove it to reveal an image - like a sculptor refining a rough stone into a masterpiece!</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Watch the diffusion process transform noise into an image!</p>
+
+            <div class="diffusion-demo">
+                <div class="diffusion-stages">
+                    <div class="stage" id="stage-1">🌫️ Pure Noise</div>
+                    <div class="stage-arrow">→</div>
+                    <div class="stage" id="stage-2">🔲 Rough Shapes</div>
+                    <div class="stage-arrow">→</div>
+                    <div class="stage" id="stage-3">🎨 Details Form</div>
+                    <div class="stage-arrow">→</div>
+                    <div class="stage" id="stage-4">✨ Final Image</div>
+                </div>
+                <button class="btn" onclick="animateDiffusion()">🎬 Start Diffusion Process</button>
+            </div>
+        </section>
+
+        <!-- 7. Parameters -->
+        <section class="game-container">
+            <h2>📊 Activity 7: Parameters (Model Size)</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>What are Parameters?</strong>
+                    <p>The "brain size" of an AI model. More parameters = more capacity to learn, but not always better! GPT-2: 1.5B (school library), GPT-3: 175B (100,000 people's memories), GPT-4: 1.7T (books to the moon!).</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Match the model to its parameter count!</p>
+
+            <div class="params-game">
+                <div class="model-list">
+                    <div class="model-item" draggable="true" data-params="1.5B">GPT-2</div>
+                    <div class="model-item" draggable="true" data-params="175B">GPT-3</div>
+                    <div class="model-item" draggable="true" data-params="1.7T">GPT-4</div>
+                </div>
+                <div class="params-list">
+                    <div class="param-slot" data-params="1.5B">1.5 Billion<br><small>School Library</small></div>
+                    <div class="param-slot" data-params="175B">175 Billion<br><small>100K People's Memories</small></div>
+                    <div class="param-slot" data-params="1.7T">1.7 Trillion<br><small>Books to the Moon</small></div>
+                </div>
+            </div>
+            <div id="params-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 8. Tokenization -->
+        <section class="game-container">
+            <h2>🔤 Activity 8: Tokenization</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>What is Tokenization?</strong>
+                    <p>Splitting text into smaller units (tokens) so AI can process it. "Is Generative AI amazing?" becomes ["Is", "Gener", "ative", "AI", "amazing", "?"] - 6 tokens! Roughly 100 tokens = 75 words.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Type a sentence and see it tokenized!</p>
+
+            <div class="tokenizer-demo">
+                <input type="text" id="token-input" placeholder="Type a sentence here..." style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 1rem;">
+                <button class="btn" onclick="tokenize()">🔤 Tokenize</button>
+                <div class="tokens-display" id="tokens-display"></div>
+                <div id="token-count" class="token-count"></div>
+            </div>
+        </section>
+
+        <!-- 9. Knowledge Cutoff & RAG -->
+        <section class="game-container">
+            <h2>📅 Activity 9: Knowledge Cutoff & RAG</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Knowledge Cutoff & RAG</strong>
+                    <p>AI models are like printed textbooks - knowledge stops at training date. <strong>RAG (Retrieval-Augmented Generation)</strong> fixes this by retrieving fresh info from external sources before answering, reducing hallucinations!</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> See how RAG provides up-to-date answers!</p>
+
+            <div class="rag-demo">
+                <div class="old-model">
+                    <strong>❌ Without RAG:</strong>
+                    <div class="response-box">"I don't have information after my training date (April 2023)."</div>
+                </div>
+                <div class="rag-model">
+                    <strong>✅ With RAG:</strong>
+                    <div class="response-box">"Let me retrieve the latest information... [Searches web] ...Here's the current answer!"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section B Header -->
+        <section class="section-header">
+            <h2>🚀 Section B: Advanced Terminologies</h2>
+            <p style="color: #666; font-size: 0.9rem;">Feel free to skip this section and revisit after mastering Section A!</p>
+        </section>
+
+        <!-- Advanced Terms Info Cards -->
+        <section class="game-container">
+            <h2>📖 Advanced Terms Reference</h2>
+            <div class="terms-grid">
+                <div class="term-card">
+                    <h3>🛡️ Guardrails</h3>
+                    <p>Rules and limits built around GenAI to ensure safe and ethical operation. Prevents harmful outputs.</p>
+                </div>
+                <div class="term-card">
+                    <h3>🤖 AI Agent</h3>
+                    <p>An active system that takes independent actions, not just responding to queries. Can execute tasks autonomously.</p>
+                </div>
+                <div class="term-card">
+                    <h3>🧠 Mixture of Experts (MoE)</h3>
+                    <p>Uses multiple specialized models (experts) instead of one giant model. More efficient and faster.</p>
+                </div>
+                <div class="term-card">
+                    <h3>🔍 Explainable AI (XAI)</h3>
+                    <p>Makes AI decisions clear and understandable to build trust. Shows "why" the AI made a choice.</p>
+                </div>
+                <div class="term-card">
+                    <h3>⚖️ Bias</h3>
+                    <p>Systematic errors in AI outputs. Example: Consistently generating CEOs as men. Can come from biased training data.</p>
+                </div>
+                <div class="term-card">
+                    <h3>😵 Hallucination</h3>
+                    <p>When AI confidently generates false information. Not admitting ignorance - fabricating facts!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="game-container">
+            <h2>📝 Chapter 6 Quiz</h2>
+            <div id="quiz-container">
+                <h3 id="q-text">Loading...</h3>
+                <div id="q-options" class="quiz-options"></div>
+                <div id="q-feedback" class="feedback-area"></div>
+                <button id="q-next" class="btn" style="display:none; margin-top:1rem;" onclick="nextQ()">Next</button>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <h2>Jargon Mastered!</h2>
+            <p>You're now AI-literate and ready for any technical discussion.</p>
+            <button class="btn" onclick="finishChapter()">Mark Complete & Return</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- Activity 1: LLM Matching --- */
+        let llmMatches = { proprietary: 0, opensource: 0 };
+        
+        document.querySelectorAll('.llm-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('llm', item.dataset.llm);
+                e.dataTransfer.setData('type', item.dataset.type);
+            });
+        });
+
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const llm = e.dataTransfer.getData('llm');
+                const type = e.dataTransfer.getData('type');
+                const targetType = zone.dataset.type;
+                
+                if(type === targetType) {
+                    const item = document.querySelector(`.llm-item[data-llm="${llm}"]`);
+                    zone.appendChild(item.cloneNode(true));
+                    item.style.display = 'none';
+                    llmMatches[type]++;
+                    
+                    if(llmMatches.proprietary === 4 && llmMatches.opensource === 3) {
+                        document.getElementById('llm-feedback').innerHTML = "<span style='color:green'>🎉 Perfect! You've categorized all LLMs correctly!</span>";
+                    }
+                } else {
+                    document.getElementById('llm-feedback').innerHTML = "<span style='color:red'>❌ Wrong category. Try again!</span>";
+                    setTimeout(() => document.getElementById('llm-feedback').innerText = '', 2000);
+                }
+            });
+        });
+
+        /* --- Activity 2: Training Data --- */
+        let collectedCount = 0;
+        let qualityScore = 0;
+        
+        document.querySelectorAll('.data-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('quality', item.dataset.quality);
+                e.dataTransfer.setData('text', item.innerText);
+            });
+        });
+
+        document.getElementById('training-box').addEventListener('dragover', (e) => e.preventDefault());
+        document.getElementById('training-box').addEventListener('drop', (e) => {
+            e.preventDefault();
+            const quality = e.dataTransfer.getData('quality');
+            const text = e.dataTransfer.getData('text');
+            const item = Array.from(document.querySelectorAll('.data-item')).find(el => el.innerText === text);
+            
+            if(item && !item.classList.contains('used')) {
+                item.classList.add('used');
+                item.style.opacity = '0.5';
+                collectedCount++;
+                if(quality === 'high') qualityScore++;
+                
+                const collected = document.getElementById('collected-data');
+                const div = document.createElement('div');
+                div.className = 'collected-item';
+                div.innerHTML = text + (quality === 'high' ? ' ✅' : ' ⚠️');
+                collected.appendChild(div);
+                
+                if(collectedCount === 5) {
+                    const feedback = document.getElementById('training-feedback');
+                    if(qualityScore >= 3) {
+                        feedback.innerHTML = "<span style='color:green'>✅ Great training data! High quality = better model performance. Remember: Data quality trumps quantity!</span>";
+                    } else {
+                        feedback.innerHTML = "<span style='color:orange'>⚠️ Too much low-quality data! Poor data yields poor results. Focus on quality sources.</span>";
+                    }
+                }
+            }
+        });
+
+        /* --- Activity 3: Transfer Learning --- */
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('transfer', item.dataset.transfer);
+                e.dataTransfer.setData('text', item.innerText);
+            });
+        });
+
+        document.getElementById('transfer-zone').addEventListener('dragover', (e) => e.preventDefault());
+        document.getElementById('transfer-zone').addEventListener('drop', (e) => {
+            e.preventDefault();
+            const transfer = e.dataTransfer.getData('transfer');
+            const text = e.dataTransfer.getData('text');
+            const item = Array.from(document.querySelectorAll('.skill-item')).find(el => el.innerText === text);
+            
+            if(item && !item.classList.contains('used')) {
+                item.classList.add('used');
+                item.style.opacity = '0.5';
+                
+                if(transfer === 'yes') {
+                    const zone = document.getElementById('transfer-zone');
+                    const div = document.createElement('div');
+                    div.className = 'transferred-skill';
+                    div.innerHTML = text + ' ✅';
+                    zone.appendChild(div);
+                    document.getElementById('transfer-feedback').innerHTML = "<span style='color:green'>✅ Correct! This skill transfers. Grammar rules, sentence structure, and vocabulary patterns can be adapted to Spanish!</span>";
+                } else {
+                    document.getElementById('transfer-feedback').innerHTML = "<span style='color:red'>❌ English words don't transfer directly. The model needs to learn Spanish vocabulary, but can reuse the underlying patterns!</span>";
+                }
+            }
+        });
+
+        /* --- Activity 4: Inference Steps --- */
+        const stepExplanations = {
+            1: "Your prompt 'Is Generative AI amazing?' is broken into tokens: ['Is', 'Gener', 'ative', 'AI', 'amazing', '?']",
+            2: "Each token is converted to a number: 'Is' → 3031, 'Gener' → 4140, etc.",
+            3: "The model reads your prompt and understands the context using everything it learned.",
+            4: "The model predicts the next token, one at a time, considering multiple possibilities.",
+            5: "Predicted tokens (numbers) are converted back into text.",
+            6: "The full response is assembled and returned to you: 'Yes, Generative AI is amazing!'"
+        };
+
+        function showStep(num) {
+            document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('step-explanation').innerHTML = `<strong>Step ${num}:</strong> ${stepExplanations[num]}`;
+        }
+
+        /* --- Activity 5: Non-Deterministic --- */
+        const haikus = [
+            "Silver moon above,\nGentle light on sleeping earth,\nNight's quiet embrace.",
+            "Moon in velvet sky,\nWhispers secrets to the stars,\nDreams begin to bloom.",
+            "Pale moon hangs so high,\nCasting shadows on the ground,\nNature's soft lullaby."
+        ];
+        let haikuIndex = 0;
+
+        function generateNonDet() {
+            const box = document.getElementById('responses-box');
+            if(haikuIndex < 3) {
+                const div = document.createElement('div');
+                div.className = 'haiku-response';
+                div.innerHTML = `<strong>Response ${haikuIndex + 1}:</strong><br><em>${haikus[haikuIndex]}</em>`;
+                box.appendChild(div);
+                haikuIndex++;
+            } else {
+                document.getElementById('responses-box').innerHTML += '<div style="color:green; margin-top:1rem;"><strong>✅ See? Same prompt, different creative responses! This is non-deterministic behavior.</strong></div>';
+            }
+        }
+
+        /* --- Activity 6: Diffusion --- */
+        function animateDiffusion() {
+            const stages = ['stage-1', 'stage-2', 'stage-3', 'stage-4'];
+            let current = 0;
+            
+            stages.forEach((id, idx) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('active');
+                    if(idx === 3) {
+                        document.getElementById('stage-4').innerHTML = '✨ Final Image: A beautiful landscape!';
+                    }
+                }, idx * 1000);
+            });
+        }
+
+        /* --- Activity 7: Parameters --- */
+        document.querySelectorAll('.model-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('params', item.dataset.params);
+                e.dataTransfer.setData('text', item.innerText);
+            });
+        });
+
+        document.querySelectorAll('.param-slot').forEach(slot => {
+            slot.addEventListener('dragover', (e) => e.preventDefault());
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const params = e.dataTransfer.getData('params');
+                const text = e.dataTransfer.getData('text');
+                
+                if(params === slot.dataset.params) {
+                    slot.style.background = '#e8f5e9';
+                    slot.style.border = '2px solid var(--primary-color)';
+                    slot.innerHTML = `<strong>${text}</strong><br>${slot.innerHTML.split('<br>')[1]}`;
+                    document.querySelector(`.model-item[data-params="${params}"]`).style.display = 'none';
+                    
+                    const allMatched = Array.from(document.querySelectorAll('.param-slot')).every(s => s.style.background === 'rgb(232, 245, 233)');
+                    if(allMatched) {
+                        document.getElementById('params-feedback').innerHTML = "<span style='color:green'>🎉 Perfect! You understand model sizes. More parameters = bigger 'brain', but optimization matters too!</span>";
+                    }
+                } else {
+                    slot.style.background = '#ffebee';
+                    setTimeout(() => slot.style.background = '', 1000);
+                }
+            });
+        });
+
+        /* --- Activity 8: Tokenization --- */
+        function tokenize() {
+            const text = document.getElementById('token-input').value.trim();
+            if(!text) {
+                alert('Enter some text first!');
+                return;
+            }
+            
+            // Simple tokenization simulation
+            const words = text.split(' ');
+            const tokens = [];
+            words.forEach(word => {
+                if(word.length > 6) {
+                    tokens.push(word.substring(0, 4), word.substring(4));
+                } else {
+                    tokens.push(word);
+                }
+            });
+            
+            const display = document.getElementById('tokens-display');
+            display.innerHTML = tokens.map(t => `<span class="token">${t}</span>`).join(' ');
+            
+            document.getElementById('token-count').innerHTML = `<strong>Total Tokens:</strong> ${tokens.length} | <strong>Words:</strong> ${words.length} | <strong>Rule of Thumb:</strong> ~${Math.round(tokens.length * 0.75)} words`;
+        }
+
+        /* --- Quiz --- */
+        const quizData = [
+            { q: "Training data refers to the information fed to an AI model after its learning phase.", a: false },
+            { q: "Inference is the phase where a generative AI model is put to use, like answering questions or creating images.", a: true },
+            { q: "Generative AI models are deterministic, meaning they will always give the exact same answer to the same question.", a: false },
+            { q: "Diffusion models start with a clear image and slowly add noise to generate new pictures.", a: false },
+            { q: "An 'AI hallucination' is when an AI model admits it doesn't know the answer.", a: false },
+            { q: "Guardrails are rules and limits built around generative AI to ensure it operates safely and ethically.", a: true },
+            { q: "An AI Agent is a passive system that only responds to queries and does not take independent actions.", a: false },
+            { q: "A Mixture of Experts (MoE) model design uses a single, giant model to handle all tasks for maximum efficiency.", a: false },
+            { q: "Explainable AI (XAI) aims to make AI decisions clear and understandable to build trust.", a: true },
+            { q: "If an AI tool consistently generates images of CEOs as men, this is most likely an example of a bias.", a: true }
+        ];
+        
+        let qIndex = 0;
+        let qScore = 0;
+
+        function loadQ() {
+            const q = quizData[qIndex];
+            document.getElementById('q-text').innerText = `Q${qIndex+1}: ${q.q}`;
+            const opts = document.getElementById('q-options');
+            opts.innerHTML = `
+                <div class="quiz-option" onclick="checkQ(true, this)">True</div>
+                <div class="quiz-option" onclick="checkQ(false, this)">False</div>
+            `;
+            document.getElementById('q-next').style.display = 'none';
+            document.getElementById('q-feedback').innerText = '';
+        }
+
+        function checkQ(userAns, el) {
+             const correct = quizData[qIndex].a === userAns;
+             const feedback = document.getElementById('q-feedback');
+             
+             document.querySelectorAll('.quiz-option').forEach(o => o.style.pointerEvents = 'none');
+
+             if(correct) {
+                 el.classList.add('correct');
+                 feedback.innerHTML = "<span style='color:green'>Correct!</span>";
+                 qScore++;
+             } else {
+                 el.classList.add('wrong');
+                 feedback.innerHTML = "<span style='color:red'>Incorrect.</span>";
+             }
+             document.getElementById('q-next').style.display = 'inline-block';
+        }
+
+        function nextQ() {
+            qIndex++;
+            if(qIndex < quizData.length) loadQ();
+            else {
+                document.getElementById('quiz-container').innerHTML = `<h3>Quiz Done! Score: ${qScore}/${quizData.length}</h3>`;
+            }
+        }
+        loadQ();
+
+        function finishChapter() {
+            localStorage.setItem('c6_complete', 'true');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+

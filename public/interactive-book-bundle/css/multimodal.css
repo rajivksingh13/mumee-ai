@@ -1,0 +1,124 @@
+/* --- Multimodal Game Styles --- */
+.multimodal-game {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.multimodal-medha {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.multimodal-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #e0f7fa;
+    border: 4px solid #00acc1;
+    padding: 5px;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.multimodal-avatar.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 172, 193, 0.4);
+    border-color: #00bcd4;
+}
+
+.input-node {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid #e2e8f0;
+    z-index: 1;
+}
+
+.input-node:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+    background: #f0fdf4;
+}
+
+.input-node.connected {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: white;
+}
+
+/* Circular Positioning */
+.node-1 { top: 0; left: 50%; transform: translate(-50%, -120%); }
+.node-2 { top: 20%; right: 0; transform: translate(120%, -50%); }
+.node-3 { bottom: 20%; right: 0; transform: translate(120%, 50%); }
+.node-4 { bottom: 0; left: 50%; transform: translate(-50%, 120%); }
+.node-5 { bottom: 20%; left: 0; transform: translate(-120%, 50%); }
+.node-6 { top: 20%; left: 0; transform: translate(-120%, -50%); }
+
+.output-display {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px dashed #cbd5e1;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.output-display.active {
+    background: white;
+    border-style: solid;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.multimodal-controls {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mode-btn {
+    padding: 0.8rem 1.2rem;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mode-btn:hover {
+    background: #f1f5f9;
+}
+
+.mode-btn.selected {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+

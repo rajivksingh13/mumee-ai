@@ -1,0 +1,99 @@
+/* --- Chapter 2: GPT Acronym Game --- */
+.gpt-game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.gpt-draggables {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.drag-term {
+    background: white;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    cursor: grab;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: center;
+    max-width: 200px;
+    transition: transform 0.2s;
+}
+
+.drag-term:active {
+    cursor: grabbing;
+    transform: scale(0.98);
+}
+
+.term-desc {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.4rem;
+}
+
+.gpt-slots {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.gpt-slot {
+    width: 100px;
+    height: 120px;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    background: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.gpt-slot.filled {
+    border-style: solid;
+    border-color: var(--primary-color);
+    background: #e8f5e9;
+}
+
+.slot-letter {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #e0e0e0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+
+.slot-label {
+    font-size: 0.8rem;
+    color: #999;
+    z-index: 1;
+    margin-top: auto;
+    margin-bottom: 1rem;
+}
+
+.gpt-slot .drag-term {
+    width: 90%;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    z-index: 2;
+    cursor: default;
+}
+
+.gpt-slot .term-desc {
+    display: none; /* Hide description when placed to save space */
+}
+

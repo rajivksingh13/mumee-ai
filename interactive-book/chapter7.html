@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7: AI Tomorrow - GenAI Made Simple</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chapter7.css">
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-back">← Back to Dashboard</a>
+        <span>Chapter 7: AI Tomorrow: Where We're Headed</span>
+    </nav>
+
+    <div class="container">
+
+        <!-- Intro -->
+        <section class="pop-in">
+            <h1>AI Tomorrow</h1>
+            <p class="lead">"The Intelligence Age has already started."</p>
+            <p>We're entering the <strong>Intelligence Age</strong> - where AI amplifies our minds just as the steam engine multiplied physical strength. What used to take years now happens in months. The future belongs to those who can imagine, learn continuously, and direct AI with purpose.</p>
+        </section>
+
+        <!-- 1. Physical AI -->
+        <section class="game-container">
+            <h2>🤖 Activity 1: Physical AI - Beyond the Screen</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>The Shift: From Screen to Reality</strong>
+                    <p>AI is stepping into the physical world. Self-driving cars, delivery drones, surgical robots, humanoid assistants. Soon, AI will cook meals, assist construction, and play table tennis as your partner!</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Drag AI applications from "Screen-Based" to "Physical World" to see the evolution!</p>
+
+            <div class="physical-ai-game">
+                <div class="ai-category">
+                    <h4>📱 Screen-Based (Today)</h4>
+                    <div class="ai-item" draggable="true" data-type="screen">Chatbot</div>
+                    <div class="ai-item" draggable="true" data-type="screen">Voice Assistant</div>
+                    <div class="ai-item" draggable="true" data-type="screen">Image Generator</div>
+                </div>
+                <div class="ai-category">
+                    <h4>🌍 Physical World (Tomorrow)</h4>
+                    <div class="drop-zone-physical" id="physical-zone">
+                        <div class="ai-item" style="opacity:0.5;">Self-Driving Car</div>
+                        <div class="ai-item" style="opacity:0.5;">Surgical Robot</div>
+                        <div class="ai-item" style="opacity:0.5;">Humanoid Assistant</div>
+                    </div>
+                </div>
+            </div>
+            <div id="physical-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 2. Jobs & Skills -->
+        <section class="game-container">
+            <h2>💼 Activity 2: Jobs of Tomorrow</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Will Robots Take Your Job?</strong>
+                    <p>History shows: automobiles destroyed carriage jobs but created millions more. AI will eliminate routine jobs (data entry, report writing) but open new fields in robotics, automation, and AI support. <strong>The key is upskilling!</strong></p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Categorize jobs as "At Risk" or "Emerging Opportunities"!</p>
+
+            <div class="jobs-game">
+                <div class="job-pool">
+                    <div class="job-card" draggable="true" data-risk="high">Data Entry Clerk</div>
+                    <div class="job-card" draggable="true" data-risk="high">Report Writer</div>
+                    <div class="job-card" draggable="true" data-risk="low">AI Safety Engineer</div>
+                    <div class="job-card" draggable="true" data-risk="low">Robotics Technician</div>
+                    <div class="job-card" draggable="true" data-risk="high">Basic Customer Support</div>
+                    <div class="job-card" draggable="true" data-risk="low">AI Prompt Engineer</div>
+                </div>
+                <div class="job-categories">
+                    <div class="category-box" id="at-risk">
+                        <h4>⚠️ At Risk</h4>
+                        <div class="drop-zone-jobs"></div>
+                    </div>
+                    <div class="category-box" id="emerging">
+                        <h4>🚀 Emerging Opportunities</h4>
+                        <div class="drop-zone-jobs"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="jobs-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 3. Children & AI -->
+        <section class="game-container">
+            <h2>👶 Activity 3: Children & GenAI - The Right Approach</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>What Should Children Learn?</strong>
+                    <p>Kids today ask ChatGPT before parents. This risks "digital dependency" and "capability atrophy." <strong>Under 11:</strong> Generally avoid GenAI. <strong>Over 11:</strong> Use with supervision, teach critical thinking, encourage first drafts before AI refinement.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Select the correct approach for different age groups!</p>
+
+            <div class="children-scenarios">
+                <div class="scenario-card" onclick="checkScenario(this, 'under11', false)">
+                    <strong>Age 8:</strong> "Can I use ChatGPT for my homework?"
+                    <div class="scenario-options">
+                        <div class="option" data-correct="false">✅ Yes, anytime!</div>
+                        <div class="option" data-correct="true">❌ No, avoid GenAI under 11</div>
+                    </div>
+                </div>
+                <div class="scenario-card" onclick="checkScenario(this, 'over11', true)">
+                    <strong>Age 14:</strong> "Should I write my essay first, then use AI?"
+                    <div class="scenario-options">
+                        <div class="option" data-correct="true">✅ Yes! Write first, then refine with AI</div>
+                        <div class="option" data-correct="false">❌ No, let AI write it for you</div>
+                    </div>
+                </div>
+            </div>
+            <div id="children-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 4. Skills for Future -->
+        <section class="game-container">
+            <h2>🎯 Activity 4: Skills for the Future</h2>
+            <p><strong>Mission:</strong> Select the skills that will be most valuable in the AI era!</p>
+
+            <div class="skills-grid">
+                <div class="skill-card" onclick="selectSkill(this)">Creativity & Imagination</div>
+                <div class="skill-card" onclick="selectSkill(this)">Critical Thinking</div>
+                <div class="skill-card" onclick="selectSkill(this)">Collaboration</div>
+                <div class="skill-card" onclick="selectSkill(this)">STEM (Math & Physics)</div>
+                <div class="skill-card" onclick="selectSkill(this)">Empathy</div>
+                <div class="skill-card" onclick="selectSkill(this)">Leadership & Public Speaking</div>
+                <div class="skill-card" onclick="selectSkill(this)">Adaptability</div>
+                <div class="skill-card" onclick="selectSkill(this)">Memorizing Facts</div>
+            </div>
+            <div id="skills-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 5. Opportunities -->
+        <section class="game-container">
+            <h2>💡 Activity 5: Find New Opportunities</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>The $15.7 Trillion Opportunity</strong>
+                    <p>PwC estimates AI could add $15.7 trillion to the global economy by 2030. Winners won't chase fads - they'll spot real problems and solve them with AI.</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Match the business opportunity to its description!</p>
+
+            <div class="opportunities-game">
+                <div class="opp-list">
+                    <div class="opp-item" draggable="true" data-opp="gifts">Personalized Gifts</div>
+                    <div class="opp-item" draggable="true" data-opp="tutoring">Tutoring Support</div>
+                    <div class="opp-item" draggable="true" data-opp="social">Social Media Help</div>
+                </div>
+                <div class="opp-descriptions">
+                    <div class="opp-slot" data-opp="gifts">Use AI to turn child details into custom storybooks</div>
+                    <div class="opp-slot" data-opp="tutoring">Create AI-powered quizzes and study guides</div>
+                    <div class="opp-slot" data-opp="social">Draft posts for small businesses</div>
+                </div>
+            </div>
+            <div id="opp-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- 6. Tools Explorer -->
+        <section class="game-container">
+            <h2>🛠️ Activity 6: AI Tools Explorer</h2>
+            <p><strong>Mission:</strong> Select a task and discover the best AI tool for it!</p>
+
+            <div class="tools-selector">
+                <div class="task-buttons">
+                    <button class="btn btn-outline" onclick="showTool('allround')">All-Round Use</button>
+                    <button class="btn btn-outline" onclick="showTool('google')">Google Workspace</button>
+                    <button class="btn btn-outline" onclick="showTool('realtime')">Real-time News</button>
+                    <button class="btn btn-outline" onclick="showTool('research')">Research & Docs</button>
+                    <button class="btn btn-outline" onclick="showTool('coding')">Coding & Legal</button>
+                </div>
+                <div class="tool-result" id="tool-result">
+                    <p style="color: #999;">Select a task to see the best tool!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Certifications Path -->
+        <section class="game-container">
+            <h2>🎓 Activity 7: Certification Pathway</h2>
+            <div class="concept-bulb">
+                <div class="bulb-icon">💡</div>
+                <div>
+                    <strong>Structured Learning Path</strong>
+                    <p>Start with Google's free Generative AI Leader course (beginner-friendly), then progress to AWS AI Practitioner (intermediate), and finally NVIDIA's NCA-GENL (advanced). No prerequisites required!</p>
+                </div>
+            </div>
+
+            <p><strong>Mission:</strong> Click through the certification pathway!</p>
+
+            <div class="cert-pathway">
+                <div class="cert-level" onclick="showCert(1)">
+                    <div class="cert-badge beginner">1</div>
+                    <h4>Google Cloud<br>Generative AI Leader</h4>
+                    <p>Free • Beginner</p>
+                </div>
+                <div class="cert-arrow">→</div>
+                <div class="cert-level" onclick="showCert(2)">
+                    <div class="cert-badge intermediate">2</div>
+                    <h4>AWS Certified<br>AI Practitioner</h4>
+                    <p>Intermediate</p>
+                </div>
+                <div class="cert-arrow">→</div>
+                <div class="cert-level" onclick="showCert(3)">
+                    <div class="cert-badge advanced">3</div>
+                    <h4>NVIDIA NCA-GENL</h4>
+                    <p>Advanced</p>
+                </div>
+            </div>
+            <div class="cert-details" id="cert-details">
+                <p style="color: #999;">Click a certification to learn more!</p>
+            </div>
+        </section>
+
+        <!-- Key Takeaways -->
+        <section class="game-container">
+            <h2>📋 Key Takeaways</h2>
+            <div class="takeaways-grid">
+                <div class="takeaway-card">
+                    <h3>🌍 The Intelligence Age</h3>
+                    <p>AI is amplifying our minds, just as steam engines multiplied physical strength. The pace is accelerating.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>🤖 Physical AI</h3>
+                    <p>AI is moving from screens to the physical world - robots, drones, humanoid assistants.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>💼 Jobs Evolution</h3>
+                    <p>Routine jobs will vanish, but new opportunities in AI, robotics, and automation will emerge.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>👶 Children & AI</h3>
+                    <p>Under 11: Avoid GenAI. Over 11: Supervised use with critical thinking education.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>💰 Opportunities</h3>
+                    <p>$15.7 trillion potential by 2030. Focus on solving real problems, not chasing fads.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>🎓 Build Roots First</h3>
+                    <p>Learn Python, ML, deploy models, build Custom GPTs, create AI Agents. No shortcuts to earning.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <h2>Chapter Complete!</h2>
+            <p>You're now equipped to navigate the Intelligence Age.</p>
+            <p><strong>Remember:</strong> The future belongs to those who can imagine, learn continuously, and direct AI with purpose.</p>
+            <p style="margin-top: 1rem;"><a href="https://www.cloudskillsboost.google/paths/1951" target="_blank" class="btn" style="text-decoration: none; display: inline-block;">🎓 Start Google's Free AI Course</a></p>
+            <button class="btn" onclick="finishChapter()" style="margin-top: 1rem;">Mark Complete & Return</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- Activity 1: Physical AI --- */
+        document.querySelectorAll('.ai-item[data-type="screen"]').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('type', 'screen');
+            });
+        });
+
+        document.getElementById('physical-zone').addEventListener('dragover', (e) => e.preventDefault());
+        document.getElementById('physical-zone').addEventListener('drop', (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('physical-feedback');
+            feedback.innerHTML = "<span style='color:green'>✅ Correct! AI is evolving from screen-based to physical world applications. The future is here!</span>";
+        });
+
+        /* --- Activity 2: Jobs Game --- */
+        let jobsCorrect = 0;
+        document.querySelectorAll('.job-card').forEach(card => {
+            card.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('risk', card.dataset.risk);
+                e.dataTransfer.setData('text', card.innerText);
+            });
+        });
+
+        document.querySelectorAll('.drop-zone-jobs').forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const risk = e.dataTransfer.getData('risk');
+                const text = e.dataTransfer.getData('text');
+                const isAtRisk = zone.parentElement.id === 'at-risk';
+                
+                if((risk === 'high' && isAtRisk) || (risk === 'low' && !isAtRisk)) {
+                    const card = Array.from(document.querySelectorAll('.job-card')).find(c => c.innerText === text);
+                    if(card && !card.classList.contains('used')) {
+                        card.classList.add('used');
+                        card.style.display = 'none';
+                        const div = document.createElement('div');
+                        div.className = 'job-card';
+                        div.innerText = text;
+                        zone.appendChild(div);
+                        jobsCorrect++;
+                        
+                        if(jobsCorrect === 6) {
+                            document.getElementById('jobs-feedback').innerHTML = "<span style='color:green'>🎉 Perfect! You understand the job market evolution. Focus on upskilling for emerging opportunities!</span>";
+                        }
+                    }
+                } else {
+                    document.getElementById('jobs-feedback').innerHTML = "<span style='color:red'>❌ Wrong category. Think: Routine jobs = At Risk, AI/robotics = Emerging!</span>";
+                    setTimeout(() => document.getElementById('jobs-feedback').innerText = '', 2000);
+                }
+            });
+        });
+
+        /* --- Activity 3: Children Scenarios --- */
+        function checkScenario(card, type, correct) {
+            const options = card.querySelectorAll('.option');
+            options.forEach(opt => {
+                if(opt.dataset.correct === 'true') {
+                    opt.style.background = '#e8f5e9';
+                    opt.style.border = '2px solid var(--primary-color)';
+                } else {
+                    opt.style.opacity = '0.5';
+                }
+            });
+            
+            const feedback = document.getElementById('children-feedback');
+            if(type === 'under11') {
+                feedback.innerHTML = "<span style='color:green'>✅ Correct! Children under 11 should generally avoid GenAI to prevent digital dependency.</span>";
+            } else {
+                feedback.innerHTML = "<span style='color:green'>✅ Correct! Teenagers should write first drafts independently, then use AI for refinement with supervision.</span>";
+            }
+        }
+
+        /* --- Activity 4: Skills Selection --- */
+        let selectedSkills = [];
+        const valuableSkills = ['Creativity & Imagination', 'Critical Thinking', 'Collaboration', 'STEM (Math & Physics)', 'Empathy', 'Leadership & Public Speaking', 'Adaptability'];
+        
+        function selectSkill(card) {
+            const skill = card.innerText;
+            if(card.classList.contains('selected')) {
+                card.classList.remove('selected');
+                selectedSkills = selectedSkills.filter(s => s !== skill);
+            } else {
+                card.classList.add('selected');
+                selectedSkills.push(skill);
+            }
+            
+            const feedback = document.getElementById('skills-feedback');
+            if(selectedSkills.length === 7 && selectedSkills.every(s => valuableSkills.includes(s))) {
+                feedback.innerHTML = "<span style='color:green'>🎉 Perfect selection! These are the timeless skills that will matter in the AI era. 'Memorizing Facts' is less valuable - AI can do that!</span>";
+            } else if(selectedSkills.length > 0) {
+                if(selectedSkills.includes('Memorizing Facts')) {
+                    feedback.innerHTML = "<span style='color:orange'>⚠️ 'Memorizing Facts' is less valuable - AI excels at this. Focus on creativity, critical thinking, and human skills!</span>";
+                }
+            }
+        }
+
+        /* --- Activity 5: Opportunities --- */
+        let oppMatches = 0;
+        document.querySelectorAll('.opp-item').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('opp', item.dataset.opp);
+            });
+        });
+
+        document.querySelectorAll('.opp-slot').forEach(slot => {
+            slot.addEventListener('dragover', (e) => e.preventDefault());
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const opp = e.dataTransfer.getData('opp');
+                if(opp === slot.dataset.opp) {
+                    slot.style.background = '#e8f5e9';
+                    slot.style.border = '2px solid var(--primary-color)';
+                    document.querySelector(`.opp-item[data-opp="${opp}"]`).style.display = 'none';
+                    oppMatches++;
+                    
+                    if(oppMatches === 3) {
+                        document.getElementById('opp-feedback').innerHTML = "<span style='color:green'>🎉 Great! These are beginner-friendly micro business opportunities. Remember: solve real problems, not just wrap existing models!</span>";
+                    }
+                } else {
+                    slot.style.background = '#ffebee';
+                    setTimeout(() => slot.style.background = '', 1000);
+                }
+            });
+        });
+
+        /* --- Activity 6: Tools Explorer --- */
+        const tools = {
+            allround: {
+                name: "ChatGPT",
+                desc: "All-round use (text, audio, video, code, automation)",
+                strength: "Versatility across domains"
+            },
+            google: {
+                name: "Gemini",
+                desc: "Google Workspace users",
+                strength: "Deep integration with Gmail, Docs, Sheets, Drive"
+            },
+            realtime: {
+                name: "Grok",
+                desc: "Social media & real-time news",
+                strength: "Witty, realtime news insights, instant responses on X (Twitter)"
+            },
+            research: {
+                name: "Perplexity",
+                desc: "Check Labs feature",
+                strength: "Automatically transforms prompts into research-backed docs, slides, dashboards with visualization"
+            },
+            coding: {
+                name: "Claude",
+                desc: "Coding, legal, policy, and long-form work",
+                strength: "Safety + long-context reasoning (200k+ tokens)"
+            }
+        };
+
+        function showTool(type) {
+            const tool = tools[type];
+            const result = document.getElementById('tool-result');
+            result.innerHTML = `
+                <div class="tool-card">
+                    <h3>${tool.name}</h3>
+                    <p><strong>Best For:</strong> ${tool.desc}</p>
+                    <p><strong>Key Strength:</strong> ${tool.strength}</p>
+                </div>
+            `;
+            result.classList.add('pop-in');
+        }
+
+        /* --- Activity 7: Certifications --- */
+        const certs = {
+            1: {
+                name: "Google Cloud Generative AI Leader",
+                level: "Beginner",
+                cost: "Free",
+                desc: "Top quality resources from Google. Best for beginners. No prerequisites required.",
+                link: "https://www.cloudskillsboost.google/paths/1951"
+            },
+            2: {
+                name: "AWS Certified AI Practitioner",
+                level: "Intermediate",
+                cost: "Paid",
+                desc: "Good for intermediate learners. Familiarity with core AWS services is required.",
+                link: "#"
+            },
+            3: {
+                name: "NVIDIA Certified Associate: Generative AI LLMs (NCA-GENL)",
+                level: "Advanced",
+                cost: "Paid",
+                desc: "A bit advanced. Try this after completing Google and AWS certifications.",
+                link: "#"
+            }
+        };
+
+        function showCert(num) {
+            const cert = certs[num];
+            const details = document.getElementById('cert-details');
+            details.innerHTML = `
+                <div class="cert-info">
+                    <h3>${cert.name}</h3>
+                    <p><strong>Level:</strong> ${cert.level} | <strong>Cost:</strong> ${cert.cost}</p>
+                    <p>${cert.desc}</p>
+                    ${cert.link !== '#' ? `<a href="${cert.link}" target="_blank" class="btn" style="margin-top:1rem; text-decoration:none; display:inline-block;">🎓 Start Course</a>` : ''}
+                </div>
+            `;
+            details.classList.add('pop-in');
+        }
+
+        function finishChapter() {
+            localStorage.setItem('c7_complete', 'true');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+

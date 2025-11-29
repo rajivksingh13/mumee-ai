@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Made Simple - Interactive Learning</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Modern Hero Header -->
+    <header>
+        <div class="header-content">
+            <div class="header-text">
+                <h1><a href="https://mybook.to/nEWJsD" target="_blank" style="text-decoration: none; color: inherit;">GenAI Made Simple</a></h1>
+                <p class="subtitle">From Beginner to Power User. Learn through visuals & metaphors.</p>
+                <div class="tagline-badges">
+                    <span class="tagline-badge">⚽ Interactive Games</span>
+                    <span class="tagline-badge">🧩 Activity Based Learning</span>
+                    <span class="tagline-badge">💡 Jargon Free</span>
+                </div>
+            </div>
+            <div class="header-image">
+                <!-- Placeholder for the user's image -->
+                <a href="https://mybook.to/nEWJsD" target="_blank" style="display: block; width: 100%;">
+                    <img src="assets/book-cover.png" alt="GenAI Made Simple Book Cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'background:#e8f5e9; width:200px; height:280px; display:flex; align-items:center; justify-content:center; border-radius:8px; color:#2e7d32; font-weight:bold;\'>Book Image Here</div>'">
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="chapter-grid" style="margin-bottom: 1rem;">
+            <!-- Chapter 1 -->
+            <a href="chapter1.html" class="chapter-card">
+                <div class="chapter-number">Chapter 1</div>
+                <h2 class="chapter-title">A New Reality: Your Journey into the World of GenAI</h2>
+                <p class="chapter-desc">Discover the "AI Tsunami", meet ChatGPT, and explore the AI umbrella.</p>
+                <span class="status-badge" id="badge-c1">Start Learning</span>
+            </a>
+
+            <!-- Chapter 2 -->
+            <a href="chapter2.html" class="chapter-card">
+                <div class="chapter-number">Chapter 2</div>
+                <h2 class="chapter-title">Inside the AI’s Mind: How GenAI Works?</h2>
+                <p class="chapter-desc">How does GenAI work? Train "Medha" and understand patterns.</p>
+                <span class="status-badge" id="badge-c2">Start Learning</span>
+            </a>
+
+            <!-- Chapter 3 -->
+            <a href="chapter3.html" class="chapter-card">
+                <div class="chapter-number">Chapter 3</div>
+                <h2 class="chapter-title">Prompt Engineering: The Art of Talking to AI</h2>
+                <p class="chapter-desc">Master inputs to get the best outputs. Zero-Shot vs Few-Shot.</p>
+                <span class="status-badge" id="badge-c3">Start Learning</span>
+            </a>
+
+            <!-- Chapter 4 -->
+            <a href="chapter4.html" class="chapter-card">
+                <div class="chapter-number">Chapter 4</div>
+                <h2 class="chapter-title">Beyond the Basics: High-Impact Prompt Engineering Techniques</h2>
+                <p class="chapter-desc">Advanced techniques to get the most out of AI models.</p>
+                <span class="status-badge" id="badge-c4">Start Learning</span>
+            </a>
+
+             <!-- Chapter 5 -->
+             <a href="chapter5.html" class="chapter-card">
+                <div class="chapter-number">Chapter 5</div>
+                <h2 class="chapter-title">Master ChatGPT: Turn it into Your Smarter Second Brain</h2>
+                <p class="chapter-desc">Strategies to integrate AI into your daily workflow.</p>
+                <span class="status-badge" id="badge-c5">Start Learning</span>
+            </a>
+
+             <!-- Chapter 6 -->
+             <a href="chapter6.html" class="chapter-card">
+                <div class="chapter-number">Chapter 6</div>
+                <h2 class="chapter-title">GenAI Terms Made Simple: Jargon Buster</h2>
+                <p class="chapter-desc">Demystifying the complex vocabulary of AI.</p>
+                <span class="status-badge" id="badge-c6">Start Learning</span>
+            </a>
+
+             <!-- Chapter 7 -->
+             <a href="chapter7.html" class="chapter-card">
+                <div class="chapter-number">Chapter 7</div>
+                <h2 class="chapter-title">AI Tomorrow: Where We're Headed</h2>
+                <p class="chapter-desc">Future trends and ethical considerations.</p>
+                <span class="status-badge" id="badge-c7">Start Learning</span>
+            </a>
+
+            <!-- Assessment Card -->
+            <a href="assessment.html" class="chapter-card disabled" id="assessment-card">
+                <div class="chapter-number">Final Step</div>
+                <h2 class="chapter-title">Assessment & Certificate Download</h2>
+                <p class="chapter-desc">Prove your skills and earn your certificate.</p>
+                <span class="status-badge locked" id="badge-assessment">Locked</span>
+            </a>
+        </div>
+
+        <div class="game-container" style="margin-top: 4rem; display: none;">
+            <h2>Ready to prove your skills?</h2>
+            <p>Complete all chapters to unlock the final assessment.</p>
+        </div>
+    </div>
+  <!-- Conclusion -->
+  <div style="text-align: center; margin: 1rem 0;">      
+    <h2 style="margin-top: 0;">Build strong ChatGPT prompt skills, and grab a free sample on Amazon📖<a href="https://mybook.to/nEWJsD" target="_blank" style="color: var(--primary-color); text-decoration: underline;">GenAI Made Simple📗</a></h2>      
+  </div>
+    <script>
+        // Script to check progress and unlock Assessment
+        document.addEventListener('DOMContentLoaded', () => {
+            const c1Complete = localStorage.getItem('c1_complete');
+            const c2Complete = localStorage.getItem('c2_complete');
+            const c3Complete = localStorage.getItem('c3_complete');
+            const c4Complete = localStorage.getItem('c4_complete');
+            const c5Complete = localStorage.getItem('c5_complete');
+            const c6Complete = localStorage.getItem('c6_complete');
+            const c7Complete = localStorage.getItem('c7_complete');
+
+            // Update C1 Badge
+            if (c1Complete) {
+                const b1 = document.getElementById('badge-c1');
+                b1.textContent = 'Completed';
+                b1.classList.add('completed');
+            }
+
+            // Update C2 Badge
+            if (c2Complete) {
+                const b2 = document.getElementById('badge-c2');
+                b2.textContent = 'Completed';
+                b2.classList.add('completed');
+            }
+
+            // Update C3 Badge
+            if (c3Complete) {
+                const b3 = document.getElementById('badge-c3');
+                b3.textContent = 'Completed';
+                b3.classList.add('completed');
+            }
+
+            // Update C4 Badge
+            if (c4Complete) {
+                const b4 = document.getElementById('badge-c4');
+                if(b4) {
+                    b4.textContent = 'Completed';
+                    b4.classList.add('completed');
+                }
+            }
+
+            // Update C5 Badge
+            if (c5Complete) {
+                const b5 = document.getElementById('badge-c5');
+                if(b5) {
+                    b5.textContent = 'Completed';
+                    b5.classList.add('completed');
+                }
+            }
+
+            // Update C6 Badge
+            if (c6Complete) {
+                const b6 = document.getElementById('badge-c6');
+                if(b6) {
+                    b6.textContent = 'Completed';
+                    b6.classList.add('completed');
+                }
+            }
+
+            // Update C7 Badge
+            if (c7Complete) {
+                const b7 = document.getElementById('badge-c7');
+                if(b7) {
+                    b7.textContent = 'Completed';
+                    b7.classList.add('completed');
+                }
+            }
+
+            // Unlock Assessment if all implemented chapters are done
+            if (c1Complete && c2Complete && c3Complete && c4Complete && c5Complete && c6Complete && c7Complete) {
+                const assessCard = document.getElementById('assessment-card');
+                const assessBadge = document.getElementById('badge-assessment');
+                
+                assessCard.classList.remove('disabled');
+                assessBadge.classList.remove('locked');
+                assessBadge.textContent = 'Take Assessment';
+                assessBadge.classList.add('completed'); // Reuse green style or keep default
+                assessBadge.style.background = 'var(--primary-color)';
+                assessBadge.style.color = 'white';
+            }
+        });
+    </script>
+    
+</body>
+</html>

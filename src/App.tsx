@@ -23,7 +23,10 @@ import AdminPage from './components/AdminPage';
 import AIConsultancyPage from './components/AIConsultancyPage';
 import AIServicesPage from './components/AIServicesPage';
 import AboutUsPage from './components/AboutUsPage';
-import TestWorkshop from './components/TestWorkshop';
+import InteractiveBookPage from './components/InteractiveBookPage';
+import InteractiveBookExperience from './components/InteractiveBookExperience';
+import InteractiveBookStandalone from './components/InteractiveBookStandalone';
+import BookEnrollmentSuccess from './components/BookEnrollmentSuccess';
 
 // Placeholder components for each page
 const Home = () => {
@@ -210,21 +213,6 @@ const Home = () => {
       iconColor: 'text-sky-600',
       link: '/ai-consultant',
       hoverColor: 'group-hover:text-sky-600'
-    },
-    {
-      id: 13,
-      title: 'Test Workshop',
-      category: 'Workshop',
-      description: 'Test workshop for development and experimentation with AI technologies and concepts.',
-      price: 'Paid',
-      badge: 'Test',
-      badgeColor: 'bg-gray-500',
-      gradient: 'from-gray-500 to-slate-600',
-      icon: '🧪',
-      iconBg: 'bg-gray-100',
-      iconColor: 'text-gray-600',
-      link: '/workshops/test-workshop',
-      hoverColor: 'group-hover:text-gray-600'
     }
   ];
 
@@ -917,8 +905,13 @@ const App: React.FC = () => {
         <Route path="/workshops/beginner" element={<BeginnerWorkshop />} />
         <Route path="/workshops/foundation" element={<FoundationWorkshop />} />
         <Route path="/workshops/advance" element={<AdvanceWorkshop />} />
-        <Route path="/workshops/test-workshop" element={<TestWorkshop />} />
         <Route path="/titlihub" element={<TitliHub />} />
+        <Route path="/book" element={<InteractiveBookPage />} />
+        <Route path="/interactive-book" element={<InteractiveBookExperience />} />
+        <Route path="/interactive-book/index.html" element={<InteractiveBookExperience />} />
+        <Route path="/interactive-book-bundle" element={<InteractiveBookStandalone />} />
+        <Route path="/interactive-book-bundle/index.html" element={<InteractiveBookStandalone />} />
+        <Route path="/book-enrollment-success" element={<BookEnrollmentSuccess />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/ai-consultant" element={<AIConsultancyPage />} />
         <Route path="/ai-services" element={<AIServicesPage />} />

@@ -1,0 +1,259 @@
+/* --- Chapter 5: Master ChatGPT --- */
+
+/* Activity 1: AI Fatigue / Custom Instructions */
+.fatigue-box {
+    margin: 2rem 0;
+}
+
+.ai-text-before, .ai-text-after {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.forbidden-word {
+    background: #ffebee;
+    padding: 2px 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    border-bottom: 2px solid #f44336;
+    transition: all 0.2s;
+}
+
+.forbidden-word:hover {
+    background: #ffcdd2;
+}
+
+.ai-text-after.hidden {
+    display: none;
+}
+
+/* Activity 2: Persistent Memory */
+.memory-game {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.memory-input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.memory-storage {
+    background: #e3f2fd;
+    border: 2px solid #90caf9;
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-height: 150px;
+}
+
+.memory-item {
+    background: white;
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary-color);
+    text-align: left;
+}
+
+/* Activity 3: Reference Chat History */
+.reference-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.chat-history {
+    background: #f5f5f5;
+    border-left: 4px solid #9e9e9e;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.today-prompt {
+    display: flex;
+    flex-direction: column;
+}
+
+.ref-response {
+    background: #e8f5e9;
+    border-left: 4px solid var(--primary-color);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.ref-response.hidden {
+    display: none;
+}
+
+/* Activity 4: Modes */
+.modes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.mode-card {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.mode-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.mode-card.selected {
+    border-color: var(--primary-color);
+    background: #e8f5e9;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+}
+
+.mode-card h4 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+/* Activity 5: Branch in New Chat */
+.branch-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.original-chat, .branched-chat {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.branched-chat.hidden {
+    display: none;
+}
+
+.article-preview {
+    background: #f5f5f5;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    font-style: italic;
+    color: #666;
+}
+
+/* Activity 6: Character Consistency */
+.character-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.ref-image-box, .generated-image {
+    background: #f0f0f0;
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.generated-image.hidden {
+    display: none;
+}
+
+.image-placeholder {
+    font-size: 3rem;
+    color: #999;
+}
+
+.prompt-box {
+    display: flex;
+    flex-direction: column;
+}
+
+/* General Elements */
+.concept-bulb {
+    background: #fff8e1;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.bulb-icon {
+    font-size: 1.5rem;
+}
+
+.scenario-box {
+    background: #e3f2fd;
+    border-left: 4px solid var(--primary-color);
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    text-align: left;
+}
+
+/* Additional Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: var(--primary-color);
+}
+
+.feature-card h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.feature-card p {
+    margin-bottom: 0;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+

@@ -10,7 +10,6 @@ const offerings = [
   { to: '/workshops/beginner', label: 'Absolute Beginner', category: 'AI Workshops' },
   { to: '/workshops/foundation', label: 'Foundation Level', category: 'AI Workshops' },
   { to: '/workshops/advance', label: 'Advance Level', category: 'AI Workshops' },
-  { to: '/workshops/test-workshop', label: 'Test Workshop', category: 'AI Workshops' },
   { to: '/ai-consultant', label: 'AI Consultant', category: 'AI Consultant' },
   { to: '/ai-services', label: 'AI Services', category: 'AI Services' },
   // Hidden offerings - will be enabled later
@@ -219,8 +218,24 @@ const Navbar: React.FC = () => {
                     ))}
                   </div>
                 </div>
+
+                {/* Column 4: AI Library */}
+                <div className="px-6 py-4 border-b md:border-b-0 md:border-r border-gray-100 flex-1">
+                  <div className="text-sm font-semibold text-gray-900 mb-3">AI Library</div>
+                  <div className="space-y-2">
+                    <Link
+                      to="/book"
+                      className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
+                      role="menuitem"
+                      tabIndex={dropdown ? 0 : -1}
+                      onClick={() => setDropdown(false)}
+                    >
+                      Interactive Books
+                    </Link>
+                  </div>
+                </div>
                 
-                {/* Column 4: Tech Blogs */}
+                {/* Column 5: Tech Blogs */}
                 <div className="px-6 py-4 border-b md:border-b-0 flex-1">
                   <div className="text-sm font-semibold text-gray-900 mb-3">Tech Blogs</div>
                   <div className="space-y-2">
@@ -266,6 +281,7 @@ const Navbar: React.FC = () => {
           {/* Navigation Links */}
           <Link to="/" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</Link>
           <Link to="/titlihub" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">titliHub</Link>
+          <Link to="/book" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Interactive Book</Link>
 
           {/* User Menu or Auth Buttons */}
           {user ? (
@@ -324,8 +340,22 @@ const Navbar: React.FC = () => {
             </div>
           ) : (
             <>
-              <Link to="/login" className="text-blue-600 hover:text-blue-700 px-3 py-2 rounded-md text-sm font-medium">Log in</Link>
-              <Link to="/signup" className="bg-white hover:bg-gray-50 text-blue-600 px-4 py-2 rounded-md text-sm font-semibold transition-colors border border-blue-600">Join for Free</Link>
+              <Link 
+                to={location.pathname === '/book' || location.pathname === '/interactive-book' 
+                  ? `/login?redirect=${encodeURIComponent(location.pathname)}` 
+                  : '/login'} 
+                className="text-blue-600 hover:text-blue-700 px-3 py-2 rounded-md text-sm font-medium"
+              >
+                Log in
+              </Link>
+              <Link 
+                to={location.pathname === '/book' || location.pathname === '/interactive-book' 
+                  ? `/signup?redirect=${encodeURIComponent(location.pathname)}` 
+                  : '/signup'} 
+                className="bg-white hover:bg-gray-50 text-blue-600 px-4 py-2 rounded-md text-sm font-semibold transition-colors border border-blue-600"
+              >
+                Join for Free
+              </Link>
             </>
           )}
 
@@ -369,6 +399,7 @@ const Navbar: React.FC = () => {
           </div>
           <Link to="/" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>Home</Link>
           <Link to="/titlihub" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>titliHub</Link>
+          <Link to="/book" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>Interactive Book</Link>
           
           {/* Mobile Explore Dropdown */}
           <div className="block">
@@ -418,6 +449,14 @@ const Navbar: React.FC = () => {
                   ))}
                 </div>
                 
+                {/* AI Library Section */}
+                <div className="mb-3">
+                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">AI Library</div>
+                  <Link to="/book" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
+                    Interactive Books
+                  </Link>
+                </div>
+                
                 {/* Mobile Tech Blogs Section */}
                 <div className="border-t border-gray-200 pt-2">
                   <div className="text-gray-900 px-3 py-2 text-sm font-semibold">Tech Blogs</div>
@@ -465,10 +504,22 @@ const Navbar: React.FC = () => {
             </div>
           ) : (
             <>
-              <Link to="/login" className="block mt-2 text-blue-600 hover:text-blue-700 px-4 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>
+              <Link 
+                to={location.pathname === '/book' || location.pathname === '/interactive-book' 
+                  ? `/login?redirect=${encodeURIComponent(location.pathname)}` 
+                  : '/login'} 
+                className="block mt-2 text-blue-600 hover:text-blue-700 px-4 py-2 rounded-md text-base font-medium" 
+                onClick={() => setOpen(false)}
+              >
                 Login
               </Link>
-              <Link to="/signup" className="block mt-2 bg-white hover:bg-gray-50 text-blue-600 px-4 py-2 rounded-md text-base font-semibold border border-blue-600" onClick={() => setOpen(false)}>
+              <Link 
+                to={location.pathname === '/book' || location.pathname === '/interactive-book' 
+                  ? `/signup?redirect=${encodeURIComponent(location.pathname)}` 
+                  : '/signup'} 
+                className="block mt-2 bg-white hover:bg-gray-50 text-blue-600 px-4 py-2 rounded-md text-base font-semibold border border-blue-600" 
+                onClick={() => setOpen(false)}
+              >
                 Join for Free
               </Link>
             </>

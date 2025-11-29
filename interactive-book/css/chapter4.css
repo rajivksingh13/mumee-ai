@@ -1,0 +1,344 @@
+/* --- Chapter 4: High-Impact Prompt Engineering --- */
+
+/* Activity 1: ELI5 Slider */
+.eli-container {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.eli-slider {
+    width: 100%;
+    max-width: 500px;
+    height: 15px;
+    border-radius: 10px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.eli-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+}
+
+.eli-labels {
+    display: flex;
+    justify-content: space-between;
+    max-width: 500px;
+    margin: 0.5rem auto 2rem auto;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.eli-response {
+    background: #f0f4c3;
+    padding: 1.5rem;
+    border-radius: 12px;
+    font-style: italic;
+    color: #333;
+    margin-top: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Activity 2: Word Limit */
+.limit-box {
+    border: 2px dashed #ccc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #fafafa;
+    margin: 1.5rem 0;
+}
+
+.limit-content {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Activity 3: Negative Prompting */
+.scenario-box {
+    background: #ffebee;
+    border-left: 4px solid var(--accent-color);
+    padding: 1rem;
+    text-align: left;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* Activity 4: RSIP Loop */
+.rsip-cycle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.rsip-stage {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #999;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.rsip-stage.active {
+    background: var(--secondary-color);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+}
+
+.rsip-paper {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 1.5rem;
+    border-radius: 4px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    margin-bottom: 1rem;
+}
+
+/* Activity 5: RICEQ Framework */
+.riceq-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.riceq-slot {
+    width: 60px;
+    height: 80px;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #e0e0e0;
+    font-weight: 900;
+    background: #f9f9f9;
+    transition: all 0.3s;
+}
+
+.riceq-slot.filled {
+    border-style: solid;
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 0.2rem;
+    text-align: center;
+}
+
+.riceq-draggables {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.riceq-item {
+    padding: 0.5rem 1rem;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: grab;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.riceq-item:active {
+    cursor: grabbing;
+    opacity: 0.5;
+}
+
+/* Activity 6: Reward/Punishment */
+.rp-box {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #f5f5f5;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background 0.3s;
+}
+
+/* Activity 8: Secret Prompt Codes */
+.code-match-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.code-column, .effect-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.code-column h4, .effect-column h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.code-item {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 0.8rem;
+    cursor: grab;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: monospace;
+}
+
+.code-item:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.code-item:active {
+    cursor: grabbing;
+    opacity: 0.5;
+}
+
+.effect-slot {
+    background: #f5f5f5;
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 0.8rem;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+/* Activity 9: Ask Clarifying Questions */
+.clarify-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.vague-prompt {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+    transition: all 0.3s;
+}
+
+.ai-questions {
+    background: #e3f2fd;
+    border-left: 4px solid var(--primary-color);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.ai-questions.hidden {
+    display: none;
+}
+
+.ai-questions ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.ai-questions li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.ai-questions li:before {
+    content: "❓";
+    position: absolute;
+    left: 0;
+}
+
+/* Activity 7: Meta-Prompting */
+.meta-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.meta-box {
+    background: white;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    transition: all 0.5s;
+}
+
+.meta-box.hidden {
+    display: none;
+}
+
+.meta-box strong {
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-family);
+}
+
+/* General Elements */
+.concept-bulb {
+    background: #fff8e1;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.bulb-icon {
+    font-size: 1.5rem;
+}
+
+/* Quiz Overrides if needed */
+.quiz-option {
+    margin-bottom: 0.5rem;
+}

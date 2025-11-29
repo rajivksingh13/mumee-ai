@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1: A New Reality - GenAI Made Simple</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .fact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .fact-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border-left: 4px solid var(--accent-color);
+        }
+        .fact-card:hover {
+            transform: scale(1.05);
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .fact-content {
+            display: none;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .timeline-item {
+            padding: 1rem;
+            background: white;
+            border: 1px solid #ddd;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            cursor: grab;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .timeline-item:active {
+            cursor: grabbing;
+            background: #f0f0ff;
+        }
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        /* --- 3D Stack Game Styles --- */
+        .stack-game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            perspective: 1200px; /* Deeper perspective */
+            margin: 3rem 0;
+        }
+        
+        .draggable-items {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1rem;
+            min-height: 60px;
+        }
+        
+        .drag-item {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px; /* Pill shape */
+            font-weight: 700;
+            cursor: grab;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            user-select: none;
+            border: 2px solid #e0e0e0;
+            background-color: #ffffff;
+            color: #444;
+        }
+
+        .drag-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border-color: #bbb;
+            background-color: #f9f9f9;
+        }
+        .drag-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .stack-tower {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-style: preserve-3d;
+            transform: rotateX(25deg) rotateY(0deg); /* Slightly steeper angle */
+        }
+
+        .stack-layer {
+            width: 300px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            margin-bottom: -20px; /* Tighter stack */
+            border-radius: 16px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #666;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1), 
+                        0 10px 0 rgba(0,0,0,0.05); /* Subtle 3D depth */
+            backdrop-filter: blur(8px);
+            z-index: 1;
+            border: 1px solid rgba(255,255,255,0.6);
+            text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+        }
+
+        /* Hierarchy Sizing & Z-Index */
+        .layer-genai { width: 200px; z-index: 4; margin-bottom: -15px; }
+        .layer-dl    { width: 260px; z-index: 3; margin-bottom: -15px; }
+        .layer-ml    { width: 320px; z-index: 2; margin-bottom: -15px; }
+        .layer-ai    { width: 380px; z-index: 1; margin-bottom: 0; }
+
+        /* Placeholder Styles - Subtle Gradients */
+        .layer-ai    { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #1565c0; box-shadow: 0 10px 0 #90caf9, 0 15px 20px rgba(21, 101, 192, 0.15); }
+        .layer-ml    { background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); color: #00695c; box-shadow: 0 10px 0 #80cbc4, 0 15px 20px rgba(0, 105, 92, 0.15); }
+        .layer-dl    { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); color: #ef6c00; box-shadow: 0 10px 0 #ffcc80, 0 15px 20px rgba(239, 108, 0, 0.15); }
+        .layer-genai { background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); color: #c2185b; box-shadow: 0 10px 0 #f48fb1, 0 15px 20px rgba(194, 24, 91, 0.15); }
+
+        .stack-layer.hovered {
+            transform: translateY(-10px) translateZ(20px);
+            filter: brightness(1.1);
+        }
+        
+        /* Correct State - Vibrant Gradients & White Text */
+        .stack-layer.correct.layer-ai { 
+            background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); 
+            color: white; 
+            box-shadow: 0 10px 0 #0d47a1, 0 20px 40px rgba(33, 150, 243, 0.4); 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: none;
+        }
+        .stack-layer.correct.layer-ml { 
+            background: linear-gradient(135deg, #009688 0%, #00796b 100%); 
+            color: white; 
+            box-shadow: 0 10px 0 #004d40, 0 20px 40px rgba(0, 150, 136, 0.4);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: none;
+        }
+        .stack-layer.correct.layer-dl { 
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%); 
+            color: white; 
+            box-shadow: 0 10px 0 #e65100, 0 20px 40px rgba(255, 152, 0, 0.4);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: none;
+        }
+        .stack-layer.correct.layer-genai { 
+            background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%); 
+            color: white; 
+            box-shadow: 0 10px 0 #880e4f, 0 20px 40px rgba(233, 30, 99, 0.4);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            border: none;
+        }
+
+        /* --- Timeline Styles --- */
+        .timeline-container-styled {
+            min-height: 100px;
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start; /* Start from left */
+            align-items: center;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+            border: 2px dashed #e0e0e0;
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-filled-item {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 120px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .timeline-filled-item:nth-child(odd) {
+             background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+             background: linear-gradient(135deg, #FF6B6B 0%, #EE5253 100%);
+             box-shadow: 0 4px 15px rgba(238, 82, 83, 0.3);
+        }
+        
+        .timeline-filled-item:nth-child(even) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            background: linear-gradient(135deg, #4ECDC4 0%, #26A69A 100%);
+            box-shadow: 0 4px 15px rgba(38, 166, 154, 0.3);
+        }
+
+        .timeline-year {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        
+        .timeline-arrow {
+            font-size: 1.5rem;
+            color: #ccc;
+            font-weight: 900;
+            animation: slideRight 0.5s ease;
+        }
+        
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* --- Celebration Animation --- */
+        .celebration-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .celebration-item {
+            position: absolute;
+            top: -50px;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-back">← Back to Dashboard</a>
+        <span>Chapter 1: A New Reality: Your Journey into the World of GenAI</span>
+    </nav>
+
+    <div class="container">
+        
+        <!-- Intro Section -->
+        <section class="pop-in">
+            <h1>A New Reality: Your Journey into the World of GenAI</h1>
+            <p class="lead">"The speed limit of human progress is now broken."</p>
+            <p>Welcome to the AI Tsunami. From a one-person startup reaching a billion-dollar valuation to AI curing diseases, we are witnessing a revolution. Generative AI (GenAI) is leading this wave, automating tasks and creating content like never before.</p>
+            
+            <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 10px; margin: 2rem 0;">
+                <h3>💡 Key Takeaway</h3>
+                <p>"AI" is an Umbrella Term. GenAI is the "Imagination Machine" inside it.</p>
+            </div>
+        </section>
+
+        <!-- Activity 1: The AI Stack (Formerly Umbrella) -->
+        <section class="game-container">
+            <h2>🎮 Activity 1: Understand Related Terms: The AI Umbrella - Stack it!</h2>
+            <p>Drag the terms to build the AI Hierarchy!</p>
+            <p><em>Hint: Place the broadest term at the bottom (Base) and the most specific term at the top.</em></p>
+            
+            <div class="stack-game-container">
+                <!-- Draggable Source -->
+                <div class="draggable-items" id="draggables">
+                    <div class="drag-item" draggable="true" data-id="AI">Artificial Intelligence</div>
+                    <div class="drag-item" draggable="true" data-id="GenAI">Generative AI</div>
+                    <div class="drag-item" draggable="true" data-id="ML">Machine Learning</div>
+                    <div class="drag-item" draggable="true" data-id="DL">Deep Learning</div>
+                </div>
+
+                <!-- 3D Drop Zones -->
+                <div class="stack-tower">
+                    <!-- Top to Bottom visually for natural stacking, but Logic is based on ID -->
+                    <div class="stack-layer layer-genai" data-target="GenAI">Top Layer (Specific)</div>
+                    <div class="stack-layer layer-dl" data-target="DL">Layer 3</div>
+                    <div class="stack-layer layer-ml" data-target="ML">Layer 2</div>
+                    <div class="stack-layer layer-ai" data-target="AI">Base Layer (Broadest)</div>
+                </div>
+            </div>
+            
+            <div id="stackFeedback" class="feedback-area"></div>
+            <button class="btn" onclick="resetStackGame()">Reset Puzzle</button>
+        </section>
+
+        <!-- Fun Facts Interactive -->
+        <section>
+            <h2>🌍 Fun Facts Explorer</h2>
+            <p>Click the cards to reveal mind-blowing AI facts!</p>
+            <div class="fact-grid">
+                <div class="fact-card" onclick="toggleFact(this)">
+                    <h3>🤖 Sophia</h3>
+                    <div class="fact-content">A female humanoid robot granted citizenship by Saudi Arabia in 2017! The first robot to receive legal personhood.</div>
+                </div>
+                <div class="fact-card" onclick="toggleFact(this)">
+                    <h3>🏛️ Minister Diella</h3>
+                    <div class="fact-content">In 2025, Albania appointed Diella, the world's first AI government minister, to ensure corruption-free decisions.</div>
+                </div>
+                <div class="fact-card" onclick="toggleFact(this)">
+                    <h3>🏅 Robot Games</h3>
+                    <div class="fact-content">In August 2025, Beijing (China) hosted the first World Humanoid Robot Games with athletes from 16 countries!</div>
+                </div>
+                <div class="fact-card" onclick="toggleFact(this)">
+                    <h3>🧠 AGI</h3>
+                    <div class="fact-content">Artificial General Intelligence (AGI) seeks to exceed human intelligence in ALL areas. The next big milestone.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity 2: Timeline -->
+        <section class="game-container">
+            <h2>⏳ Activity 2: Timeline Tap</h2>
+            <p>Click the events in the correct chronological order (Oldest to Newest) to build the timeline.</p>
+            
+            <div id="timeline-options" style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem;">
+                <!-- Options injected by JS -->
+            </div>
+
+            <div id="timeline-result" class="timeline-container-styled">
+                <span style="color:#999; width:100%; text-align:center;">Your timeline will appear here...</span>
+            </div>
+            <div id="timelineFeedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Activity 3: Quiz -->
+        <section class="game-container">
+            <h2>📝 Activity 3: Myth-Buster Quiz</h2>
+            <div id="quiz-container">
+                <h3 id="question-text">Loading...</h3>
+                <div class="quiz-options" id="options-container">
+                    <!-- Options -->
+                </div>
+                <div id="quiz-feedback" class="feedback-area"></div>
+                <button id="next-btn" class="btn" style="display:none; margin-top:1rem;" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </section>
+
+        <!-- Activity 4: Mystery Puzzle -->
+        <section class="game-container">
+            <h2>🕵️ Activity 4: The $30 Million Mystery</h2>
+            <p>Solve this real-world riddle from Chapter 1!</p>
+            
+            <div style="background: rgba(255,255,255,0.6); padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; text-align: left; border: 1px solid rgba(255,255,255,0.8);">
+                <p><strong>Clue:</strong> "Earnings from its Country Code Top-Level Domain (ccTLD) registrations made up about 25% of this island's entire GDP in 2024."</p>
+                <p>This digital real estate is booming because of GenAI companies. What is the domain extension?</p>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem;">
+                <input type="text" id="puzzle-input" placeholder="e.g., .com, .org" style="padding: 0.8rem; border-radius: 5px; border: 1px solid #ccc; width: 150px; text-align: center; font-size: 1.1rem;">
+                <button class="btn" onclick="checkPuzzle()">Submit</button>
+            </div>
+            <div id="puzzle-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Appendix Section -->
+        <section class="game-container">
+            <h2>📚 Appendix</h2>
+            
+            <!-- Answer to Chapter 1 Fun Challenge -->
+            <div style="background: #e8f5e9; border-left: 4px solid var(--primary-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; text-align: left;">
+                <h3>✅ Answer to Chapter 1 - Fun Challenge</h3>
+                <p><strong>Answer:</strong> <strong>Anguilla!</strong> A British Overseas Territory; an island in the Caribbean.</p>
+                <p>The .ai domain extension belongs to Anguilla, and earnings from its Country Code Top-Level Domain (ccTLD) registrations made up about 25% of the island's entire GDP in 2024.</p>
+            </div>
+
+            <!-- Fun Facts About .ai Domain -->
+            <div>
+                <h3>🌐 Fun Facts About .ai Top-Level Domain</h3>
+                <div class="chapter-grid" style="margin-top: 1.5rem;">
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>🔤 Not an AI Abbreviation</h3>
+                        <p>Contrary to popular myth, the .ai TLD is <strong>not</strong> an abbreviation for Artificial Intelligence; it is a <strong>Country Code Top-Level Domain</strong> (ccTLD) for Anguilla.</p>
+                    </div>
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>💰 Unexpected Beneficiary</h3>
+                        <p>Anguilla became an unexpected beneficiary of the global AI boom, thanks to its country code top-level domain, .ai.</p>
+                    </div>
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>💵 Million-Dollar Sales</h3>
+                        <p>In March 2025, <strong>fin.ai</strong> was sold for <strong>$1 million</strong>, making it one of the most expensive publicly reported .ai domain sales. <strong>You.ai</strong> sold for <strong>$700,000</strong> in October 2023.</p>
+                    </div>
+                    <div class="chapter-card" style="cursor: default;">
+                        <h3>🤖 Perplexity's Vision</h3>
+                        <p>Perplexity AI acquired <strong>os.ai</strong> in July 2025 (where "OS" stands for Operating System) to signify its vision for an AI-native operating system. The sale price was undisclosed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- References -->
+            <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; text-align: left;">
+                <h3>📖 Other References</h3>
+                <ul style="line-height: 1.8;">
+                    <li>World's first AI minister will eliminate corruption, says Albania's PM</li>
+                    <li>Watch robots compete at the World Humanoid Robot Games in China</li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; text-align: center;">
+                <h3>📧 Contact Me</h3>
+                <p>Did this book help enhance your GenAI/ChatGPT skills? Connect with me on <strong>LinkedIn</strong> or <strong>X</strong> and let me know!</p>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <div style="text-align: center; margin: 4rem 0;">
+           
+            <p><h2>Master ChatGPT & Prompt Engineering + Read FREE sample <a href="https://mybook.to/nEWJsD" target="_blank" style="color: var(--primary-color); text-decoration: underline;">GenAI Made Simple on Amazon</a></h2></p>
+            <button class="btn" onclick="finishChapter()">Mark as Complete & Return to Dashboard</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- Global Utils --- */
+        function toggleFact(card) {
+            const content = card.querySelector('.fact-content');
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+            } else {
+                content.style.display = 'block';
+                card.classList.add('pop-in');
+            }
+        }
+
+        function finishChapter() {
+            localStorage.setItem('c1_complete', 'true');
+            window.location.href = 'index.html';
+        }
+
+        /* --- Game 1: AI Stack (3D Drag & Drop) --- */
+        const draggables = document.querySelectorAll('.drag-item');
+        const layers = document.querySelectorAll('.stack-layer');
+        let filledCount = 0;
+
+        // Drag Start / End
+        draggables.forEach(drag => {
+            drag.addEventListener('dragstart', () => {
+                drag.classList.add('dragging');
+            });
+            drag.addEventListener('dragend', () => {
+                drag.classList.remove('dragging');
+            });
+        });
+
+        // Drop Zones
+        layers.forEach(layer => {
+            layer.addEventListener('dragover', e => {
+                e.preventDefault(); // Allow drop
+                if (!layer.classList.contains('correct')) {
+                    layer.classList.add('hovered');
+                }
+            });
+
+            layer.addEventListener('dragleave', () => {
+                layer.classList.remove('hovered');
+            });
+
+            layer.addEventListener('drop', e => {
+                e.preventDefault();
+                layer.classList.remove('hovered');
+                
+                const draggingItem = document.querySelector('.dragging');
+                if (!draggingItem) return;
+                
+                const itemId = draggingItem.getAttribute('data-id');
+                const targetId = layer.getAttribute('data-target');
+                
+                const feedback = document.getElementById('stackFeedback');
+
+                if (itemId === targetId) {
+                    // Correct!
+                    layer.classList.add('correct');
+                    layer.innerText = draggingItem.innerText; // Replace placeholder
+                    draggingItem.style.display = 'none'; // Hide source
+                    filledCount++;
+                    
+                    feedback.innerHTML = `<span style="color:green">✅ Correct placement!</span>`;
+                    
+                    if (filledCount === 4) {
+                        feedback.innerHTML = `<span style="color:green; font-size: 1.2rem;">🎉 Magnificent! You've understood the AI Umbrella!</span>`;
+                        triggerCelebration();
+                    }
+                } else {
+                    // Wrong
+                    feedback.innerHTML = `<span style="color:red">❌ Not quite. Remember: AI is the base, GenAI is the top.</span>`;
+                    layer.classList.add('shake');
+                    setTimeout(() => layer.classList.remove('shake'), 500);
+                }
+            });
+        });
+
+        // Touch Support for Mobile (Basic implementation)
+        // For robust touch DnD, libraries are better, but here is a simple tap-to-select logic
+        let selectedItem = null;
+        
+        draggables.forEach(drag => {
+            drag.addEventListener('click', () => {
+                if(selectedItem) selectedItem.classList.remove('dragging'); // Deselect prev
+                selectedItem = drag;
+                drag.classList.add('dragging');
+                document.getElementById('stackFeedback').innerText = `Selected: ${drag.innerText}. Now tap a layer to place it.`;
+            });
+        });
+
+        layers.forEach(layer => {
+            layer.addEventListener('click', () => {
+                if (selectedItem && !layer.classList.contains('correct')) {
+                    const itemId = selectedItem.getAttribute('data-id');
+                    const targetId = layer.getAttribute('data-target');
+                    const feedback = document.getElementById('stackFeedback');
+                    
+                    if (itemId === targetId) {
+                        layer.classList.add('correct');
+                        layer.innerText = selectedItem.innerText;
+                        selectedItem.style.display = 'none';
+                        selectedItem.classList.remove('dragging');
+                        selectedItem = null;
+                        filledCount++;
+                        feedback.innerHTML = `<span style="color:green">✅ Correct placement!</span>`;
+                        if (filledCount === 4) {
+                             feedback.innerHTML = `<span style="color:green; font-size: 1.2rem;">🎉 Magnificent! You've stacked the 'Terms' of AI!</span>`;
+                             triggerCelebration();
+                        }
+                    } else {
+                         feedback.innerHTML = `<span style="color:red">❌ Incorrect layer. Try again.</span>`;
+                    }
+                }
+            });
+        });
+
+        function resetStackGame() {
+            filledCount = 0;
+            document.getElementById('stackFeedback').innerText = '';
+            draggables.forEach(d => {
+                d.style.display = 'block';
+                d.classList.remove('dragging');
+            });
+            
+            // Reset layers
+            const targets = ['Top Layer (Specific)', 'Layer 3', 'Layer 2', 'Base Layer (Broadest)'];
+            // Note: Order in DOM is GenAI (0), DL (1), ML (2), AI (3)
+            layers[0].innerText = targets[0]; 
+            layers[1].innerText = targets[1];
+            layers[2].innerText = targets[2];
+            layers[3].innerText = targets[3];
+            
+            layers.forEach(l => l.classList.remove('correct', 'hovered'));
+        }
+
+        /* --- Game 2: Timeline Tap --- */
+        const timelineEvents = [
+            { id: 1, text: "Turing Test", year: "1950", order: 1 },
+            { id: 2, text: "Data Mining", year: "1990s", order: 2 },
+            { id: 3, text: "NLP & Modern AI", year: "2010s", order: 3 },
+            { id: 4, text: "ChatGPT", year: "2022", order: 4 }
+        ];
+        let timelineCurrent = 1;
+
+        function initTimeline() {
+            const container = document.getElementById('timeline-options');
+            // Shuffle
+            const shuffled = [...timelineEvents].sort(() => Math.random() - 0.5);
+            
+            container.innerHTML = '';
+            shuffled.forEach(ev => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline';
+                btn.innerText = ev.text; // Just the text, no year!
+                btn.onclick = () => checkTimeline(btn, ev);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkTimeline(btn, ev) {
+            const resultArea = document.getElementById('timeline-result');
+            const feedback = document.getElementById('timelineFeedback');
+            
+            if (ev.order === timelineCurrent) {
+                btn.style.display = 'none'; // Remove from options
+                
+                // Clear placeholder text if first
+                if (timelineCurrent === 1) resultArea.innerHTML = '';
+                
+                // Add Arrow if not first
+                if (timelineCurrent > 1) {
+                    const arrow = document.createElement('div');
+                    arrow.className = 'timeline-arrow';
+                    arrow.innerText = '➜';
+                    resultArea.appendChild(arrow);
+                }
+
+                // Add to result as a cool card
+                const item = document.createElement('div');
+                item.className = 'timeline-filled-item';
+                item.innerHTML = `
+                    <span>${ev.text}</span>
+                    <span class="timeline-year">${ev.year}</span>
+                `;
+                
+                resultArea.appendChild(item);
+                timelineCurrent++;
+                feedback.textContent = "Correct! What came next?";
+                
+                if (timelineCurrent > 4) {
+                    feedback.innerHTML = "<span style='color:green; font-weight:bold; font-size:1.1rem;'>🎉 Timeline Completed! Evolution mastered.</span>";
+                    triggerCelebration(); // Reuse celebration
+                }
+            } else {
+                feedback.innerHTML = "<span style='color:red'>Wrong event! Follow the history order.</span>";
+                btn.classList.add('shake'); 
+                setTimeout(() => btn.classList.remove('shake'), 500);
+            }
+        }
+        
+        initTimeline();
+
+
+        /* --- Game 3: Quiz --- */
+        const quizData = [
+            { q: "Deep Learning is a broader field than Artificial Intelligence.", a: false },
+            { q: "AI is an 'umbrella term' encompassing ML and Deep Learning.", a: true },
+            { q: "Machine Learning is a subset of GenAI.", a: false },
+            { q: "An AI that composes a new piece of music is an example of GenAI.", a: true },
+            { q: "The Turing Test benchmarks a machine's ability to imitate human conversation.", a: true }
+        ];
+        let qIndex = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizData[qIndex];
+            document.getElementById('question-text').innerText = `${qIndex + 1}. ${q.q}`;
+            const opts = document.getElementById('options-container');
+            opts.innerHTML = `
+                <div class="quiz-option" onclick="checkAnswer(true, this)">True</div>
+                <div class="quiz-option" onclick="checkAnswer(false, this)">False</div>
+            `;
+            document.getElementById('next-btn').style.display = 'none';
+            document.getElementById('quiz-feedback').innerText = '';
+        }
+
+        function checkAnswer(userAns, el) {
+            const correct = quizData[qIndex].a === userAns;
+            const feedback = document.getElementById('quiz-feedback');
+            
+            // Disable clicks
+            const opts = document.querySelectorAll('.quiz-option');
+            opts.forEach(o => o.style.pointerEvents = 'none');
+
+            if (correct) {
+                el.classList.add('correct');
+                feedback.innerHTML = "<span style='color:green'>Correct! 🌟</span>";
+                score++;
+            } else {
+                el.classList.add('wrong');
+                feedback.innerHTML = "<span style='color:red'>Oops! That was " + quizData[qIndex].a + ".</span>";
+            }
+            
+            document.getElementById('next-btn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIndex++;
+            if (qIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz-container').innerHTML = `
+                    <h3>Quiz Complete!</h3>
+                    <p>You scored ${score} out of ${quizData.length}.</p>
+                    <p>${score > 3 ? 'Great job!' : 'Review the chapter and try again!'}</p>
+                `;
+            }
+        }
+
+        loadQuestion();
+
+        /* --- Bonus Puzzle --- */
+        function checkPuzzle() {
+            const input = document.getElementById('puzzle-input').value.trim().toLowerCase();
+            const feedback = document.getElementById('puzzle-feedback');
+            
+            if (input === '.ai' || input === 'ai' || input === '.ai domain') {
+                feedback.innerHTML = "<span style='color:green; font-size: 1.1rem;'>🎉 Correct! The island is <b>Anguilla</b>. They own the '.ai' domain!</span>";
+                feedback.classList.add('pop-in');
+            } else {
+                feedback.innerHTML = "<span style='color:red'>Not quite. Think about the abbreviation for Artificial Intelligence!</span>";
+            }
+        }
+
+        function triggerCelebration() {
+            const container = document.createElement('div');
+            container.className = 'celebration-container';
+            document.body.appendChild(container);
+
+            const symbols = ['🌸', '⭐', '✨', '🌺', '🌼', '🌟'];
+            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFD93D'];
+
+            for (let i = 0; i < 50; i++) {
+                const item = document.createElement('div');
+                item.className = 'celebration-item';
+                item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.animationDuration = (Math.random() * 2 + 2) + 's'; // 2-4s
+                item.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                item.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random delay
+                item.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(item);
+            }
+
+            // Cleanup after animation
+            setTimeout(() => {
+                container.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>

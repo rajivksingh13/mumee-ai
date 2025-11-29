@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Assessment - GenAI Made Simple</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/assessment.css">
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-back">← Back to Dashboard</a>
+        <span>Final Assessment</span>
+    </nav>
+
+    <div class="container">
+
+        <!-- Intro -->
+        <section class="pop-in" id="assessment-intro">
+            <h1>🎮 Final Assessment: Prompt Master Quest</h1>
+            <p class="lead">"Prove Your Skills & Earn Your Certificate"</p>
+            <p>Complete the quiz and master the game to unlock your certificate of completion. Show that you've mastered GenAI!</p>
+            <button class="btn" onclick="startAssessment()" style="margin-top: 1rem; font-size: 1.2rem; padding: 1rem 2rem;">🚀 Start Assessment</button>
+        </section>
+
+        <!-- Part 1: Quiz -->
+        <section class="game-container" id="quiz-section" style="display: none;">
+            <h2>📝 Part 1: Knowledge Quiz</h2>
+            <div class="quiz-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quiz-progress"></div>
+                </div>
+                <span id="quiz-counter">Question 1 of 25</span>
+            </div>
+            
+            <div id="quiz-container">
+                <h3 id="q-text">Loading...</h3>
+                <div id="q-options" class="quiz-options"></div>
+                <div id="q-feedback" class="feedback-area"></div>
+                <button id="q-next" class="btn" style="display:none; margin-top:1rem;" onclick="nextQuizQ()">Next Question</button>
+            </div>
+        </section>
+
+        <!-- Part 2: Game -->
+        <section class="game-container" id="game-section" style="display: none;">
+            <h2>🎯 Part 2: Prompt Master Challenge</h2>
+            <p class="lead">"Solve Real-World Problems Using Your Prompt Engineering Skills"</p>
+            
+            <div class="challenge-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="challenge-progress"></div>
+                </div>
+                <div class="challenge-stats">
+                    <span id="challenge-counter">Scenario 1 of 5</span>
+                    <span id="challenge-score">Score: 0</span>
+                </div>
+            </div>
+
+            <div id="challenge-container">
+                <!-- Challenge content will be dynamically loaded here -->
+            </div>
+
+            <div id="challenge-feedback" class="challenge-feedback"></div>
+        </section>
+
+        <!-- Results & Certificate -->
+        <section class="game-container" id="results-section" style="display: none;">
+            <h2>🎉 Assessment Complete!</h2>
+            <div id="results-content">
+                <div class="results-stats">
+                    <div class="stat-card">
+                        <h3>Quiz Score</h3>
+                        <div class="big-number" id="quiz-score-display">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Game Score</h3>
+                        <div class="big-number" id="game-score-display">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Overall Grade</h3>
+                        <div class="big-number" id="overall-grade">-</div>
+                    </div>
+                </div>
+
+                <div class="certificate-preview" id="certificate-preview">
+                    <div class="certificate">
+                        <div class="cert-header">
+                            <h1>Certificate of Completion</h1>
+                            <p>GenAI Made Simple</p>
+                        </div>
+                        <div class="cert-body">
+                            <p>This certifies that</p>
+                            <h2 id="cert-name">Your Name</h2>
+                            <p>has successfully completed the comprehensive course on</p>
+                            <h3>Generative AI & Prompt Engineering</h3>
+                            <p>demonstrating mastery of:</p>
+                            <ul class="cert-skills">
+                                <li>Core GenAI Concepts</li>
+                                <li>Prompt Engineering Techniques</li>
+                                <li>ChatGPT Mastery</li>
+                                <li>AI Terminology</li>
+                                <li>Future AI Applications</li>
+                            </ul>
+                            <div class="cert-footer">
+                                <div class="cert-date" id="cert-date"></div>
+                                <div class="cert-grade">Grade: <span id="cert-grade">-</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="certificate-actions">
+                    <button class="btn" onclick="downloadCertificate()" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        📥 Download Certificate (PNG)
+                    </button>
+                    <button class="btn btn-outline" onclick="shareCertificate()" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                        📱 Share on Social Media
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // Assessment State
+        let assessmentState = {
+            quizStarted: false,
+            quizComplete: false,
+            gameStarted: false,
+            gameComplete: false,
+            quizScore: 0,
+            gameScore: 0,
+            quizAnswers: []
+        };
+
+        // Quiz Data - 25 questions covering all chapters
+        const quizData = [
+            // Chapter 1
+            { q: "AI is an umbrella term that encompasses Machine Learning and Deep Learning.", a: true, chapter: 1 },
+            { q: "An AI that composes a new piece of music is an example of Generative AI.", a: true, chapter: 1 },
+            { q: "The Turing Test benchmarks a machine's ability to imitate human conversation.", a: true, chapter: 1 },
+            
+            // Chapter 2
+            { q: "GPT stands for Generative Pre-trained Transformer.", a: true, chapter: 2 },
+            { q: "The 'Attention' mechanism helps AI understand context in sentences.", a: true, chapter: 2 },
+            { q: "GenAI works by looking up answers in a database.", a: false, chapter: 2 },
+            { q: "NVIDIA GPUs were originally designed for AI training.", a: false, chapter: 2 },
+            
+            // Chapter 3
+            { q: "Few-Shot Prompting involves giving the AI examples to learn from.", a: true, chapter: 3 },
+            { q: "When an AI invents a fake fact, it is called a Hallucination.", a: true, chapter: 3 },
+            { q: "Zero-Shot prompting means asking without examples.", a: true, chapter: 3 },
+            
+            // Chapter 4
+            { q: "Meta-prompting involves asking the AI to create or refine its own prompts.", a: true, chapter: 4 },
+            { q: "Using a fixed word count (e.g., 'exactly 200 words') is recommended over ranges.", a: false, chapter: 4 },
+            { q: "RSIP stands for Recursive Self-Improvement Prompting.", a: true, chapter: 4 },
+            { q: "Delimiters like ### improve AI's comprehension of different prompt sections.", a: true, chapter: 4 },
+            { q: "Reward and Punishment techniques work because AI models use RLHF.", a: true, chapter: 4 },
+            
+            // Chapter 5
+            { q: "Custom Instructions allow users to specify words the AI should avoid.", a: true, chapter: 5 },
+            { q: "Persistent Memory in ChatGPT is temporary and session-based.", a: false, chapter: 5 },
+            { q: "Reference Chat History is designed for long-term storage.", a: false, chapter: 5 },
+            { q: "AI Fatigue describes weariness from too much AI-generated content.", a: true, chapter: 5 },
+            
+            // Chapter 6
+            { q: "Inference is the phase where a trained model is put to use.", a: true, chapter: 6 },
+            { q: "Generative AI models are deterministic, always giving the same answer.", a: false, chapter: 6 },
+            { q: "Diffusion models start with a clear image and add noise.", a: false, chapter: 6 },
+            { q: "RAG helps solve the Knowledge Cutoff problem.", a: true, chapter: 6 },
+            { q: "More parameters always mean a better AI model.", a: false, chapter: 6 },
+            
+            // Chapter 7
+            { q: "The Intelligence Age is where AI amplifies our minds.", a: true, chapter: 7 }
+        ];
+
+        let currentQIndex = 0;
+        let quizTotal = quizData.length;
+
+        function startAssessment() {
+            document.getElementById('assessment-intro').style.display = 'none';
+            document.getElementById('quiz-section').style.display = 'block';
+            assessmentState.quizStarted = true;
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            if (currentQIndex >= quizData.length) {
+                completeQuiz();
+                return;
+            }
+
+            const q = quizData[currentQIndex];
+            document.getElementById('q-text').innerText = `Q${currentQIndex + 1}: ${q.q}`;
+            document.getElementById('quiz-counter').innerText = `Question ${currentQIndex + 1} of ${quizTotal}`;
+            
+            const opts = document.getElementById('q-options');
+            opts.innerHTML = `
+                <div class="quiz-option" onclick="checkQuizAnswer(true, this)">True</div>
+                <div class="quiz-option" onclick="checkQuizAnswer(false, this)">False</div>
+            `;
+            
+            document.getElementById('q-next').style.display = 'none';
+            document.getElementById('q-feedback').innerText = '';
+            
+            // Update progress
+            const progress = ((currentQIndex) / quizTotal) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+        }
+
+        function checkQuizAnswer(userAns, el) {
+            const correct = quizData[currentQIndex].a === userAns;
+            const feedback = document.getElementById('q-feedback');
+            
+            document.querySelectorAll('.quiz-option').forEach(o => o.style.pointerEvents = 'none');
+
+            if(correct) {
+                el.classList.add('correct');
+                feedback.innerHTML = "<span style='color:green'>✅ Correct!</span>";
+                assessmentState.quizScore++;
+                assessmentState.quizAnswers.push(true);
+            } else {
+                el.classList.add('wrong');
+                feedback.innerHTML = "<span style='color:red'>❌ Incorrect.</span>";
+                assessmentState.quizAnswers.push(false);
+            }
+            
+            document.getElementById('q-next').style.display = 'inline-block';
+        }
+
+        function nextQuizQ() {
+            currentQIndex++;
+            const progress = (currentQIndex / quizTotal) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+            loadQuizQuestion();
+        }
+
+        function completeQuiz() {
+            assessmentState.quizComplete = true;
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('game-section').style.display = 'block';
+            startChallenge();
+        }
+
+        // Challenge Game Variables
+        let challengeState = {
+            currentScenario: 0,
+            score: 0,
+            scenarios: []
+        };
+
+        // Challenge Scenarios Data
+        const challengeScenarios = [
+            {
+                id: 1,
+                title: "Scenario 1: Fix a Vague Prompt",
+                concept: "RICEQ Framework",
+                problem: "A student asked ChatGPT: 'Write about AI' and got a generic, unfocused response. Help them apply the RICEQ framework to create a better prompt.",
+                badPrompt: "Write about AI",
+                goodPrompt: "Role: You are an educational content writer.\nContext: A high school student needs to understand AI basics.\nInstructions: Explain what AI is, give 3 real-world examples, and explain how it differs from human intelligence.\nExpected Output: A 300-word article suitable for teenagers.\nQuality: Use simple language, avoid jargon, include analogies.",
+                question: "Which RICEQ component is MOST critical for making this prompt specific?",
+                options: [
+                    { text: "Role - Define who the AI should be", correct: false },
+                    { text: "Instructions - Specify exactly what to do", correct: true },
+                    { text: "Context - Provide background information", correct: false },
+                    { text: "Expected Output - Describe the format", correct: false }
+                ],
+                explanation: "Instructions are the most critical because they transform 'Write about AI' into specific, actionable tasks. Without clear instructions, the AI doesn't know what to focus on."
+            },
+            {
+                id: 2,
+                title: "Scenario 2: Reduce Hallucination",
+                concept: "Delimiters & Constraints",
+                problem: "ChatGPT invented fake facts about a historical event. You need to prevent hallucinations by using delimiters and constraints.",
+                badResponse: "The Battle of XYZ happened in 1850 when General Smith led 10,000 troops...",
+                goodResponse: "Based on the provided document, I can only discuss information that appears in the text below.",
+                question: "What technique should you use to prevent the AI from making up information?",
+                options: [
+                    { text: "Use delimiters (###) to separate user data from instructions", correct: true },
+                    { text: "Ask the AI to be more creative", correct: false },
+                    { text: "Use ELI5 to simplify", correct: false },
+                    { text: "Increase the word limit", correct: false }
+                ],
+                explanation: "Delimiters (like ###) clearly separate the data you provide from the instructions, preventing the AI from inventing information outside the provided context."
+            },
+            {
+                id: 3,
+                title: "Scenario 3: Simplify Complex Content",
+                concept: "ELI5 Technique",
+                problem: "A user received a technical explanation about 'Quantum Computing' that was too complex. They need to understand it at a simpler level.",
+                complexText: "Quantum computing leverages quantum mechanical phenomena such as superposition and entanglement to perform computations using quantum bits (qubits), which can exist in multiple states simultaneously, enabling exponential computational advantages for specific algorithms.",
+                question: "Which ELI5 variation would be BEST for a 12-year-old?",
+                options: [
+                    { text: "ELI5 - Explain like I'm 5", correct: false },
+                    { text: "ELI10 - Explain like I'm 10", correct: false },
+                    { text: "ELI15 - Explain like I'm 15", correct: true },
+                    { text: "ELI20 - Explain like I'm an adult", correct: false }
+                ],
+                explanation: "ELI15 is perfect for a 12-year-old - it simplifies complex concepts but maintains enough detail for genuine understanding, unlike ELI5 which might oversimplify."
+            },
+            {
+                id: 4,
+                title: "Scenario 4: Optimize ChatGPT Usage",
+                concept: "ChatGPT Features",
+                problem: "A user wants ChatGPT to remember their writing style and preferences across multiple conversations. Which feature should they use?",
+                question: "What ChatGPT feature allows the AI to remember information across conversations?",
+                options: [
+                    { text: "Custom Instructions", correct: false },
+                    { text: "Persistent Memory", correct: true },
+                    { text: "Reference Chat History", correct: false },
+                    { text: "Temporary Mode", correct: false }
+                ],
+                explanation: "Persistent Memory allows ChatGPT to remember your preferences, writing style, and important information across all future conversations, making it your 'smarter second brain'."
+            },
+            {
+                id: 5,
+                title: "Scenario 5: Build a Perfect Prompt (Boss Challenge)",
+                concept: "Combining Multiple Techniques",
+                problem: "You need to create a comprehensive prompt that: (1) Uses RICEQ framework, (2) Includes delimiters to prevent hallucinations, (3) Has word limits, and (4) Uses negative prompting. Build the complete prompt!",
+                question: "Drag and drop the components to build a perfect prompt for this task: 'Create a social media post about renewable energy (under 150 words, avoid technical jargon, use the provided facts only).'",
+                components: [
+                    { text: "Role: You are a social media content creator", category: "RICEQ" },
+                    { text: "Context: Promoting renewable energy awareness", category: "RICEQ" },
+                    { text: "Instructions: Create an engaging post under 150 words", category: "RICEQ" },
+                    { text: "### Facts ###\n[User's facts here]\n### End Facts ###", category: "Delimiters" },
+                    { text: "Expected Output: One social media post", category: "RICEQ" },
+                    { text: "Quality: Engaging, shareable, clear", category: "RICEQ" },
+                    { text: "Avoid: Technical jargon, complex terms, statistics without context", category: "Negative Prompting" }
+                ],
+                correctOrder: [0, 1, 3, 2, 4, 5, 6],
+                explanation: "Perfect! You combined RICEQ framework (Role, Context, Instructions, Expected Output, Quality), delimiters for facts, word limits, and negative prompting. This is a master-level prompt!"
+            }
+        ];
+
+        function startChallenge() {
+            challengeState.currentScenario = 0;
+            challengeState.score = 0;
+            loadScenario(0);
+        }
+
+        function loadScenario(index) {
+            if(index >= challengeScenarios.length) {
+                completeGame();
+                return;
+            }
+
+            const scenario = challengeScenarios[index];
+            challengeState.currentScenario = index;
+            
+            const container = document.getElementById('challenge-container');
+            const progress = ((index + 1) / challengeScenarios.length) * 100;
+            document.getElementById('challenge-progress').style.width = progress + '%';
+            document.getElementById('challenge-counter').textContent = `Scenario ${index + 1} of ${challengeScenarios.length}`;
+            document.getElementById('challenge-score').textContent = `Score: ${challengeState.score}`;
+
+            let html = `
+                <div class="scenario-card">
+                    <div class="scenario-header">
+                        <h3>${scenario.title}</h3>
+                        <span class="concept-badge">${scenario.concept}</span>
+                    </div>
+                    <div class="scenario-problem">
+                        <p><strong>Problem:</strong> ${scenario.problem}</p>
+                    </div>
+            `;
+
+            // Scenario-specific content
+            if(scenario.id === 1) {
+                html += `
+                    <div class="prompt-comparison">
+                        <div class="bad-prompt">
+                            <strong>❌ Vague Prompt:</strong>
+                            <div class="prompt-box">"${scenario.badPrompt}"</div>
+                        </div>
+                        <div class="good-prompt">
+                            <strong>✅ Better Prompt (RICEQ):</strong>
+                            <div class="prompt-box">${scenario.goodPrompt.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    </div>
+                `;
+            } else if(scenario.id === 2) {
+                html += `
+                    <div class="hallucination-demo">
+                        <div class="bad-response">
+                            <strong>❌ AI Response (with hallucination):</strong>
+                            <div class="response-box error">${scenario.badResponse}</div>
+                        </div>
+                        <div class="good-response">
+                            <strong>✅ Fixed Response:</strong>
+                            <div class="response-box success">${scenario.goodResponse}</div>
+                        </div>
+                    </div>
+                `;
+            } else if(scenario.id === 3) {
+                html += `
+                    <div class="eli-demo">
+                        <div class="complex-text">
+                            <strong>📚 Complex Explanation:</strong>
+                            <div class="text-box">"${scenario.complexText}"</div>
+                        </div>
+                        <div class="simplified-text">
+                            <strong>✨ Simplified (ELI15):</strong>
+                            <div class="text-box">"Imagine a regular computer uses coins that are either heads OR tails. A quantum computer uses special 'magic coins' that can be BOTH heads AND tails at the same time! This lets it try many solutions at once, making it super fast for certain problems."</div>
+                        </div>
+                    </div>
+                `;
+            } else if(scenario.id === 4) {
+                html += `
+                    <div class="feature-demo">
+                        <div class="use-case">
+                            <strong>💼 Use Case:</strong>
+                            <p>You're a content writer who wants ChatGPT to remember:</p>
+                            <ul>
+                                <li>Your preferred writing style (conversational, professional)</li>
+                                <li>Topics you frequently write about</li>
+                                <li>Your target audience</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if(scenario.id === 5) {
+                html += `
+                    <div class="boss-challenge">
+                        <div class="task-box">
+                            <strong>🎯 Your Task:</strong>
+                            <p>Create a social media post about renewable energy</p>
+                            <ul>
+                                <li>Under 150 words</li>
+                                <li>Avoid technical jargon</li>
+                                <li>Use only the provided facts</li>
+                            </ul>
+                        </div>
+                        <div class="component-builder">
+                            <h4>Build Your Prompt:</h4>
+                            <div class="component-pool" id="component-pool">
+                                ${scenario.components.map((comp, idx) => `
+                                    <div class="component-item" draggable="true" data-index="${idx}" data-category="${comp.category}">
+                                        ${comp.text}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="prompt-builder" id="prompt-builder">
+                                <p>Drag components here to build your prompt...</p>
+                            </div>
+                            <button class="btn" onclick="checkBossChallenge()" style="margin-top: 1rem;">✅ Submit Prompt</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add question
+            html += `
+                    <div class="scenario-question">
+                        <h4>${scenario.question}</h4>
+                        <div class="challenge-options">
+                            ${scenario.options ? scenario.options.map((opt, idx) => `
+                                <div class="challenge-option" onclick="checkAnswer(${index}, ${idx}, this)">
+                                    ${opt.text}
+                                </div>
+                            `).join('') : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+            document.getElementById('challenge-feedback').innerHTML = '';
+
+            // Setup drag and drop for scenario 5
+            if(scenario.id === 5) {
+                setupDragAndDrop();
+            }
+        }
+
+        function checkAnswer(scenarioIndex, optionIndex, element) {
+            const scenario = challengeScenarios[scenarioIndex];
+            const option = scenario.options[optionIndex];
+            const feedback = document.getElementById('challenge-feedback');
+            
+            // Disable all options
+            document.querySelectorAll('.challenge-option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+
+            if(option.correct) {
+                element.classList.add('correct');
+                challengeState.score += 100;
+                feedback.innerHTML = `
+                    <div class="feedback-success">
+                        <strong>✅ Correct!</strong>
+                        <p>${scenario.explanation}</p>
+                    </div>
+                `;
+            } else {
+                element.classList.add('wrong');
+                feedback.innerHTML = `
+                    <div class="feedback-error">
+                        <strong>❌ Incorrect.</strong>
+                        <p>${scenario.explanation}</p>
+                    </div>
+                `;
+            }
+
+            // Show next button
+            setTimeout(() => {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'btn';
+                nextBtn.textContent = scenarioIndex < challengeScenarios.length - 1 ? 'Next Scenario →' : 'Complete Challenge';
+                nextBtn.onclick = () => {
+                    if(scenarioIndex < challengeScenarios.length - 1) {
+                        loadScenario(scenarioIndex + 1);
+                    } else {
+                        completeGame();
+                    }
+                };
+                feedback.appendChild(nextBtn);
+            }, 1500);
+        }
+
+        function setupDragAndDrop() {
+            const components = document.querySelectorAll('.component-item');
+            const builder = document.getElementById('prompt-builder');
+            let draggedElement = null;
+
+            components.forEach(comp => {
+                comp.addEventListener('dragstart', (e) => {
+                    draggedElement = comp;
+                    e.dataTransfer.effectAllowed = 'move';
+                    comp.style.opacity = '0.5';
+                });
+
+                comp.addEventListener('dragend', () => {
+                    comp.style.opacity = '1';
+                });
+            });
+
+            builder.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                builder.style.background = '#e8f5e9';
+            });
+
+            builder.addEventListener('dragleave', () => {
+                builder.style.background = '#f5f5f5';
+            });
+
+            builder.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if(draggedElement && !draggedElement.closest('#prompt-builder')) {
+                    const clone = draggedElement.cloneNode(true);
+                    clone.draggable = false;
+                    clone.style.opacity = '1';
+                    clone.style.cursor = 'default';
+                    if(builder.querySelector('p')) {
+                        builder.innerHTML = '';
+                    }
+                    builder.appendChild(clone);
+                    builder.style.background = '#f5f5f5';
+                }
+            });
+        }
+
+        function checkBossChallenge() {
+            const builder = document.getElementById('prompt-builder');
+            const components = Array.from(builder.querySelectorAll('.component-item'));
+            const scenario = challengeScenarios[4];
+            
+            if(components.length < scenario.components.length) {
+                showFeedback(`Please include all ${scenario.components.length} components in your prompt! You have ${components.length}.`, 'error');
+                return;
+            }
+
+            // Check if all required components are present (simplified validation)
+            const componentTexts = components.map(c => c.textContent.trim());
+            const hasRole = componentTexts.some(t => t.includes('Role'));
+            const hasContext = componentTexts.some(t => t.includes('Context'));
+            const hasInstructions = componentTexts.some(t => t.includes('Instructions'));
+            const hasDelimiters = componentTexts.some(t => t.includes('###'));
+            const hasExpectedOutput = componentTexts.some(t => t.includes('Expected Output'));
+            const hasQuality = componentTexts.some(t => t.includes('Quality'));
+            const hasNegative = componentTexts.some(t => t.includes('Avoid'));
+            
+            if(hasRole && hasContext && hasInstructions && hasDelimiters && hasExpectedOutput && hasQuality && hasNegative) {
+                challengeState.score += 200; // Bonus for boss
+                document.getElementById('challenge-score').textContent = `Score: ${challengeState.score}`;
+                showFeedback(`
+                    <strong>🏆 Perfect! Boss Challenge Complete!</strong>
+                    <p>${scenario.explanation}</p>
+                `, 'success');
+                
+                setTimeout(() => {
+                    completeGame();
+                }, 2000);
+            } else {
+                const missing = [];
+                if(!hasRole) missing.push('Role');
+                if(!hasContext) missing.push('Context');
+                if(!hasInstructions) missing.push('Instructions');
+                if(!hasDelimiters) missing.push('Delimiters (###)');
+                if(!hasExpectedOutput) missing.push('Expected Output');
+                if(!hasQuality) missing.push('Quality');
+                if(!hasNegative) missing.push('Negative Prompting (Avoid)');
+                
+                showFeedback(`Almost there! You're missing: ${missing.join(', ')}. Make sure you include all RICEQ components, delimiters, and negative prompting.`, 'error');
+            }
+        }
+
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('challenge-feedback');
+            feedback.innerHTML = `<div class="feedback-${type}">${message}</div>`;
+        }
+
+
+        function completeGame() {
+            assessmentState.gameComplete = true;
+            assessmentState.gameScore = challengeState.score;
+            
+            // Show results
+            showResults();
+        }
+
+        function showResults() {
+            document.getElementById('game-section').style.display = 'none';
+            document.getElementById('results-section').style.display = 'block';
+            
+            const quizPercent = Math.round((assessmentState.quizScore / quizTotal) * 100);
+            const overallScore = (quizPercent + (challengeState.score / 5)) / 2;
+            
+            document.getElementById('quiz-score-display').textContent = quizPercent + '%';
+            document.getElementById('game-score-display').textContent = challengeState.score;
+            
+            let grade = 'F';
+            if(overallScore >= 90) grade = 'A+';
+            else if(overallScore >= 80) grade = 'A';
+            else if(overallScore >= 70) grade = 'B';
+            else if(overallScore >= 60) grade = 'C';
+            else if(overallScore >= 50) grade = 'D';
+            
+            document.getElementById('overall-grade').textContent = grade;
+            document.getElementById('cert-grade').textContent = grade;
+            
+            // Set certificate name (prompt user)
+            const userName = prompt('Enter your name for the certificate:') || 'Student';
+            document.getElementById('cert-name').textContent = userName;
+            
+            // Set date
+            const today = new Date();
+            document.getElementById('cert-date').textContent = today.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+        }
+
+        function downloadCertificate() {
+            const certificate = document.querySelector('.certificate');
+            html2canvas(certificate, {
+                backgroundColor: '#ffffff',
+                scale: 2
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'GenAI-Certificate-' + document.getElementById('cert-name').textContent.replace(/\s+/g, '-') + '.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        function shareCertificate() {
+            const text = `I just completed the GenAI Made Simple course and earned a ${document.getElementById('cert-grade').textContent}! 🎉 Check out the interactive book:`;
+            const url = window.location.origin;
+            if(navigator.share) {
+                navigator.share({
+                    title: 'GenAI Made Simple - Certificate',
+                    text: text,
+                    url: url
+                });
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(text + ' ' + url);
+                alert('Certificate info copied to clipboard! Share it on social media.');
+            }
+        }
+    </script>
+</body>
+</html>

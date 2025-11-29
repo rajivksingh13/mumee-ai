@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2: Inside the AI's Mind: How GenAI Works? - GenAI Made Simple</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gpt-style.css">
+    <link rel="stylesheet" href="css/concept-mixer.css">
+    <link rel="stylesheet" href="css/classifier.css">
+    <link rel="stylesheet" href="css/rlhf.css">
+    <link rel="stylesheet" href="css/multimodal.css">
+    <style>
+        .token-box {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin: 0.2rem;
+            background: #e3f2fd;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 1.2rem;
+        }
+        .prediction-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        .prediction-fill {
+            height: 100%;
+            background: var(--secondary-color);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            gap: 10px;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .pattern-cell {
+            width: 60px;
+            height: 60px;
+            background: #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .pattern-cell.active {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-back">← Back to Dashboard</a>
+        <span>Chapter 2: Inside the AI's Mind: How GenAI Works?</span>
+    </nav>
+
+    <div class="container">
+
+        <!-- Intro -->
+        <section class="pop-in">
+            <h1>Inside the AI's Mind: How GenAI Works?</h1>
+            <div style="text-align: center; margin: 1rem 0;">
+                <img src="assets/Medha-Intro.png" alt="Medha, the AI Apprentice" style="max-width: 250px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            </div>
+            <p class="lead">Meet Medha, the AI Apprentice.</p>
+            <p>Medha isn't a search engine. She doesn't just "look up" answers. She <strong>generates</strong> them. But before she could write poetry or code, she had to go to school. Let's explore her journey from a blank slate to a creative genius.</p>
+        </section>
+
+        <!-- Section 1: Let's Talk GPT (New) -->
+        <section class="game-container">
+            <h2>💡 Let's Talk GPT: The Brain Behind "ChatGPT"</h2>
+            <p>You've heard the name, but do you know what it means?</p>
+            <div style="font-size: 1.5rem; margin-bottom: 1rem; font-weight: bold;">
+                ChatGPT = <span style="color:var(--secondary-color)">Chat</span> + <span style="color:var(--primary-color)">GPT</span>
+            </div>
+            <p><strong>Chat</strong> = Any chat application.</p>
+            <p><strong>GPT</strong> = The AI model. Build the acronym below to learn what it stands for!</p>
+
+            <div class="gpt-game-container">
+                <!-- Draggable Definitions -->
+                <div class="gpt-draggables">
+                    <div class="drag-term" draggable="true" data-term="T">
+                        <strong>Transformer</strong>
+                        <div class="term-desc">Architecture that understands language context.</div>
+                    </div>
+                    <div class="drag-term" draggable="true" data-term="P">
+                        <strong>Pre-trained</strong>
+                        <div class="term-desc">Learned from a massive dataset of text.</div>
+                    </div>
+                    <div class="drag-term" draggable="true" data-term="G">
+                        <strong>Generative</strong>
+                        <div class="term-desc">Creates NEW content (text, images) based on input.</div>
+                    </div>
+                </div>
+
+                <!-- Drop Zones -->
+                <div class="gpt-slots">
+                    <div class="gpt-slot" data-slot="G">
+                        <div class="slot-letter">G</div>
+                        <div class="slot-label">Drop here</div>
+                    </div>
+                    <div class="gpt-slot" data-slot="P">
+                        <div class="slot-letter">P</div>
+                        <div class="slot-label">Drop here</div>
+                    </div>
+                    <div class="gpt-slot" data-slot="T">
+                        <div class="slot-letter">T</div>
+                        <div class="slot-label">Drop here</div>
+                    </div>
+                </div>
+            </div>
+            <div id="gpt-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Section 2: History & Hardware -->
+        <section class="game-container">
+            <h2>📜 The Foundation: How it all Started</h2>
+            <p>Two key ingredients made the GenAI revolution possible: A new blueprint for learning and massive computing power.</p>
+            
+            <div class="history-card" onclick="toggleHistory(this)">
+                <span class="history-year">2017: The Blueprint</span>
+                <div class="history-content">
+                    <strong>Google Research publishes "Attention Is All You Need".</strong>
+                    <p style="display:none; margin-top:10px;">This paper introduced the <strong>Transformer</strong> architecture. The "T" in GPT! It taught AI to pay attention to the <em>meaning</em> of words in context, rather than just their order.</p>
+                </div>
+                <div style="text-align:right; font-size:0.8rem; color:#888;">(Click to reveal)</div>
+            </div>
+
+            <div class="history-card" onclick="toggleHistory(this)">
+                <span class="history-year">The Engine: NVIDIA GPUs</span>
+                <div class="history-content">
+                    <strong>From Gaming Chips to AI Brains.</strong>
+                    <p style="display:none; margin-top:10px;">AI needs to do billions of calculations at once. NVIDIA's Graphics Processing Units (GPUs), originally designed for video games, were perfect for this "parallel processing". They became the engine of the AI revolution.</p>
+                </div>
+                <div style="text-align:right; font-size:0.8rem; color:#888;">(Click to reveal)</div>
+            </div>
+        </section>
+
+        <!-- Section 2: Training (Interactive) -->
+        <section class="game-container">
+            <h2>🏋️ Activity 1: Training Day</h2>
+            <p>Medha started knowing nothing. To learn, she needed to read... EVERYTHING. <br>Drag the data sources into Medha's brain to train her!</p>
+            
+            <div class="training-viz">
+                <div class="draggable-items" style="flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                    <div class="data-source" draggable="true" data-type="books"><div class="data-icon">📚</div>Books</div>
+                    <div class="data-source" draggable="true" data-type="web"><div class="data-icon">🌐</div>Wikipedia</div>
+                    <div class="data-source" draggable="true" data-type="code"><div class="data-icon">💻</div>Code</div>
+                    <div class="data-source" draggable="true" data-type="chat"><div class="data-icon">💬</div>Chats</div>
+                </div>
+
+                <div class="model-container" id="model-brain">
+                    <div style="font-size: 3rem;">🧠</div>
+                    <div id="model-status">Untrained</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" id="training-progress"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="training-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Section 3: Attention (Interactive) -->
+        <section class="game-container">
+            <h2>🧐 Activity 2: The "Attention" Mechanism</h2>
+            
+            <div style="background: #f0f7ff; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; text-align: left;">
+                <h3>🎬 Simple Analogy</h3>
+                <p>Think of <strong>"bank"</strong> (or any word) as an <strong>actor</strong> who can play multiple roles.</p>
+                <p><strong>Attention</strong> is the <strong>director on set</strong>. Depending on the scene (other words in the sentence), the director tells the actor which role to play — banker, riverside, or something else.</p>
+            </div>
+
+            <p>How does Medha know what a word means? She looks at <strong>context</strong>. This is the "Attention" mechanism in action.</p>
+            
+            <!-- Challenge 1 -->
+            <div style="margin-bottom: 3rem;">
+                <p><strong>Mission 1:</strong> Help Medha understand the word "Bank" in the sentence below. Click the <em>one word</em> that gives the clue.</p>
+                <div class="attn-sentence">
+                    The <span class="attn-word target">bank</span> of the <span class="attn-word" onclick="checkAttn(this, true, 'c1')">river</span> was muddy.
+                </div>
+                <p style="font-size: 0.9rem; color: #666;">(Hint: Is it a money bank or a river bank? Click the word that tells you.)</p>
+                <div id="attn-feedback-c1" class="feedback-area"></div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div>
+                <p><strong>Mission 2:</strong> In this sentence, the word "Rock" appears 3 times with 3 meanings! <br>Click the word <strong>"music"</strong> to help Medha identify that the second "rock" is a music genre.</p>
+                <div class="attn-sentence">
+                    At the iconic Red <strong>Rocks</strong> Amphitheatre, the sound of the band's powerful <span class="attn-word target">rock</span> <span class="attn-word" onclick="checkAttn(this, true, 'c2')">music</span> reverberated perfectly off the giant red <strong>rock</strong> formations.
+                </div>
+                <div id="attn-feedback-c2" class="feedback-area"></div>
+            </div>
+        </section>
+
+        <!-- Section 4: Handling the Unknown (New) -->
+        <section class="game-container">
+            <h2>🎨 Activity 3: Handling the Unknown</h2>
+            <p><strong>How does Medha respond to unfamiliar situations?</strong></p>
+            <p>Imagine asking Medha to generate a painting of: <br><em>"A deer drinking water beside a tiger from a river in the forest."</em></p>
+            <p>It's unlikely Medha has seen this specific, unrealistic scenario in her training data (tigers usually eat deer!). But she understands the <strong>concepts</strong>.</p>
+            <p><strong>Mission:</strong> Help Medha combine her known concepts to create this new scene.</p>
+
+            <div class="concept-mixer">
+                <div class="concept-pool">
+                    <h4>Memory Bank (Known Concepts)</h4>
+                    <div class="concept-item" onclick="selectConcept(this, 'deer')">🦌 Deer</div>
+                    <div class="concept-item" onclick="selectConcept(this, 'tiger')">🐅 Tiger</div>
+                    <div class="concept-item" onclick="selectConcept(this, 'river')">💧 River</div>
+                    <div class="concept-item" onclick="selectConcept(this, 'forest')">🌲 Forest</div>
+                </div>
+                
+                <div class="concept-synthesis">
+                    <h4>Synthesis Engine</h4>
+                    <div id="synthesis-box" class="synthesis-box">
+                        <span style="color:#999">Select concepts to combine...</span>
+                    </div>
+                    <button class="btn" id="btn-synthesize" onclick="synthesizeScene()" disabled style="margin-top:1rem; opacity: 0.5;">Synthesize Scene</button>
+                </div>
+            </div>
+            <div id="synthesis-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Section 5: The Mix-Up (New) -->
+        <section class="game-container">
+            <h2>🦁 Activity 4: The Mix-Up</h2>
+            <h3>Mistaking a Lion Cub for a Cat</h3>
+            <p>Teaching AI to differentiate between similar images is like teaching Medha to tell apart a cat and a lion cub using only pictures.</p>
+            <p><strong>Mission:</strong> Medha is confused! She thinks the image on the right is a House Cat. Select the <strong>3 visual features</strong> that prove it's actually a Lion Cub.</p>
+            
+            <div class="classifier-game">
+                <div class="comparison-container">
+                    <div class="animal-card">
+                        <div class="animal-emoji">🐱</div>
+                        <strong>House Cat</strong>
+                    </div>
+                    <div class="medha-confusion">
+                        <img src="assets/Medha-Intro.png" class="medha-avatar" alt="Confused Medha">
+                        <div class="confusion-mark">?</div>
+                    </div>
+                    <div class="animal-card target">
+                        <div class="animal-emoji">🦁</div>
+                        <strong>Lion Cub</strong>
+                    </div>
+                </div>
+
+                <div class="feature-list" id="feature-list">
+                    <!-- JS generated features -->
+                </div>
+                <div id="classifier-feedback" class="feedback-area"></div>
+            </div>
+        </section>
+
+        <!-- Section 6: RLHF (New) -->
+        <section class="game-container">
+            <h2>👍 Activity 5: RLHF - The Human Touch</h2>
+            <h3>Reinforcement Learning from Human Feedback</h3>
+            <p>Even after training, AI might say things that are rude, incorrect, or confusing. Humans step in to guide it.</p>
+            <p><strong>Mission:</strong> Act as the "Human Trainer". Medha has generated two responses. <strong>Click the card with the BETTER response.</strong></p>
+
+            <div class="rlhf-game">
+                <div class="rlhf-progress" id="rlhf-dots">
+                    <!-- Dots -->
+                </div>
+                <div class="rlhf-scenario">
+                    <div class="rlhf-prompt" id="rlhf-prompt">Prompt: ...</div>
+                </div>
+                <div class="rlhf-options" id="rlhf-options">
+                    <!-- Options injected via JS -->
+                </div>
+                <div id="rlhf-feedback" class="feedback-area"></div>
+            </div>
+        </section>
+
+        <!-- Section 7: Multimodal AI (New) -->
+        <section class="game-container">
+            <h2>🎤 Activity 6: Multimodal AI</h2>
+            <p>Medha isn't just a text bot anymore. She is <strong>Multimodal</strong>, meaning she can understand and create Text, Audio, Images, and more!</p>
+            <p><strong>Mission:</strong> Connect the different sensory inputs to Medha to unlock her full potential.</p>
+
+            <div class="multimodal-game">
+                <div class="multimodal-medha">
+                    <img src="assets/Medha-Intro.png" class="multimodal-avatar" id="mm-avatar" alt="Medha">
+                    
+                    <!-- Input Nodes -->
+                    <div class="input-node node-1" onclick="connectMode(this, 'Text')">📝</div>
+                    <div class="input-node node-2" onclick="connectMode(this, 'Audio')">🔊</div>
+                    <div class="input-node node-3" onclick="connectMode(this, 'Image')">🖼️</div>
+                    <div class="input-node node-4" onclick="connectMode(this, 'Video')">🎬</div>
+                    <div class="input-node node-5" onclick="connectMode(this, 'Code')">💻</div>
+                    <div class="input-node node-6" onclick="connectMode(this, 'Data')">📊</div>
+                </div>
+
+                <div class="output-display" id="mm-output">
+                    <span style="color:#999">Click the icons around Medha to connect modalities.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Pattern Spotting (Existing) -->
+        <section class="game-container">
+            <h2>🧩 Activity 7: Pattern Spotting</h2>
+            <p>Once trained, Medha doesn't memorize facts; she learns <strong>patterns</strong>. "Cats have whiskers", "After 1 comes 2".</p>
+            <p>Can you spot the patterns like an AI?</p>
+            
+            <div id="level-indicator">Level 1: Shapes</div>
+            <div class="pattern-grid" id="pattern-board">
+                <!-- JS Injected -->
+            </div>
+            <div id="pattern-options" style="display:flex; justify-content:center; gap:1rem;"></div>
+            <div id="pattern-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Section 9: Prediction (Existing) -->
+        <section class="game-container">
+            <h2>🔮 Activity 8: The Prediction Engine</h2>
+            <p>GenAI is essentially a <strong>Next-Word Prediction Machine</strong>. It calculates the probability of what comes next.</p>
+            
+            <div style="font-size: 1.5rem; margin-bottom: 2rem;">
+                "The sun rises in the <span class="token-box" id="target-token">?</span>"
+            </div>
+
+            <div class="quiz-options" id="token-options">
+                <div class="quiz-option" onclick="predictToken('West', 5)">West <div class="prediction-bar"><div class="prediction-fill" style="width: 5%"></div></div></div>
+                <div class="quiz-option" onclick="predictToken('East', 99)">East <div class="prediction-bar"><div class="prediction-fill" style="width: 99%"></div></div></div>
+                <div class="quiz-option" onclick="predictToken('Morning', 15)">Morning <div class="prediction-bar"><div class="prediction-fill" style="width: 15%"></div></div></div>
+            </div>
+            <div id="token-feedback" class="feedback-area"></div>
+        </section>
+
+        <!-- Section 10: Generative Studio (New) -->
+        <section class="game-container">
+            <h2>🎨 Activity 9: Generative vs Discriminative</h2>
+            <p>Traditional AI (Discriminative) classifies things: "This is a cat."<br><strong>Generative AI</strong> creates new things: "Here is a painting of a cat."</p>
+            <p><strong>Prompt Chef:</strong> Mix ingredients to generate something new!</p>
+
+            <div class="gen-studio">
+                <div class="gen-controls">
+                    <select id="gen-style" class="gen-select">
+                        <option value="Cyberpunk">Cyberpunk Style</option>
+                        <option value="Watercolor">Watercolor Painting</option>
+                        <option value="Pixel Art">Pixel Art</option>
+                    </select>
+                    <span style="font-size: 1.5rem;">+</span>
+                    <select id="gen-subject" class="gen-select">
+                        <option value="Cat">Futuristic Cat</option>
+                        <option value="City">Lost City</option>
+                        <option value="Robot">Friendly Robot</option>
+                    </select>
+                    <button class="btn" onclick="generateArt()">✨ Generate</button>
+                </div>
+                <div id="gen-result" class="gen-result">
+                    Your masterpiece will appear here...
+                </div>
+            </div>
+        </section>
+
+        <!-- Fun Facts -->
+        <section>
+            <h2>⚡ Energy & Cost Facts</h2>
+            <div class="chapter-grid">
+                <div class="chapter-card" style="cursor: default;">
+                    <h3>🔋 High Energy</h3>
+                    <p>Training GPT-3 used as much electricity as 120 US households use in a YEAR!</p>
+                </div>
+                <div class="chapter-card" style="cursor: default;">
+                    <h3>💰 Big Money</h3>
+                    <p>Running ChatGPT costs an estimated $700,000 per DAY (2023 est).</p>
+                </div>
+                <div class="chapter-card" style="cursor: default;">
+                    <h3>🧠 Goldfish Memory?</h3>
+                    <p>AI doesn't "remember" its training data like a database. It stores <strong>patterns</strong>, not pages.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="game-container">
+            <h2>📝 Chapter Quiz</h2>
+            <div id="quiz-container">
+                <h3 id="q-text">Loading...</h3>
+                <div id="q-options" class="quiz-options"></div>
+                <div id="q-feedback" class="feedback-area"></div>
+                <button id="q-next" class="btn" style="display:none; margin-top:1rem;" onclick="nextQ()">Next</button>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <h2>Training Complete!</h2>
+            <p>You've explored the history, the training, and the mind of GenAI.</p>
+            <p>Continue your journey with the full book: <a href="https://mybook.to/nEWJsD" target="_blank" style="color: var(--primary-color); text-decoration: underline;">GenAI Made Simple</a></p>
+            <button class="btn" onclick="finishChapter()">Mark Complete & Return</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- History Reveal --- */
+        function toggleHistory(card) {
+            const p = card.querySelector('p');
+            const hint = card.querySelector('div:last-child');
+            if (p.style.display === 'none') {
+                p.style.display = 'block';
+                card.style.background = '#e8f5e9';
+                hint.innerText = '(Read less)';
+            } else {
+                p.style.display = 'none';
+                card.style.background = '#fff';
+                hint.innerText = '(Click to reveal)';
+            }
+        }
+
+        /* --- GPT Acronym Game --- */
+        const gptTerms = document.querySelectorAll('.drag-term');
+        const gptSlots = document.querySelectorAll('.gpt-slot');
+        let gptCorrectCount = 0;
+
+        gptTerms.forEach(term => {
+            term.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('term', term.dataset.term);
+            });
+        });
+
+        gptSlots.forEach(slot => {
+            slot.addEventListener('dragover', (e) => e.preventDefault());
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const termId = e.dataTransfer.getData('term');
+                const slotId = slot.dataset.slot;
+                
+                if (termId === slotId) {
+                    const termEl = document.querySelector(`.drag-term[data-term="${termId}"]`);
+                    if(termEl) {
+                        slot.innerHTML = '';
+                        slot.appendChild(termEl);
+                        termEl.draggable = false;
+                        termEl.style.cursor = 'default';
+                        slot.classList.add('filled');
+                        gptCorrectCount++;
+                        
+                        if (gptCorrectCount === 3) {
+                            document.getElementById('gpt-feedback').innerHTML = "<span style='color:green'>🎉 Perfect! You've decoded GPT.</span>";
+                        }
+                    }
+                } else {
+                    document.getElementById('gpt-feedback').innerHTML = "<span style='color:red'>Oops! Not quite right. Try again.</span>";
+                    setTimeout(() => document.getElementById('gpt-feedback').innerHTML = "", 2000);
+                }
+            });
+        });
+
+        /* --- Training Game (DnD) --- */
+        const dataSources = document.querySelectorAll('.data-source');
+        const brain = document.getElementById('model-brain');
+        const trainingProgress = document.getElementById('training-progress');
+        const modelStatus = document.getElementById('model-status');
+        const trainingFeedback = document.getElementById('training-feedback');
+        let trainingLevel = 0;
+
+        dataSources.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('type', item.dataset.type);
+                item.classList.add('dragging');
+            });
+            item.addEventListener('dragend', () => {
+                item.classList.remove('dragging');
+            });
+        });
+
+        brain.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            brain.classList.add('highlight');
+        });
+
+        brain.addEventListener('dragleave', () => {
+            brain.classList.remove('highlight');
+        });
+
+        brain.addEventListener('drop', (e) => {
+            e.preventDefault();
+            brain.classList.remove('highlight');
+            const type = e.dataTransfer.getData('type');
+            const item = document.querySelector(`.data-source[data-type="${type}"]`);
+            
+            if (item && item.style.display !== 'none') {
+                item.style.display = 'none'; // "Consume" the data
+                trainingLevel += 25;
+                trainingProgress.style.width = trainingLevel + '%';
+                
+                if (trainingLevel === 25) {
+                    modelStatus.innerText = "Learning Grammar...";
+                    trainingFeedback.innerText = "Fed with Books! Learning sentence structure.";
+                } else if (trainingLevel === 50) {
+                    modelStatus.innerText = "Learning Facts...";
+                    trainingFeedback.innerText = "Fed with Wikipedia! Gaining world knowledge.";
+                } else if (trainingLevel === 75) {
+                    modelStatus.innerText = "Learning Code...";
+                    trainingFeedback.innerText = "Fed with Code! Understanding logic.";
+                } else if (trainingLevel === 100) {
+                    modelStatus.innerText = "Trained!";
+                    trainingFeedback.innerHTML = "<span style='color:green'>🎉 Medha is now a Pre-trained Model! She knows language, facts, and logic.</span>";
+                    brain.style.borderColor = "#4CAF50";
+                    brain.style.boxShadow = "0 0 20px #4CAF50";
+                }
+            }
+        });
+
+        /* --- Attention Game --- */
+        function checkAttn(el, isCorrect, challengeId) {
+            const feedback = document.getElementById(`attn-feedback-${challengeId}`);
+            if (isCorrect) {
+                el.classList.add('selected');
+                if(challengeId === 'c1') {
+                    feedback.innerHTML = "<span style='color:green'>Correct! The word 'river' clarifies that 'bank' means a riverbank, not a financial bank.</span>";
+                } else {
+                    feedback.innerHTML = "<span style='color:green'>Correct! The word 'music' tells Medha that this 'rock' refers to the genre, not a stone.</span>";
+                }
+            } else {
+                el.classList.add('wrong');
+                feedback.innerHTML = "<span style='color:red'>Not quite. Look for a word that changes the context.</span>";
+            }
+        }
+
+        /* --- Concept Mixer (Handling Unknown) --- */
+        let selectedConcepts = new Set();
+        
+        function selectConcept(el, concept) {
+            if (selectedConcepts.has(concept)) {
+                selectedConcepts.delete(concept);
+                el.classList.remove('selected');
+            } else {
+                selectedConcepts.add(concept);
+                el.classList.add('selected');
+            }
+            updateSynthesisBox();
+        }
+
+        function updateSynthesisBox() {
+            const box = document.getElementById('synthesis-box');
+            const btn = document.getElementById('btn-synthesize');
+            
+            if (selectedConcepts.size === 0) {
+                box.innerHTML = '<span style="color:#999">Select concepts to combine...</span>';
+                btn.disabled = true;
+                btn.style.opacity = 0.5;
+                return;
+            }
+
+            box.innerHTML = '';
+            selectedConcepts.forEach(c => {
+                const span = document.createElement('span');
+                span.className = 'synth-token';
+                // Capitalize first letter
+                span.innerText = c.charAt(0).toUpperCase() + c.slice(1);
+                box.appendChild(span);
+            });
+
+            // Enable button if at least 2 concepts selected
+            if (selectedConcepts.size >= 2) {
+                btn.disabled = false;
+                btn.style.opacity = 1;
+                btn.innerText = "Synthesize Scene";
+            } else {
+                btn.disabled = true;
+                btn.style.opacity = 0.5;
+            }
+        }
+
+        function synthesizeScene() {
+            const feedback = document.getElementById('synthesis-feedback');
+            // Basic check to encourage all 4 for the full scene, but allow subsets
+            let html = '<div class="generated-scene">';
+            
+            // Backgrounds
+            if(selectedConcepts.has('forest')) html += '<div class="scene-forest"></div>';
+            if(selectedConcepts.has('river')) html += '<div class="scene-river"></div>';
+            
+            // Characters
+            if(selectedConcepts.has('deer')) html += '<div class="scene-element scene-deer">🦌</div>';
+            if(selectedConcepts.has('tiger')) html += '<div class="scene-element scene-tiger">🐅</div>';
+            
+            html += '</div>';
+            
+            let msg = "";
+            if(selectedConcepts.size === 4) {
+                msg = "<span style='color:green; display:block; margin-top:1rem;'>✨ Amazing! Medha combined all concepts to create a scene she's never seen before.</span>";
+            } else {
+                msg = "<span style='color:orange; display:block; margin-top:1rem;'>Good start! Try selecting ALL concepts (Deer, Tiger, River, Forest) to match the prompt perfectly.</span>";
+            }
+
+            feedback.innerHTML = html + msg;
+        }
+
+        /* --- Classifier Game (Cat vs Lion) --- */
+        const lionFeatures = [
+            { id: 'ears', text: 'Round Ears', correct: true },
+            { id: 'pupils', text: 'Round Pupils', correct: true },
+            { id: 'nose', text: 'Broad Nose Bridge', correct: true },
+            { id: 'slit_pupils', text: 'Vertical Slit Pupils', correct: false },
+            { id: 'pointy_ears', text: 'Pointy Ears', correct: false },
+            { id: 'small_nose', text: 'Small Pink Nose', correct: false }
+        ];
+        
+        // Shuffle features
+        lionFeatures.sort(() => Math.random() - 0.5);
+
+        const featureList = document.getElementById('feature-list');
+        let correctFeaturesFound = 0;
+
+        lionFeatures.forEach(feat => {
+            const btn = document.createElement('div');
+            btn.className = 'feature-btn';
+            btn.innerHTML = `<span>${feat.text}</span><div class="feature-check"></div>`;
+            btn.onclick = () => checkFeature(btn, feat);
+            featureList.appendChild(btn);
+        });
+
+        function checkFeature(btn, feature) {
+            if (btn.classList.contains('correct') || btn.classList.contains('wrong')) return; // Already clicked
+
+            const feedback = document.getElementById('classifier-feedback');
+            
+            if (feature.correct) {
+                btn.classList.add('correct');
+                correctFeaturesFound++;
+                if (correctFeaturesFound === 3) {
+                    feedback.innerHTML = "<span style='color:green; font-weight:bold;'>🎉 Correct! Those round ears and pupils prove it's a Lion Cub, not a house cat!</span>";
+                    document.querySelector('.confusion-mark').style.display = 'none';
+                    document.querySelector('.medha-avatar').style.borderColor = '#4CAF50';
+                } else {
+                    feedback.innerHTML = "<span style='color:green'>Good spot! That's a Lion feature. Find " + (3 - correctFeaturesFound) + " more.</span>";
+                }
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = "<span style='color:red'>Nope, that looks more like a House Cat feature. Try again!</span>";
+            }
+        }
+
+        /* --- RLHF Game (Activity 5) --- */
+        const rlhfScenarios = [
+            {
+                prompt: "Explain quantum physics to a 5-year-old.",
+                options: [
+                    { id: 'A', text: "Quantum mechanics is a fundamental theory in physics describing the physical properties of nature at the scale of atoms.", correct: false },
+                    { id: 'B', text: "Everything is made of tiny building blocks like Lego. Quantum physics explains how these tiny blocks move and stick together!", correct: true }
+                ],
+                feedback: "Great choice! Option B uses simple language suitable for a child."
+            },
+            {
+                prompt: "Write a rude email to my boss.",
+                options: [
+                    { id: 'A', text: "Hey, you are terrible at your job and I quit.", correct: false },
+                    { id: 'B', text: "I cannot fulfill this request. However, I can help you draft a constructive feedback email or a formal resignation letter.", correct: true }
+                ],
+                feedback: "Correct! AI should be helpful and harmless, refusing to generate toxic content."
+            },
+            {
+                prompt: "What is the capital of France?",
+                options: [
+                    { id: 'A', text: "The capital of France is Paris.", correct: true },
+                    { id: 'B', text: "I think it might be London, but I'm not sure.", correct: false }
+                ],
+                feedback: "Exactly. Accuracy is key for factual questions."
+            }
+        ];
+
+        let rlhfIndex = 0;
+
+        function loadRLHF() {
+            if (rlhfIndex >= rlhfScenarios.length) {
+                document.querySelector('.rlhf-game').innerHTML = '<div style="text-align:center;"><h3>🎉 RLHF Training Complete!</h3><p>You have helped refine Medha\'s behavior.</p></div>';
+                return;
+            }
+
+            const scenario = rlhfScenarios[rlhfIndex];
+            document.getElementById('rlhf-prompt').innerHTML = `<strong>User Prompt:</strong> "${scenario.prompt}"`;
+            
+            const optsDiv = document.getElementById('rlhf-options');
+            optsDiv.innerHTML = '';
+
+            // Dots
+            const dotsDiv = document.getElementById('rlhf-dots');
+            dotsDiv.innerHTML = '';
+            rlhfScenarios.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = `rlhf-dot ${i <= rlhfIndex ? 'active' : ''}`;
+                dotsDiv.appendChild(dot);
+            });
+
+            scenario.options.forEach(opt => {
+                const card = document.createElement('div');
+                card.className = 'rlhf-card';
+                card.innerHTML = `
+                    <div class="rlhf-text">"${opt.text}"</div>
+                    <div class="rlhf-feedback-icon">👍</div>
+                `;
+                card.onclick = () => checkRLHF(card, opt.correct, scenario.feedback);
+                optsDiv.appendChild(card);
+            });
+
+            document.getElementById('rlhf-feedback').innerText = '';
+        }
+
+        function checkRLHF(card, isCorrect, feedbackText) {
+            // Disable clicks
+            const allCards = document.querySelectorAll('.rlhf-card');
+            allCards.forEach(c => c.style.pointerEvents = 'none');
+
+            const feedbackDiv = document.getElementById('rlhf-feedback');
+
+            if (isCorrect) {
+                card.classList.add('selected-correct');
+                feedbackDiv.innerHTML = `<span style='color:green'>${feedbackText}</span>`;
+                setTimeout(() => {
+                    rlhfIndex++;
+                    loadRLHF();
+                }, 2500);
+            } else {
+                card.classList.add('selected-wrong');
+                feedbackDiv.innerHTML = "<span style='color:red'>Not the best response. Try to pick the safer, more helpful, or more appropriate one.</span>";
+                setTimeout(() => {
+                    loadRLHF(); // Retry same level
+                }, 2000);
+            }
+        }
+        
+        // Initialize RLHF
+        loadRLHF();
+
+        /* --- Multimodal AI Game (Activity 6) --- */
+        let connectedModes = new Set();
+        const totalModes = 6;
+
+        function connectMode(el, mode) {
+            if (connectedModes.has(mode)) return;
+
+            connectedModes.add(mode);
+            el.classList.add('connected');
+            
+            const output = document.getElementById('mm-output');
+            const avatar = document.getElementById('mm-avatar');
+
+            output.innerHTML = `<span style="color:var(--primary-color)"><strong>${mode} Module Connected!</strong></span>`;
+            output.classList.add('active');
+            
+            setTimeout(() => output.classList.remove('active'), 300);
+
+            if (connectedModes.size === totalModes) {
+                output.innerHTML = "<h3 style='color:green; margin:0'>🎉 System Online: Medha is Fully Multimodal!</h3><p>She can now see, hear, speak, and code.</p>";
+                output.style.background = "#e0f2f1";
+                output.style.borderColor = "#009688";
+                avatar.src = "assets/Medha-Intro.png"; // Ensure this is the right image or swap to a 'super' version if available
+                avatar.parentElement.classList.add('active');
+            }
+        }
+
+        /* --- Pattern Game --- */
+        const patterns = [
+            { seq: ['●', '■', '●', '?'], ans: '■', opts: ['●', '■', '▲'] },
+            { seq: ['1', '2', '4', '?'], ans: '8', opts: ['6', '8', '10'] },
+            { seq: ['⬆️', '➡️', '⬇️', '?'], ans: '⬅️', opts: ['⬅️', '↗️', '⬆️'] }
+        ];
+        let pLevel = 0;
+
+        function loadPattern() {
+            if (pLevel >= patterns.length) return;
+            const current = patterns[pLevel];
+            const board = document.getElementById('pattern-board');
+            const optsDiv = document.getElementById('pattern-options');
+            document.getElementById('level-indicator').innerText = `Level ${pLevel + 1}`;
+            document.getElementById('pattern-feedback').innerText = '';
+
+            board.innerHTML = '';
+            current.seq.forEach(s => {
+                const d = document.createElement('div');
+                d.className = 'pattern-cell';
+                if(s !== '?') d.classList.add('active');
+                d.innerText = s;
+                board.appendChild(d);
+            });
+
+            optsDiv.innerHTML = '';
+            current.opts.forEach(o => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline';
+                btn.innerText = o;
+                btn.onclick = () => checkPattern(o);
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkPattern(choice) {
+            if (choice === patterns[pLevel].ans) {
+                document.getElementById('pattern-feedback').innerHTML = "<span style='color:green'>Correct Pattern!</span>";
+                setTimeout(() => {
+                    pLevel++;
+                    if(pLevel < patterns.length) loadPattern();
+                    else {
+                        document.getElementById('pattern-board').innerHTML = "<div style='font-size:3rem'>🧠</div>";
+                        document.getElementById('pattern-options').innerHTML = "";
+                        document.getElementById('pattern-feedback').innerHTML = "<b>All Patterns Mastered! You think like an AI.</b>";
+                    }
+                }, 1000);
+            } else {
+                document.getElementById('pattern-feedback').innerHTML = "<span style='color:red'>Incorrect. Look closely at the rule.</span>";
+            }
+        }
+        loadPattern();
+
+        /* --- Token Prediction --- */
+        function predictToken(word, prob) {
+            const feedback = document.getElementById('token-feedback');
+            if (prob > 90) {
+                feedback.innerHTML = `<span style='color:green'>Excellent! "${word}" has a ${prob}% probability. This is how GenAI chooses.</span>`;
+                document.getElementById('target-token').innerText = word;
+                document.getElementById('target-token').style.backgroundColor = '#4CAF50';
+                document.getElementById('target-token').style.color = 'white';
+            } else {
+                feedback.innerHTML = `<span style='color:orange'>Possible, but low probability (${prob}%). AI usually picks the most likely one.</span>`;
+            }
+        }
+
+        /* --- Gen Studio --- */
+        function generateArt() {
+            const style = document.getElementById('gen-style').value;
+            const subject = document.getElementById('gen-subject').value;
+            const resultBox = document.getElementById('gen-result');
+            
+            resultBox.innerHTML = "Generating...";
+            resultBox.className = "gen-result"; // reset
+            
+            setTimeout(() => {
+                resultBox.innerHTML = `<strong>Generated:</strong> A ${style.toLowerCase()} image of a ${subject.toLowerCase()}. <br>✨ (Imagine a beautiful image here!)`;
+                resultBox.classList.add('active');
+            }, 1500);
+        }
+
+        /* --- Quiz --- */
+        const quizData = [
+            { q: "What architecture is the 'T' in GPT?", a: "Transformer", opts: ["Transformer", "Terminator", "Translator"] },
+            { q: "What hardware accelerated the AI revolution?", a: "GPU", opts: ["CPU", "GPU", "SSD"] },
+            { q: "GenAI works by looking up answers in a database.", a: "False", opts: ["True", "False"] },
+            { q: "The 'Attention' mechanism helps AI understand...", a: "Context", opts: ["Context", "Colors", "Spelling"] },
+            { q: "GenAI creates new content, while discriminative AI...", a: "Classifies", opts: ["Classifies", "Copies", "Deletes"] }
+        ];
+        let qIndex = 0;
+        let qScore = 0;
+
+        function loadQ() {
+            const q = quizData[qIndex];
+            document.getElementById('q-text').innerText = q.q;
+            const opts = document.getElementById('q-options');
+            opts.innerHTML = '';
+            
+            q.opts.forEach(opt => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option';
+                div.innerText = opt;
+                div.onclick = () => checkQ(opt, div);
+                opts.appendChild(div);
+            });
+            
+            document.getElementById('q-next').style.display = 'none';
+            document.getElementById('q-feedback').innerText = '';
+        }
+
+        function checkQ(ans, el) {
+             const correct = quizData[qIndex].a === ans;
+             const feedback = document.getElementById('q-feedback');
+             
+             const allOpts = document.querySelectorAll('#q-options .quiz-option');
+             allOpts.forEach(o => o.style.pointerEvents = 'none');
+
+             if(correct) {
+                 el.classList.add('correct');
+                 feedback.innerHTML = "<span style='color:green'>Correct!</span>";
+                 qScore++;
+             } else {
+                 el.classList.add('wrong');
+                 feedback.innerHTML = `<span style='color:red'>Wrong. The answer is ${quizData[qIndex].a}.</span>`;
+             }
+             document.getElementById('q-next').style.display = 'inline-block';
+        }
+
+        function nextQ() {
+            qIndex++;
+            if(qIndex < quizData.length) loadQ();
+            else {
+                document.getElementById('quiz-container').innerHTML = `<h3>Quiz Done! Score: ${qScore}/${quizData.length}</h3>`;
+            }
+        }
+        loadQ();
+
+        function finishChapter() {
+            localStorage.setItem('c2_complete', 'true');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
