@@ -4,7 +4,7 @@ import { User, Workshop, Enrollment, Payment } from '../services/database/IDatab
 import { Timestamp } from 'firebase/firestore';
 import { collection, getDocs, doc, updateDoc } from 'firebase/firestore';
 import { firestore } from '../config/firebase';
-
+//test comment
 const AdminPage: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
