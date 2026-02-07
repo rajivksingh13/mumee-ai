@@ -518,7 +518,7 @@ export const PaymentDetailsPage: React.FC = () => {
                       {payment.paidAt?.toDate().toLocaleDateString() || 'N/A'}
                     </td>
                     <td className="px-4 py-2">
-                      {payment.workshopId === 'foundation-workshop' ? 'AI Workshop – Foundation Level' :
+                      {payment.workshopId === 'foundation-workshop' ? 'WorkShops – Foundation Level' :
                        payment.workshopId === 'advanced-workshop' ? 'AI Advanced Training' :
                        payment.workshopId}
                     </td>

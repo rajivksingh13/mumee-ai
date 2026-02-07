@@ -18,11 +18,14 @@ import ProfilePage from './components/ProfilePage';
 import AdvanceWorkshop from './components/AdvanceWorkshop';
 import TitliHub from './components/TitliHub';
 import ContactUs from './components/ContactUs';
-import ChatWidget from './components/ChatWidget';
 import AdminPage from './components/AdminPage';
 import AIConsultancyPage from './components/AIConsultancyPage';
 import AIServicesPage from './components/AIServicesPage';
 import AboutUsPage from './components/AboutUsPage';
+import GoogleADKWorkshop from './components/GoogleADKWorkshop';
+import OpenAPIToolsPage from './components/OpenAPIToolsPage';
+import KonvertRPage from './components/KonvertRPage';
+import DArbiterPage from './components/DArbiterPage';
 import InteractiveBookPage from './components/InteractiveBookPage';
 import InteractiveBookExperience from './components/InteractiveBookExperience';
 import InteractiveBookStandalone from './components/InteractiveBookStandalone';
@@ -33,11 +36,16 @@ const Home = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [visibleCards, setVisibleCards] = useState(4);
 
-  const offerings = [
+  // Hide these offerings for now (enable later when ready).
+  const SHOW_AI_CONSULTANT_AND_SERVICES = false;
+  // Hide legacy workshops for now (enable later when ready).
+  const SHOW_LEGACY_WORKSHOPS = false;
+
+  const allOfferings = [
     {
       id: 1,
       title: 'Gen AI Workshop - Absolute Beginner',
-      category: 'Workshop',
+      category: 'WorkShops',
       description: 'Start your AI journey from scratch! Perfect for complete beginners with zero technical background. Learn the fundamentals of Generative AI.',
       price: 'Free',
       badge: 'Free',
@@ -52,7 +60,7 @@ const Home = () => {
     {
       id: 2,
       title: 'Gen AI Workshop - Foundation Level',
-      category: 'Workshop',
+      category: 'WorkShops',
       description: 'Kickstart your AI journey! Learn the basics of Artificial Intelligence, Machine Learning, and Data Science. No prior experience required.',
       price: 'Paid',
       badge: 'Popular',
@@ -67,7 +75,7 @@ const Home = () => {
     {
       id: 3,
       title: 'Gen AI Workshop - Advance',
-      category: 'Workshop',
+      category: 'WorkShops',
       description: 'Take your AI skills to the next level! Dive deep into advanced machine learning, neural networks, GenAI, and real-world AI projects.',
       price: 'Paid',
       badge: 'Advanced',
@@ -78,6 +86,51 @@ const Home = () => {
       iconColor: 'text-purple-600',
       link: '/workshops/advance',
       hoverColor: 'group-hover:text-purple-600'
+    },
+    {
+      id: 13,
+      title: 'Google ADK Workshop',
+      category: 'WorkShops',
+      description: 'Build tool-using agents with Google ADK and learn how to use OpenAPI as a contract for reliable API tooling.',
+      price: 'Waitlist',
+      badge: 'New',
+      badgeColor: 'bg-amber-500',
+      gradient: 'from-amber-500 to-orange-600',
+      icon: '🧩',
+      iconBg: 'bg-amber-100',
+      iconColor: 'text-amber-700',
+      link: '/workshops/google-adk',
+      hoverColor: 'group-hover:text-amber-700'
+    },
+    {
+      id: 14,
+      title: 'titliHub',
+      category: 'titliHub',
+      description: 'Offline tools hub for OpenAPI AutoGen, KonvertR, and DArbiter.',
+      price: 'Offline',
+      badge: 'Tools',
+      badgeColor: 'bg-indigo-600',
+      gradient: 'from-indigo-600 to-blue-600',
+      icon: '🧰',
+      iconBg: 'bg-indigo-100',
+      iconColor: 'text-indigo-700',
+      link: '/titlihub',
+      hoverColor: 'group-hover:text-indigo-700'
+    },
+    {
+      id: 15,
+      title: 'GenAI Made Simple',
+      category: 'Interactive Books',
+      description: 'Interactive books to learn GenAI concepts with guided experiences.',
+      price: 'Explore',
+      badge: 'Library',
+      badgeColor: 'bg-pink-600',
+      gradient: 'from-pink-600 to-rose-600',
+      icon: '📚',
+      iconBg: 'bg-pink-100',
+      iconColor: 'text-pink-700',
+      link: '/book',
+      hoverColor: 'group-hover:text-pink-700'
     },
     {
       id: 4,
@@ -216,7 +269,21 @@ const Home = () => {
     }
   ];
 
-  const filters = ['All', 'Workshop', 'AI Consultant', 'AI Services'];
+  const offerings = allOfferings
+    .filter(o => (SHOW_AI_CONSULTANT_AND_SERVICES ? true : (o.category !== 'AI Consultant' && o.category !== 'AI Services')))
+    .filter(o => {
+      if (SHOW_LEGACY_WORKSHOPS) return true;
+      // Hide Absolute Beginner / Foundation / Advance workshop cards for now.
+      return !['/workshops/beginner', '/workshops/foundation', '/workshops/advance'].includes(o.link);
+    });
+
+  const filters = [
+    'All',
+    'WorkShops',
+    'titliHub',
+    'Interactive Books',
+    ...(SHOW_AI_CONSULTANT_AND_SERVICES ? (['AI Consultant', 'AI Services'] as const) : []),
+  ];
 
   const filteredOfferings = activeFilter === 'All' 
     ? offerings 
@@ -866,7 +933,7 @@ const Home = () => {
   );
 };
 const Consultant = () => <div className="p-8">AI Consultant - Coming Soon</div>;
-const Library = () => <div className="p-8">AI Library - Coming Soon</div>;
+const Library = () => <div className="p-8">titli Library - Coming Soon</div>;
 const Labs = () => <div className="p-8">AI Labs - Coming Soon</div>;
 const Marketplace = () => <div className="p-8">AI Agents Marketplace - Coming Soon</div>;
 const Training = () => <div className="p-8">AI Training - Coming Soon</div>;
@@ -905,6 +972,10 @@ const App: React.FC = () => {
         <Route path="/workshops/beginner" element={<BeginnerWorkshop />} />
         <Route path="/workshops/foundation" element={<FoundationWorkshop />} />
         <Route path="/workshops/advance" element={<AdvanceWorkshop />} />
+        <Route path="/workshops/google-adk" element={<GoogleADKWorkshop />} />
+        <Route path="/tools/openapi" element={<OpenAPIToolsPage />} />
+        <Route path="/tools/konvertr" element={<KonvertRPage />} />
+        <Route path="/tools/darbiter" element={<DArbiterPage />} />
         <Route path="/titlihub" element={<TitliHub />} />
         <Route path="/book" element={<InteractiveBookPage />} />
         <Route path="/interactive-book" element={<InteractiveBookExperience />} />
@@ -939,7 +1010,6 @@ const App: React.FC = () => {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
-      <ChatWidget />
     </Router>
   );
 };

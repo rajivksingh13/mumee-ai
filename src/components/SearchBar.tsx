@@ -7,15 +7,21 @@ const searchData = [
   { id: 1, title: 'Home', type: 'Page', path: '/', description: 'Welcome to titliAI - Your AI Learning Platform' },
   { id: 2, title: 'titliHub', type: 'Page', path: '/titlihub', description: 'Central hub for all titliAI resources and tools' },
   
-  // AI Workshops - All Levels
-  { id: 3, title: 'AI Workshops', type: 'Offering', path: '/workshops/beginner', description: 'Hands-on AI workshops for all levels' },
-  { id: 4, title: 'Absolute Beginner', type: 'Workshop', path: '/workshops/beginner', description: 'Start your AI journey from scratch - no prior experience needed' },
-  { id: 5, title: 'Foundation Level', type: 'Workshop', path: '/workshops/foundation', description: 'Learn the fundamentals of AI and machine learning' },
-  { id: 6, title: 'Advance Level', type: 'Workshop', path: '/workshops/advance', description: 'Advanced AI concepts and practical applications' },
+  // WorkShops - All Levels
+  { id: 3, title: 'WorkShops', type: 'Offering', path: '/workshops/beginner', description: 'Hands-on workshops for all levels' },
+  // Hidden for now (enable later)
+  // { id: 4, title: 'Absolute Beginner', type: 'Workshop', path: '/workshops/beginner', description: 'Start your AI journey from scratch - no prior experience needed' },
+  // { id: 5, title: 'Foundation Level', type: 'Workshop', path: '/workshops/foundation', description: 'Learn the fundamentals of AI and machine learning' },
+  // { id: 6, title: 'Advance Level', type: 'Workshop', path: '/workshops/advance', description: 'Advanced AI concepts and practical applications' },
+  { id: 40, title: 'Google ADK Workshop', type: 'Workshop', path: '/workshops/google-adk', description: 'Build tool-using agents with Google ADK and OpenAPI-backed tooling' },
+  { id: 41, title: 'OpenAPI AutoGen', type: 'Page', path: '/tools/openapi', description: 'OpenAPI autogeneration + design, docs, testing, mocking, and client generation' },
+  { id: 42, title: 'KonvertR', type: 'Page', path: '/tools/konvertr', description: 'titliHub tool - coming soon' },
+  { id: 43, title: 'DArbiter', type: 'Page', path: '/tools/darbiter', description: 'titliHub tool - coming soon' },
   
   // Core Offerings
-  { id: 7, title: 'AI Consultant', type: 'Offering', path: '/consultant', description: 'Expert AI consulting for your business' },
-  { id: 8, title: 'AI Library', type: 'Offering', path: '/library', description: 'GenAI books & AI-generated comics' },
+  // Hidden for now (enable later)
+  // { id: 7, title: 'AI Consultant', type: 'Offering', path: '/consultant', description: 'Expert AI consulting for your business' },
+  { id: 8, title: 'titli Library', type: 'Offering', path: '/library', description: 'GenAI books & AI-generated comics' },
   { id: 9, title: 'AI Labs', type: 'Offering', path: '/labs', description: 'Experiment with the latest AI tools' },
   { id: 10, title: 'AI-Agents Marketplace', type: 'Offering', path: '/marketplace', description: 'Discover and deploy AI agents' },
   { id: 11, title: 'AI Training', type: 'Offering', path: '/training', description: 'AI training programs for upskilling' },

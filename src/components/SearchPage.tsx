@@ -3,11 +3,17 @@ import { useSearchParams, Link, useNavigate } from 'react-router-dom';
 
 // Extended search data with more details
 const searchData = [
-  { id: 1, title: 'AI Workshops', type: 'Offering', path: '/workshops/beginner', description: 'Hands-on AI workshops for all levels', level: 'All Levels', duration: '1-3 Months', category: 'Workshops' },
-  { id: 2, title: 'Foundation Workshop', type: 'Workshop', path: '/workshops/foundation', description: 'Learn the fundamentals of AI and machine learning', level: 'Beginner', duration: '1-3 Months', category: 'Workshops' },
-  { id: 3, title: 'AI Consultant', type: 'Offering', path: '/consultant', description: 'Expert AI consulting for your business', level: 'All Levels', duration: 'Ongoing', category: 'Services' },
-  { id: 4, title: 'AI Library', type: 'Offering', path: '/library', description: 'GenAI books & AI-generated comics', level: 'All Levels', duration: 'Self-paced', category: 'Resources' },
+  { id: 1, title: 'WorkShops', type: 'Offering', path: '/workshops/beginner', description: 'Hands-on workshops for all levels', level: 'All Levels', duration: '1-3 Months', category: 'Workshops' },
+  // Hidden for now (enable later)
+  // { id: 2, title: 'Foundation Workshop', type: 'Workshop', path: '/workshops/foundation', description: 'Learn the fundamentals of AI and machine learning', level: 'Beginner', duration: '1-3 Months', category: 'Workshops' },
+  { id: 16, title: 'Google ADK Workshop', type: 'Workshop', path: '/workshops/google-adk', description: 'Build tool-using agents with Google ADK and OpenAPI-backed tooling', level: 'Intermediate', duration: '1-3 Months', category: 'Workshops' },
+  // Hidden for now (enable later)
+  // { id: 3, title: 'AI Consultant', type: 'Offering', path: '/consultant', description: 'Expert AI consulting for your business', level: 'All Levels', duration: 'Ongoing', category: 'Services' },
+  { id: 4, title: 'titli Library', type: 'Offering', path: '/library', description: 'GenAI books & AI-generated comics', level: 'All Levels', duration: 'Self-paced', category: 'Resources' },
   { id: 5, title: 'AI Labs', type: 'Offering', path: '/labs', description: 'Experiment with the latest AI tools', level: 'Intermediate', duration: 'Self-paced', category: 'Resources' },
+  { id: 17, title: 'OpenAPI AutoGen', type: 'Offering', path: '/tools/openapi', description: 'OpenAPI autogeneration + design, docs, testing, mocking, and code generation toolset', level: 'All Levels', duration: 'Self-paced', category: 'Resources' },
+  { id: 18, title: 'KonvertR', type: 'Offering', path: '/tools/konvertr', description: 'titliHub tool (coming soon)', level: 'All Levels', duration: 'Self-paced', category: 'Resources' },
+  { id: 19, title: 'DArbiter', type: 'Offering', path: '/tools/darbiter', description: 'titliHub tool (coming soon)', level: 'All Levels', duration: 'Self-paced', category: 'Resources' },
   { id: 6, title: 'AI-Agents Marketplace', type: 'Offering', path: '/marketplace', description: 'Discover and deploy AI agents', level: 'All Levels', duration: 'Ongoing', category: 'Marketplace' },
   { id: 7, title: 'AI Training', type: 'Offering', path: '/training', description: 'AI training programs for upskilling', level: 'All Levels', duration: '1-6 Months', category: 'Training' },
   { id: 8, title: 'AI Certifications', type: 'Offering', path: '/certifications', description: 'Get certified in AI technologies', level: 'All Levels', duration: '3-6 Months', category: 'Certifications' },
@@ -20,7 +26,7 @@ const searchData = [
   { id: 15, title: 'Prompt Engineering', type: 'Topic', path: '/workshops/beginner', description: 'Master the art of AI prompt design', level: 'All Levels', duration: '1-4 Weeks', category: 'Topics' },
 ];
 
-const categories = ['All', 'Workshops', 'Services', 'Resources', 'Marketplace', 'Training', 'Certifications', 'Topics'];
+const categories = ['All', 'Workshops', 'Resources', 'Marketplace', 'Training', 'Certifications', 'Topics'];
 const levels = ['All Levels', 'Beginner', 'Intermediate', 'Advanced'];
 const durations = ['All Durations', '1-4 Weeks', '1-3 Months', '3-6 Months', '6-12 Months', 'Ongoing', 'Self-paced'];
 

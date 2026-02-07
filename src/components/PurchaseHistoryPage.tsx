@@ -122,7 +122,7 @@ const PurchaseHistoryPage: React.FC<PurchaseHistoryPageProps> = ({ onBack }) => 
       doc.text('Amount', 160, 145);
       
       doc.setFont('helvetica', 'normal');
-      doc.text('AI Workshop', 25, 155);
+      doc.text('WorkShops', 25, 155);
       doc.text(payment.workshopId, 100, 155);
       
       // Format currency properly - use "Rs." instead of ₹ symbol

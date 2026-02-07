@@ -7,12 +7,11 @@ import ButterflyLogo from './ButterflyLogo';
 import CountryFlag from './CountryFlag';
 
 const offerings = [
-  { to: '/workshops/beginner', label: 'Absolute Beginner', category: 'AI Workshops' },
-  { to: '/workshops/foundation', label: 'Foundation Level', category: 'AI Workshops' },
-  { to: '/workshops/advance', label: 'Advance Level', category: 'AI Workshops' },
-  { to: '/ai-consultant', label: 'AI Consultant', category: 'AI Consultant' },
-  { to: '/ai-services', label: 'AI Services', category: 'AI Services' },
+  { to: '/workshops/google-adk', label: 'Google ADK Workshop', category: 'AI Workshops' },
   // Hidden offerings - will be enabled later
+  // { to: '/workshops/beginner', label: 'Absolute Beginner', category: 'AI Workshops' },
+  // { to: '/workshops/foundation', label: 'Foundation Level', category: 'AI Workshops' },
+  // { to: '/workshops/advance', label: 'Advance Level', category: 'AI Workshops' },
   // { to: '/consultant', label: 'AI Consultant' },
   // { to: '/library', label: 'AI Library' },
   // { to: '/labs', label: 'AI Labs' },
@@ -38,6 +37,9 @@ const techBlogs = [
 ];
 
 const Navbar: React.FC = () => {
+  // Hide these offerings for now (enable later when ready).
+  const SHOW_AI_CONSULTANT_AND_SERVICES = false;
+
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const [mobileExploreOpen, setMobileExploreOpen] = useState(false);
@@ -162,9 +164,9 @@ const Navbar: React.FC = () => {
               onMouseLeave={handleDropdownLeave}
             >
               <div className="flex flex-col md:flex-row">
-                {/* Column 1: AI Workshops */}
+                {/* Column 1: WorkShops */}
                 <div className="px-6 py-4 border-b md:border-b-0 md:border-r border-gray-100 flex-1">
-                  <div className="text-sm font-semibold text-gray-900 mb-3">AI Workshops</div>
+                  <div className="text-sm font-semibold text-gray-900 mb-3">WorkShops</div>
                   <div className="space-y-2">
                     {offerings.filter(link => link.category === 'AI Workshops').map(link => (
                       <Link
@@ -181,47 +183,85 @@ const Navbar: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Column 2: AI Consultant */}
+                {/* Column 2: titliHub */}
                 <div className="px-6 py-4 border-b md:border-b-0 md:border-r border-gray-100 flex-1">
-                  <div className="text-sm font-semibold text-gray-900 mb-3">AI Consultant</div>
+                  <div className="text-sm font-semibold text-gray-900 mb-3">titliHub</div>
                   <div className="space-y-2">
-                    {offerings.filter(link => link.category === 'AI Consultant').map(link => (
-                      <Link
-                        key={link.to}
-                        to={link.to}
-                        className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
-                        role="menuitem"
-                        tabIndex={dropdown ? 0 : -1}
-                        onClick={() => setDropdown(false)}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
+                    <Link
+                      to="/tools/openapi"
+                      className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
+                      role="menuitem"
+                      tabIndex={dropdown ? 0 : -1}
+                      onClick={() => setDropdown(false)}
+                    >
+                      OpenAPI AutoGen
+                    </Link>
+                    <Link
+                      to="/tools/konvertr"
+                      className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
+                      role="menuitem"
+                      tabIndex={dropdown ? 0 : -1}
+                      onClick={() => setDropdown(false)}
+                    >
+                      KonvertR
+                    </Link>
+                    <Link
+                      to="/tools/darbiter"
+                      className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
+                      role="menuitem"
+                      tabIndex={dropdown ? 0 : -1}
+                      onClick={() => setDropdown(false)}
+                    >
+                      DArbiter
+                    </Link>
                   </div>
                 </div>
 
-                {/* Column 3: AI Services */}
-                <div className="px-6 py-4 border-b md:border-b-0 md:border-r border-gray-100 flex-1">
-                  <div className="text-sm font-semibold text-gray-900 mb-3">AI Services</div>
-                  <div className="space-y-2">
-                    {offerings.filter(link => link.category === 'AI Services').map(link => (
-                      <Link
-                        key={link.to}
-                        to={link.to}
-                        className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
-                        role="menuitem"
-                        tabIndex={dropdown ? 0 : -1}
-                        onClick={() => setDropdown(false)}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+                {SHOW_AI_CONSULTANT_AND_SERVICES ? (
+                  <>
+                    {/* Column 2: AI Consultant */}
+                    <div className="px-6 py-4 border-b md:border-b-0 md:border-r border-gray-100 flex-1">
+                      <div className="text-sm font-semibold text-gray-900 mb-3">AI Consultant</div>
+                      <div className="space-y-2">
+                        {offerings.filter(link => link.category === 'AI Consultant').map(link => (
+                          <Link
+                            key={link.to}
+                            to={link.to}
+                            className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
+                            role="menuitem"
+                            tabIndex={dropdown ? 0 : -1}
+                            onClick={() => setDropdown(false)}
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
 
-                {/* Column 4: AI Library */}
+                    {/* Column 3: AI Services */}
+                    <div className="px-6 py-4 border-b md:border-b-0 md:border-r border-gray-100 flex-1">
+                      <div className="text-sm font-semibold text-gray-900 mb-3">AI Services</div>
+                      <div className="space-y-2">
+                        {offerings.filter(link => link.category === 'AI Services').map(link => (
+                          <Link
+                            key={link.to}
+                            to={link.to}
+                            className="block px-3 py-2 text-gray-700 hover:bg-gray-50 hover:text-blue-600 text-sm rounded transition-colors"
+                            role="menuitem"
+                            tabIndex={dropdown ? 0 : -1}
+                            onClick={() => setDropdown(false)}
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                ) : null}
+
+                {/* Column 4: Interactive Books */}
                 <div className="px-6 py-4 border-b md:border-b-0 md:border-r border-gray-100 flex-1">
-                  <div className="text-sm font-semibold text-gray-900 mb-3">AI Library</div>
+                  <div className="text-sm font-semibold text-gray-900 mb-3">Interactive Books</div>
                   <div className="space-y-2">
                     <Link
                       to="/book"
@@ -230,7 +270,7 @@ const Navbar: React.FC = () => {
                       tabIndex={dropdown ? 0 : -1}
                       onClick={() => setDropdown(false)}
                     >
-                      Interactive Books
+                      GenAI Made Simple
                     </Link>
                   </div>
                 </div>
@@ -281,7 +321,7 @@ const Navbar: React.FC = () => {
           {/* Navigation Links */}
           <Link to="/" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</Link>
           <Link to="/titlihub" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">titliHub</Link>
-          <Link to="/book" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Interactive Book</Link>
+          <Link to="/book" className="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Interactive Books</Link>
 
           {/* User Menu or Auth Buttons */}
           {user ? (
@@ -399,7 +439,7 @@ const Navbar: React.FC = () => {
           </div>
           <Link to="/" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>Home</Link>
           <Link to="/titlihub" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>titliHub</Link>
-          <Link to="/book" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>Interactive Book</Link>
+          <Link to="/book" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium" onClick={() => setOpen(false)}>Interactive Books</Link>
           
           {/* Mobile Explore Dropdown */}
           <div className="block">
@@ -419,41 +459,59 @@ const Navbar: React.FC = () => {
             </button>
             {mobileExploreOpen && (
               <div className="pl-2 border-l-2 border-gray-200 ml-2">
-                {/* AI Workshops Section */}
+                {/* WorkShops Section */}
                 <div className="mb-3">
-                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">AI Workshops</div>
+                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">WorkShops</div>
                   {offerings.filter(link => link.category === 'AI Workshops').map(link => (
                     <Link key={link.to} to={link.to} className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
                       {link.label}
                     </Link>
                   ))}
                 </div>
-                
-                {/* AI Consultant Section */}
+
+                {/* titliHub Section */}
                 <div className="mb-3">
-                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">AI Consultant</div>
-                  {offerings.filter(link => link.category === 'AI Consultant').map(link => (
-                    <Link key={link.to} to={link.to} className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
-                      {link.label}
-                    </Link>
-                  ))}
+                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">titliHub</div>
+                  <Link to="/tools/openapi" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
+                    OpenAPI AutoGen
+                  </Link>
+                  <Link to="/tools/konvertr" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
+                    KonvertR
+                  </Link>
+                  <Link to="/tools/darbiter" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
+                    DArbiter
+                  </Link>
                 </div>
                 
-                {/* AI Services Section */}
-                <div className="mb-3">
-                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">AI Services</div>
-                  {offerings.filter(link => link.category === 'AI Services').map(link => (
-                    <Link key={link.to} to={link.to} className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
+                {SHOW_AI_CONSULTANT_AND_SERVICES ? (
+                  <>
+                    {/* AI Consultant Section */}
+                    <div className="mb-3">
+                      <div className="text-gray-900 px-3 py-2 text-sm font-semibold">AI Consultant</div>
+                      {offerings.filter(link => link.category === 'AI Consultant').map(link => (
+                        <Link key={link.to} to={link.to} className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                    
+                    {/* AI Services Section */}
+                    <div className="mb-3">
+                      <div className="text-gray-900 px-3 py-2 text-sm font-semibold">AI Services</div>
+                      {offerings.filter(link => link.category === 'AI Services').map(link => (
+                        <Link key={link.to} to={link.to} className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
                 
-                {/* AI Library Section */}
+                {/* Interactive Books Section */}
                 <div className="mb-3">
-                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">AI Library</div>
+                  <div className="text-gray-900 px-3 py-2 text-sm font-semibold">Interactive Books</div>
                   <Link to="/book" className="block text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium" onClick={() => setOpen(false)}>
-                    Interactive Books
+                    GenAI Made Simple
                   </Link>
                 </div>
                 

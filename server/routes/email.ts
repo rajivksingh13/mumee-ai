@@ -13,6 +13,12 @@ const getWorkshopUrl = (courseTitle: string): string => {
     return '/workshops/foundation';
   } else if (title.includes('advance') || title.includes('advanced') || title.includes('advance level')) {
     return '/workshops/advance';
+  } else if (
+    title.includes('google adk') ||
+    (title.includes('java') && title.includes('adk')) ||
+    title.includes('java ai agents')
+  ) {
+    return '/workshops/google-adk';
   }
   
   // Default fallback

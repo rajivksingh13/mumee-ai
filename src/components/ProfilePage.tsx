@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 const achievements = [
   {
     type: 'Workshop',
-    title: 'AI Workshop – Foundation Level',
+    title: 'WorkShops – Foundation Level',
     date: '2024-06-01',
     status: 'Completed',
     icon: (
