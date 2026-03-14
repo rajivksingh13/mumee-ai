@@ -28,6 +28,8 @@ export const API_CONFIG = {
     EMAIL: {
       WELCOME: '/api/email/welcome',
       ENROLLMENT: '/api/email/enrollment',
+      DEMO_REQUEST: '/api/email/demo-request',
+      COMMENT_FEEDBACK: '/api/email/comment-feedback',
     },
     PAYMENT: {
       CREATE_ORDER: '/api/payment/create-order',

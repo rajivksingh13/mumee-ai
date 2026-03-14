@@ -15,6 +15,18 @@ const firebaseConfig = {
   databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL || import.meta.env.FIREBASE_DATABASE_URL || "https://mumee-ai-default-rtdb.firebaseio.com"
 };
 
+// Make missing/placeholder config obvious in local dev.
+if (
+  !firebaseConfig.apiKey ||
+  firebaseConfig.apiKey.includes('XXXXXXXXXXXXXXXX') ||
+  firebaseConfig.apiKey === 'AIzaSyBXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX'
+) {
+  // eslint-disable-next-line no-console
+  console.error(
+    '❌ Firebase API key is missing/placeholder. Set VITE_FIREBASE_* variables in `.env.local` (see `.env.example`).'
+  );
+}
+
 // Initialize Firebase
 let app;
 try {

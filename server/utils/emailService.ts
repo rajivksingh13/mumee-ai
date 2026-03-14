@@ -9,6 +9,8 @@ export const sendEmail = async (to: string, subject: string, html: string): Prom
 
     const provider = getEmailProvider(to);
     const isProblematicProvider = ['yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'aol.com'].includes(provider);
+    const resendFrom = process.env.RESEND_FROM || 'titliAI <hello@teachlea.com>';
+    const replyTo = process.env.RESEND_REPLY_TO || 'support@titliai.com';
     
     console.log(`📧 Attempting to send email to: ${to} (Provider: ${provider})`);
     
@@ -25,11 +27,11 @@ export const sendEmail = async (to: string, subject: string, html: string): Prom
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            from: 'titliAI <hello@teachlea.com>',
+            from: resendFrom,
             to: [to],
             subject: subject,
             html: html,
-            reply_to: 'support@titliai.com',
+            reply_to: replyTo,
           }),
         });
 
@@ -49,7 +51,7 @@ export const sendEmail = async (to: string, subject: string, html: string): Prom
     }
 
     // For other providers, try custom domain first, then fallback
-    console.log(`📧 Using sender: titliAI <hello@teachlea.com>`);
+    console.log(`📧 Using sender: ${resendFrom}`);
     
     // First attempt with custom domain
     const response = await fetch('https://api.resend.com/emails', {
@@ -59,11 +61,11 @@ export const sendEmail = async (to: string, subject: string, html: string): Prom
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'titliAI <hello@teachlea.com>',
+        from: resendFrom,
         to: [to],
         subject: subject,
         html: html,
-        reply_to: 'support@titliai.com',
+        reply_to: replyTo,
       }),
     });
 
@@ -104,6 +106,7 @@ async function sendWithVerifiedDomain(to: string, subject: string, html: string)
   try {
     // Try with a different verified domain that might work
     const verifiedDomain = 'titliAI <hello@resend.dev>';
+    const replyTo = process.env.RESEND_REPLY_TO || 'support@titliai.com';
     
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -116,7 +119,7 @@ async function sendWithVerifiedDomain(to: string, subject: string, html: string)
         to: [to],
         subject: subject,
         html: html,
-        reply_to: 'support@titliai.com',
+        reply_to: replyTo,
       }),
     });
 

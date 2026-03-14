@@ -485,6 +485,256 @@ router.post('/enrollment', async (req, res) => {
   }
 });
 
+// OpenAPI demo request endpoint
+router.post('/demo-request', async (req, res) => {
+  try {
+    const { name, email, product } = req.body;
+
+    if (!name || !email) {
+      return res.status(400).json({ error: 'Name and email are required' });
+    }
+
+    if (!validateEmail(email)) {
+      return res.status(400).json({ error: 'Invalid email format' });
+    }
+
+    const safeName = String(name).trim();
+    const safeEmail = String(email).trim();
+    const safeProduct = String(product || 'OpenAPI AutoGen').trim();
+
+    const subject = `Demo request received for ${safeProduct}`;
+    const html = `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Demo Request</title>
+          <style>
+            body {
+              font-family: Arial, sans-serif;
+              line-height: 1.6;
+              color: #333;
+              background: #f4f6fa;
+              margin: 0;
+              padding: 24px;
+            }
+            .container {
+              max-width: 620px;
+              margin: 0 auto;
+              background: #ffffff;
+              border: 1px solid #e5e7eb;
+              border-radius: 12px;
+              padding: 32px 24px;
+              box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            }
+            .header {
+              border-bottom: 2px solid #2563eb;
+              padding-bottom: 16px;
+              margin-bottom: 24px;
+            }
+            .title {
+              margin: 0;
+              color: #1f2937;
+              font-size: 24px;
+              font-weight: 700;
+            }
+            .subtitle {
+              margin: 8px 0 0;
+              color: #6b7280;
+              font-size: 14px;
+            }
+            .details {
+              background: #f8fafc;
+              border: 1px solid #e5e7eb;
+              border-radius: 10px;
+              padding: 16px;
+              margin-top: 20px;
+            }
+            .details p {
+              margin: 8px 0;
+            }
+            .label {
+              font-weight: 700;
+              color: #111827;
+            }
+            .footer {
+              margin-top: 24px;
+              color: #6b7280;
+              font-size: 13px;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1 class="title">OpenAPI AutoGen Demo Request</h1>
+              <p class="subtitle">A new demo request has been submitted from the titliAI website.</p>
+            </div>
+
+            <div class="details">
+              <p><span class="label">Name:</span> ${safeName}</p>
+              <p><span class="label">Email:</span> ${safeEmail}</p>
+              <p><span class="label">Product:</span> ${safeProduct}</p>
+              <p><span class="label">Submitted at:</span> ${new Date().toLocaleString()}</p>
+            </div>
+
+            <div class="footer">
+              <p>Please follow up with this lead directly.</p>
+            </div>
+          </div>
+        </body>
+      </html>
+    `;
+
+    const result = await sendEmail('rajeksingh2@gmail.com', subject, html);
+
+    res.json({
+      success: true,
+      message: 'Demo request sent successfully',
+      emailId: result.id,
+    });
+  } catch (error) {
+    console.error('Error sending demo request email:', error);
+    res.status(500).json({
+      error: 'Failed to send demo request email',
+      details: error instanceof Error ? error.message : 'Unknown error',
+    });
+  }
+});
+
+// OpenAPI comments / questions endpoint
+router.post('/comment-feedback', async (req, res) => {
+  try {
+    const { name, email, category, message, product } = req.body;
+
+    if (!name || !email || !message) {
+      return res.status(400).json({ error: 'Name, email, and message are required' });
+    }
+
+    if (!validateEmail(email)) {
+      return res.status(400).json({ error: 'Invalid email format' });
+    }
+
+    const safeName = String(name).trim();
+    const safeEmail = String(email).trim();
+    const safeCategory = String(category || 'Question').trim();
+    const safeMessage = String(message).trim();
+    const safeProduct = String(product || 'OpenAPI AutoGen').trim();
+
+    const subject = `${safeProduct} ${safeCategory} received from website`;
+    const html = `
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>${safeProduct} Feedback</title>
+          <style>
+            body {
+              font-family: Arial, sans-serif;
+              line-height: 1.6;
+              color: #333;
+              background: #f4f6fa;
+              margin: 0;
+              padding: 24px;
+            }
+            .container {
+              max-width: 620px;
+              margin: 0 auto;
+              background: #ffffff;
+              border: 1px solid #e5e7eb;
+              border-radius: 12px;
+              padding: 32px 24px;
+              box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            }
+            .header {
+              border-bottom: 2px solid #2563eb;
+              padding-bottom: 16px;
+              margin-bottom: 24px;
+            }
+            .title {
+              margin: 0;
+              color: #1f2937;
+              font-size: 24px;
+              font-weight: 700;
+            }
+            .subtitle {
+              margin: 8px 0 0;
+              color: #6b7280;
+              font-size: 14px;
+            }
+            .details {
+              background: #f8fafc;
+              border: 1px solid #e5e7eb;
+              border-radius: 10px;
+              padding: 16px;
+              margin-top: 20px;
+            }
+            .details p {
+              margin: 8px 0;
+            }
+            .label {
+              font-weight: 700;
+              color: #111827;
+            }
+            .messageBox {
+              margin-top: 18px;
+              padding: 16px;
+              border-radius: 10px;
+              background: #eff6ff;
+              border: 1px solid #bfdbfe;
+              color: #1e3a8a;
+              white-space: pre-wrap;
+            }
+            .footer {
+              margin-top: 24px;
+              color: #6b7280;
+              font-size: 13px;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <div class="header">
+              <h1 class="title">${safeProduct} ${safeCategory}</h1>
+              <p class="subtitle">A new website submission has been received.</p>
+            </div>
+
+            <div class="details">
+              <p><span class="label">Name:</span> ${safeName}</p>
+              <p><span class="label">Email:</span> ${safeEmail}</p>
+              <p><span class="label">Type:</span> ${safeCategory}</p>
+              <p><span class="label">Product:</span> ${safeProduct}</p>
+              <p><span class="label">Submitted at:</span> ${new Date().toLocaleString()}</p>
+            </div>
+
+            <div class="messageBox">${safeMessage}</div>
+
+            <div class="footer">
+              <p>Please follow up with this user directly.</p>
+            </div>
+          </div>
+        </body>
+      </html>
+    `;
+
+    const result = await sendEmail('rajeksingh2@gmail.com', subject, html);
+
+    res.json({
+      success: true,
+      message: 'Feedback sent successfully',
+      emailId: result.id,
+    });
+  } catch (error) {
+    console.error('Error sending comment feedback email:', error);
+    res.status(500).json({
+      error: 'Failed to send feedback email',
+      details: error instanceof Error ? error.message : 'Unknown error',
+    });
+  }
+});
+
 // Live session notification endpoint
 router.post('/live-session-notification', async (req, res) => {
   try {

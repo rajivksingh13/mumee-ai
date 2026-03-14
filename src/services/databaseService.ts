@@ -250,6 +250,17 @@ export interface Module {
   updatedAt: Timestamp;
 }
 
+export interface PublicComment {
+  id: string;
+  product: string;
+  name: string;
+  email: string;
+  category: 'Review' | 'Question' | 'Feedback';
+  message: string;
+  isApproved: boolean;
+  createdAt: Timestamp;
+}
+
 // Database Service Class
 class DatabaseService {
   // Users
@@ -755,6 +766,39 @@ class DatabaseService {
       return analyticsSnap.data();
     }
     return null;
+  }
+
+  // Public comments
+  async createPublicComment(
+    commentData: Omit<PublicComment, 'id' | 'createdAt' | 'isApproved'>
+  ): Promise<string> {
+    const commentsRef = collection(firestore, 'publicComments');
+    const now = Timestamp.now();
+
+    const commentDoc = await addDoc(commentsRef, {
+      ...commentData,
+      isApproved: true,
+      createdAt: now,
+    });
+
+    return commentDoc.id;
+  }
+
+  async getPublicComments(product: string): Promise<PublicComment[]> {
+    const commentsRef = collection(firestore, 'publicComments');
+    const q = query(
+      commentsRef,
+      where('product', '==', product),
+      where('isApproved', '==', true)
+    );
+    const querySnapshot = await getDocs(q);
+
+    return querySnapshot.docs
+      .map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      } as PublicComment))
+      .sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis());
   }
 }
 

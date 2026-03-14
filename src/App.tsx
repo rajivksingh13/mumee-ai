@@ -291,7 +291,13 @@ const Home = () => {
 
   const visibleOfferings = filteredOfferings.slice(0, visibleCards);
   const hasMoreCards = visibleCards < filteredOfferings.length;
-
+  const categoryLabelMap: Record<string, string> = {
+    WorkShops: 'Workshops',
+    titliHub: 'Offline Tools',
+    'Interactive Books': 'Interactive Books',
+    'AI Consultant': 'AI Consulting',
+    'AI Services': 'AI Services',
+  };
   const handleLoadMore = () => {
     setVisibleCards(prev => Math.min(prev + 4, filteredOfferings.length));
   };
@@ -303,632 +309,151 @@ const Home = () => {
 
   return (
   <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 overflow-x-hidden">
-    {/* Modern Hero Section */}
-    <section className="relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-20"></div>
-        <div className="absolute top-0 right-1/4 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-20"></div>
-        <div className="absolute -bottom-8 left-1/3 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-20"></div>
+    {/* Hero Section */}
+    <section className="relative overflow-hidden pt-16 pb-12 sm:pt-24 sm:pb-16">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-12 left-[15%] h-80 w-80 rounded-full bg-blue-200/30 blur-3xl" />
+        <div className="absolute bottom-0 right-[10%] h-72 w-72 rounded-full bg-indigo-200/25 blur-3xl" />
       </div>
 
-      {/* Main Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-        <div className="text-center">
-          {/* Main Headline */}
-          <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight px-2">
-            Empowering Your Future with
-            <span className="block bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              titli<span className="text-pink-500">AI</span>
-            </span>
-          </h1>
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-gray-900 leading-[1.08]">
+          Empowering Your Future with{' '}
+          <span className="text-blue-600">titli</span>
+          <span className="text-pink-500">AI</span>
+        </h1>
 
-          {/* Subtitle */}
-          <p className="text-sm sm:text-base md:text-lg text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed px-4">
-            Transform your future with hands-on AI workshops, expert consulting, and cutting-edge tools. 
-            From beginners to advanced practitioners, unlock the power of artificial intelligence.
-          </p>
+        <p className="mt-6 max-w-2xl mx-auto text-lg text-gray-500 leading-relaxed">
+          Hands-on AI workshops, offline desktop tools, and interactive learning
+          resources for beginners, builders, and teams.
+        </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 px-4">
-            <Link 
-              to="/signup" 
-              className="inline-flex items-center justify-center px-4 sm:px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-200 text-sm sm:text-base"
-            >
-              <span>Join for Free</span>
-              <svg className="ml-2 w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </Link>
-            <Link 
-              to="/titlihub" 
-              className="inline-flex items-center justify-center px-4 sm:px-6 py-3 bg-white hover:bg-gray-50 text-gray-700 font-bold rounded-lg shadow-xl hover:shadow-2xl border-2 border-gray-300 transform hover:-translate-y-1 transition-all duration-200 text-sm sm:text-base"
-            >
-              <span>Explore titliHub</span>
-              <svg className="ml-2 w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </Link>
-          </div>
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link
+            to="/signup"
+            className="inline-flex items-center justify-center px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-200/50 transition-all duration-200"
+          >
+            Join for Free
+            <svg className="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </Link>
+          <Link
+            to="/titlihub"
+            className="inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-gray-50 text-slate-700 font-semibold rounded-xl border border-slate-200 shadow-sm transition-all duration-200"
+          >
+            Explore titliHub
+            <svg className="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </Link>
         </div>
+      </div>
+    </section>
 
 
-              </div>
-      </section>
-
-      {/* Scrolling Logos Section - Temporarily disabled */}
-      {false && (
-      <section className="py-10 bg-white border-b border-gray-100">
-        <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-6">
-            <h3 className="text-3xl font-bold text-gray-800 mb-3"><span className="text-pink-500">AI</span> Tools & Technologies</h3>
-            <p className="text-lg text-gray-400 font-medium">Cutting-edge AI platforms and development tools</p>
-          </div>
-          
-          {/* Scrolling Logos Container */}
-          <div className="relative overflow-hidden h-36">
-            <div className="flex animate-scroll space-x-10 items-center">
-              {/* First set of logos */}
-              <div className="flex space-x-10 items-center min-w-max">
-                {/* GitHub */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-github-logo-100.svg" alt="GitHub" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">GitHub</span>
-                </div>
-                
-                {/* ChatGPT */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-chatgpt-100.svg" alt="ChatGPT" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">ChatGPT</span>
-                </div>
-                
-                {/* Claude AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-claude-ai-100.svg" alt="Claude AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Claude AI</span>
-                </div>
-                
-                {/* Gemini AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-gemini-ai-100.svg" alt="Gemini AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Gemini AI</span>
-                </div>
-                
-                {/* Grok */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-grok-100.svg" alt="Grok" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Grok</span>
-                </div>
-                
-                {/* Anthropic */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-anthropic-100.svg" alt="Anthropic" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Anthropic</span>
-                </div>
-                
-                {/* DeepSeek */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-deepseek-100.svg" alt="DeepSeek" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">DeepSeek</span>
-                </div>
-                
-                {/* Cursor AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-cursor-ai-100.svg" alt="Cursor AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Cursor AI</span>
-                </div>
-
-                {/* GitHub Copilot */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-github-copilot-100.svg" alt="GitHub Copilot" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">GitHub Copilot</span>
-                </div>
-
-                {/* Windows Copilot */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-windows-copilot-100.svg" alt="Windows Copilot" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Windows Copilot</span>
-                </div>
-
-                {/* Google Assistant */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-google-assistant-100.svg" alt="Google Assistant" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Google Assistant</span>
-                </div>
-
-                {/* Perplexity AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-perplexity-ai-100.svg" alt="Perplexity AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Perplexity AI</span>
-                </div>
-
-                {/* Replit */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-replit-100.svg" alt="Replit" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Replit</span>
-                </div>
-
-                {/* Python */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-python-100.svg" alt="Python" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Python</span>
-                </div>
-
-                {/* Java */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-java-100.svg" alt="Java" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Java</span>
-                </div>
-
-                {/* VS Code */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-visual-studio-code-2019-100.svg" alt="VS Code" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">VS Code</span>
-                </div>
-
-
-                {/* IntelliJ IDEA */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-intellij-idea-100.svg" alt="IntelliJ IDEA" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">IntelliJ IDEA</span>
-                </div>
-
-                {/* Docker */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-docker-100.svg" alt="Docker" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Docker</span>
-                </div>
-
-                {/* Kubernetes */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-kubernetes-100.svg" alt="Kubernetes" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Kubernetes</span>
-                </div>
-
-                {/* Apache Kafka */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-apache-kafka-100.svg" alt="Apache Kafka" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Apache Kafka</span>
-                </div>
-
-                {/* MCP */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/mcp.svg" alt="MCP" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">MCP</span>
-                </div>
-
-                {/* NANONETS */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/nanonets.svg" alt="NANONETS" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">NANONETS</span>
-                </div>
-              </div>
-              
-              {/* Duplicate set for seamless scrolling */}
-              <div className="flex space-x-10 items-center min-w-max">
-                {/* GitHub */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-github-logo-100.svg" alt="GitHub" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">GitHub</span>
-                </div>
-                
-                {/* ChatGPT */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-chatgpt-100.svg" alt="ChatGPT" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">ChatGPT</span>
-                </div>
-                
-                {/* Claude AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-claude-ai-100.svg" alt="Claude AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Claude AI</span>
-                </div>
-                
-                {/* Gemini AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-gemini-ai-100.svg" alt="Gemini AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Gemini AI</span>
-                </div>
-                
-                {/* Grok */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-grok-100.svg" alt="Grok" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Grok</span>
-                </div>
-                
-                {/* Anthropic */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-anthropic-100.svg" alt="Anthropic" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Anthropic</span>
-                </div>
-                
-                {/* DeepSeek */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-deepseek-100.svg" alt="DeepSeek" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">DeepSeek</span>
-                </div>
-                
-                {/* Cursor AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-cursor-ai-100.svg" alt="Cursor AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Cursor AI</span>
-                </div>
-
-                {/* GitHub Copilot */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-github-copilot-100.svg" alt="GitHub Copilot" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">GitHub Copilot</span>
-                </div>
-
-                {/* Windows Copilot */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-windows-copilot-100.svg" alt="Windows Copilot" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Windows Copilot</span>
-                </div>
-
-                {/* Google Assistant */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-google-assistant-100.svg" alt="Google Assistant" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Google Assistant</span>
-                </div>
-
-                {/* Perplexity AI */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-perplexity-ai-100.svg" alt="Perplexity AI" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Perplexity AI</span>
-                </div>
-
-                {/* Replit */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-replit-100.svg" alt="Replit" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Replit</span>
-                </div>
-
-                {/* Python */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-python-100.svg" alt="Python" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Python</span>
-                </div>
-
-                {/* Java */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-java-100.svg" alt="Java" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Java</span>
-                </div>
-
-                {/* VS Code */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-visual-studio-code-2019-100.svg" alt="VS Code" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">VS Code</span>
-                </div>
-
-                {/* IntelliJ IDEA */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-intellij-idea-100.svg" alt="IntelliJ IDEA" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">IntelliJ IDEA</span>
-                </div>
-
-                {/* Docker */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-docker-100.svg" alt="Docker" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Docker</span>
-                </div>
-
-                {/* Kubernetes */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-kubernetes-100.svg" alt="Kubernetes" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Kubernetes</span>
-                </div>
-
-                {/* Apache Kafka */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/icons8-apache-kafka-100.svg" alt="Apache Kafka" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">Apache Kafka</span>
-                </div>
-
-                {/* MCP */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/mcp.svg" alt="MCP" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">MCP</span>
-                </div>
-
-                {/* NANONETS */}
-                <div className="flex flex-col items-center space-y-2">
-                  <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg border border-gray-200 p-3">
-                    <img src="/logos/nanonets.svg" alt="NANONETS" className="w-10 h-10" />
-                  </div>
-                  <span className="text-xs text-gray-600 font-medium">NANONETS</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      )}
-
-      {/* Workshops & Offerings Section */}
-      <section id="offerings" className="py-8 sm:py-16 bg-white">
+      {/* Offerings Section */}
+      <section id="offerings" className="pb-16 sm:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="text-center mb-12 px-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Explore <span className="bg-gradient-to-r from-blue-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">titli<span className="text-pink-500">AI</span></span> Offerings
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              Explore{' '}
+              <span className="text-blue-600">titli</span>
+              <span className="text-pink-500">AI</span>
+              {' '}Offerings
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
-              Choose from our comprehensive range of AI workshops, tools, and expert support to accelerate your AI journey.
+            <p className="mt-3 max-w-xl mx-auto text-gray-500">
+              Workshops, offline tools, and learning resources to level up your AI skills.
             </p>
           </div>
 
-          {/* Filter Tabs */}
-          <div className="flex justify-center mb-8">
-            <div className="flex space-x-1 bg-gray-100 rounded-lg p-1">
-              {filters.map((filter) => (
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+            {filters.map((filter) => {
+              const isActive = activeFilter === filter;
+              return (
                 <button
                   key={filter}
                   onClick={() => handleFilterChange(filter)}
-                  className={`px-4 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
-                    activeFilter === filter
-                      ? 'text-gray-900 bg-white shadow-sm'
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'bg-gray-900 text-white shadow-sm'
+                      : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'
                   }`}
                 >
-                  {filter}
+                  {categoryLabelMap[filter] || filter}
                 </button>
-              ))}
-            </div>
+              );
+            })}
           </div>
 
-          {/* Offerings Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleOfferings.map((offering) => (
-              <div key={offering.id} className="bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-                <div className="relative">
-                  <div className={`h-48 bg-gradient-to-br ${offering.gradient} flex items-center justify-center`}>
-                    <div className="text-6xl">{offering.icon}</div>
-                  </div>
-                  <div className="absolute top-4 right-4">
-                    <span className={`${offering.badgeColor} text-white text-xs font-semibold px-2 py-1 rounded-full`}>
-                      {offering.badge}
+              <Link
+                key={offering.id}
+                to={offering.link}
+                className="group flex flex-col rounded-2xl border border-gray-200 bg-white overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
+              >
+                <div className={`bg-gradient-to-br ${offering.gradient} px-5 py-4 flex items-center justify-between`}>
+                  <span className="text-3xl">{offering.icon}</span>
+                  <span className={`${offering.badgeColor} rounded-full px-2.5 py-0.5 text-xs font-semibold text-white`}>
+                    {offering.badge}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-xs font-medium text-gray-400 uppercase tracking-wide">
+                    {categoryLabelMap[offering.category] || offering.category}
+                  </p>
+                  <h3 className="mt-1.5 text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                    {offering.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-gray-500 leading-relaxed flex-1">
+                    {offering.description}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between">
+                    <span className={`text-sm font-semibold ${offering.iconColor}`}>{offering.price}</span>
+                    <span className="text-sm font-medium text-gray-400 group-hover:text-blue-600 transition-colors flex items-center gap-1">
+                      View
+                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
                     </span>
                   </div>
                 </div>
-                <div className="p-6">
-                  <div className="flex items-center mb-2">
-                    <div className={`w-8 h-8 ${offering.iconBg} rounded-lg flex items-center justify-center mr-3`}>
-                      <span className={`${offering.iconColor} font-semibold text-sm`}>AI</span>
-                    </div>
-                    <span className="text-sm text-gray-500">{offering.category}</span>
-                  </div>
-                  <h3 className={`text-xl font-semibold text-gray-900 mb-2 ${offering.hoverColor} transition-colors`}>
-                    {offering.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm mb-4">
-                    {offering.description}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className={`${offering.iconColor} font-semibold`}>{offering.price}</span>
-                    <Link 
-                      to={offering.link} 
-                      className={`${offering.iconColor} hover:opacity-80 font-medium text-sm flex items-center`}
-                    >
-                      Explore {offering.category}
-                      <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
-              </div>
+              </Link>
             ))}
           </div>
 
-          {/* Load More Button */}
           {hasMoreCards && (
-            <div className="flex justify-center mt-8">
+            <div className="mt-10 flex justify-center">
               <button
                 onClick={handleLoadMore}
-                className="inline-flex items-center px-6 py-3 border border-blue-600 text-blue-600 bg-white hover:bg-blue-50 rounded-lg font-medium transition-colors"
+                className="rounded-full border border-gray-200 bg-white px-6 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50"
               >
-                Show {Math.min(4, filteredOfferings.length - visibleCards)} more
+                Show more
               </button>
             </div>
           )}
-
-
         </div>
       </section>
 
-
-
-    {/* Why Choose Us */}
-    <section className="py-8 sm:py-16 bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Why Choose <span className="bg-gradient-to-r from-blue-600 to-blue-600 bg-clip-text text-transparent">titli<span className="text-pink-500">AI</span></span>?
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Discover what makes titliAI the perfect choice for your AI learning journey
-          </p>
-        </div>
-
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Feature 1 */}
-          <div className="bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300 p-8 group">
-            <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Cutting-Edge AI</h3>
-            <p className="text-gray-600 leading-relaxed">
-              Stay ahead with the latest in Generative AI, Machine Learning, and automation technologies. 
-              Our curriculum is constantly updated to reflect industry trends.
-            </p>
-          </div>
-
-          {/* Feature 2 */}
-          <div className="bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300 p-8 group">
-            <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">For All Audiences</h3>
-            <p className="text-gray-600 leading-relaxed">
-              Whether you're a corporate professional, student, or individual learner, 
-              our programs are designed to meet your specific needs and skill level.
-            </p>
-          </div>
-
-          {/* Feature 3 */}
-          <div className="bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300 p-8 group">
-            <div className="w-16 h-16 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Expert Support</h3>
-            <p className="text-gray-600 leading-relaxed">
-              Get personalized guidance from experienced AI professionals. 
-              Our expert consultants are here to help you succeed in your AI journey.
-            </p>
-          </div>
-        </div>
-
-        {/* Additional Features Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
-          {/* Feature 4 */}
-          <div className="bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300 p-8 group">
-            <div className="flex items-center mb-6">
-              <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+      {/* Why titliAI */}
+      <section className="pb-16 sm:pb-24">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { title: 'Learn by doing', desc: 'Practical workshops and real-world projects instead of passive video courses.' },
+              { title: 'Offline-first tools', desc: 'Desktop tools that keep sensitive data local, no cloud dependency.' },
+              { title: 'Built for everyone', desc: 'From beginners and students to developers and enterprise teams.' },
+            ].map((item) => (
+              <div key={item.title} className="text-center">
+                <h3 className="text-base font-semibold text-gray-900">{item.title}</h3>
+                <p className="mt-2 text-sm text-gray-500 leading-relaxed">{item.desc}</p>
               </div>
-              <h3 className="text-xl font-bold text-gray-900">Hands-On Learning</h3>
-            </div>
-            <p className="text-gray-600 leading-relaxed">
-              Learn by doing with practical projects, real-world applications, and interactive workshops 
-              that ensure you gain practical skills you can immediately apply.
-            </p>
-          </div>
-
-          {/* Feature 5 */}
-          <div className="bg-white rounded-xl shadow-lg border border-gray-200 hover:shadow-xl transition-all duration-300 p-8 group">
-            <div className="flex items-center mb-6">
-              <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-pink-600 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Flexible Learning</h3>
-            </div>
-            <p className="text-gray-600 leading-relaxed">
-              Learn at your own pace with flexible scheduling, on-demand content, 
-              and 24/7 access to resources that fit your busy lifestyle.
-            </p>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
-
-    {/* Success Stories Carousel - Hidden for now, will be shown once we have customers onboarded */}
-    {/* 
-    <section className="max-w-5xl mx-auto px-4 py-12">
-      <h3 className="text-xl md:text-2xl font-bold text-white mb-8 text-center">Success Stories</h3>
-      <p className="text-gray-300 text-center mb-10 text-lg">See how organizations and individuals are transforming with titliAI</p>
-      <SuccessStoriesCarousel />
-    </section>
-    */}
+      </section>
   </div>
   );
 };
